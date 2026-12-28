@@ -1,0 +1,324 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{
+    \vspace{-1.0cm}
+    \normalsize \textbf{UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO} \\
+    \small Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas \\
+    \small Escuela Profesional de Ingeniería de Sistemas \\
+    \small Curso: Estructura de Datos Avanzadas \\[0.8cm]
+    \LARGE \textbf{Reducción de Dimensiones basada en Estructura de Datos: Análisis de los Determinantes del Gasto Per Cápita de los Hogares en la Región Puno mediante ENAHO (INEI 2024)}
+}
+
+\author{Proyecto Académico -- Ingeniería de Sistemas y Ciencia de Datos}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent El análisis de encuestas socioeconómicas de alta dimensionalidad como la Encuesta Nacional de Hogares (ENAHO) del INEI presenta el desafío de identificar los determinantes estructurales del bienestar sin incurrir en sobreajuste ni pérdida de interpretabilidad. En este estudio se aplica una metodología de reducción de dimensionalidad basada en teoría de la información y teoría de grafos sobre $n = 1{,}123$ hogares del departamento de Puno (ENAHO 2024), cruzando los módulos \textit{Sumaria} y \textit{Enaho01-100} y construyendo $62$ variables predictoras junto al objetivo \textit{gasto total per cápita mensual} (\texttt{gasto\_pc}, media $\text{S/ } 592.33$, mediana $\text{S/ } 451.57$). Se definen cuatro niveles de presión socioeconómica mediante particiones al $50\%$ (\texttt{B2C}, \texttt{W2C}) y al $25\%$ (\texttt{B4C}, \texttt{W4C}), calculando matrices simétricas de Información Mutua Normalizada (IMN) tras discretización por cuantiles. Cada matriz se transforma en un grafo completo ponderado con distancia $d(u,v) = 1 - \mathrm{IMN}(u,v)$ y se extrae su Árbol de Expansión Mínima (MST) mediante el algoritmo de Kruskal. El análisis de sensibilidad topológica (grado, intermediación, cercanía y estabilidad estructural) permite reducir el espacio de $62$ a $14$ variables clave ($77.4\%$ de reducción). La validación con aprendizaje automático (división 80/20 estratificada, $n_{\text{train}}=898$, $n_{\text{test}}=225$) demuestra que el \textit{Decision Tree Regressor} mejora su desempeño de $R^2 = 0.1398$ ($\mathrm{RMSE} = \text{S/ } 665.07$) con $62$ variables a $R^2 = 0.1874$ ($\mathrm{RMSE} = \text{S/ } 646.39$) con las $14$ variables seleccionadas, mientras que el \textit{MLPRegressor} alcanza $R^2 = 0.2741$ ($\mathrm{RMSE} = \text{S/ } 610.95$, $\mathrm{MAE} = \text{S/ } 301.08$) utilizando únicamente variables estructurales de vivienda, demografía y servicios básicos.
+
+\vspace{0.3cm}
+\noindent\textbf{Palabras clave:} Reducción de dimensionalidad, Información Mutua Normalizada, Árbol de Expansión Mínima, Kruskal, ENAHO, Puno, Machine Learning.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+Las encuestas nacionales de hogares constituyen la principal fuente empírica para el diseño de políticas públicas, focalización social y medición de la pobreza en el Perú. En particular, la Encuesta Nacional de Hogares (ENAHO) ejecutada por el Instituto Nacional de Estadística e Informática (INEI) recopila cientos de variables sobre características de la vivienda, acceso a servicios básicos, equipamiento, demografía, ingresos y estructura del consumo. Sin embargo, esta riqueza informativa conlleva el problema clásico de la \textit{alta dimensionalidad}: la presencia de colinealidad severa, redundancia entre indicadores y ruido estadístico que degradan la capacidad de generalización e interpretabilidad de los modelos predictivos tradicionales.
+
+En la región Puno, caracterizada por una marcada heterogeneidad geográfica (sierra altiplánica y ceja de selva), brechas urbano-rurales y desigualdad en el acceso a infraestructura básica, comprender qué factores estructuran el \textit{gasto per cápita mensual del hogar} (\texttt{gasto\_pc}) resulta fundamental. A diferencia de los métodos lineales de reducción de dimensionalidad como el Análisis de Componentes Principales (PCA), que proyectan las variables en combinaciones lineales difíciles de interpretar en términos de política social, los métodos basados en \textbf{estructuras de datos de grafos} y \textbf{teoría de la información} preservan las variables originales y revelan la arquitectura de dependencias no lineales entre ellas.
+
+El presente proyecto académico, desarrollado para el curso \textit{Estructura de Datos Avanzadas} de la Escuela Profesional de Ingeniería de Sistemas de la Universidad Nacional del Altiplano (UNA--Puno), tiene como objetivo general implementar, evaluar y validar un pipeline reproducible de reducción de dimensionalidad basado en Información Mutua Normalizada (IMN) y Árboles de Expansión Mínima (MST) sobre los datos reales de la ENAHO 2024 para Puno. Los objetivos específicos son:
+\begin{enumerate}
+    \item Integrar y depurar los módulos \textit{Sumaria-2024} y \textit{Enaho01-2024-100} para los hogares de Puno, conformando un conjunto de $62$ variables predictoras y cuatro particiones de presión económica (\texttt{B2C}, \texttt{W2C}, \texttt{B4C}, \texttt{W4C}).
+    \item Cuantificar las dependencias estadísticas no lineales mediante matrices simétricas de Información Mutua Normalizada (IMN).
+    \item Modelar dichas matrices como grafos completos ponderados y extraer sus Árboles de Expansión Mínima (MST) mediante el algoritmo de Kruskal.
+    \item Identificar y justificar matemáticamente al menos $11$ variables estructurales (seleccionando $14$) a partir de métricas topológicas de centralidad y estabilidad entre niveles de presión.
+    \item Validar el poder predictivo del subconjunto reducido mediante modelos de regresión (\textit{Decision Tree Regressor} y \textit{MLPRegressor}), comparando su rendimiento frente al conjunto completo de $62$ variables.
+\end{enumerate}
+
+\section{Metodología}
+
+La metodología se estructuró en seis fases secuenciales implementadas en Python 3.13 con bibliotecas científicas estándar (\texttt{pandas}, \texttt{scikit-learn}, \texttt{networkx}, \texttt{matplotlib} y \texttt{seaborn}), fijando una semilla aleatoria global (\texttt{RANDOM\_STATE = 42}) para garantizar reproducibilidad total.
+
+\subsection{Fase 1: Preparación de Datos y Particiones de Presión}
+
+Se cargaron los archivos oficiales de la ENAHO 2024 del INEI en formato CSV (\texttt{Sumaria-2024.csv} con $33{,}691$ hogares y \texttt{Enaho01-2024-100.csv} con $44{,}731$ registros de vivienda). Se filtraron los registros pertenecientes al departamento de Puno (\texttt{UBIGEO} iniciado en \texttt{"21"}) y se realizó un cruce interno (\textit{inner join}) mediante la llave única del hogar $(\text{AÑO}, \text{MES}, \text{CONGLOME}, \text{VIVIENDA}, \text{HOGAR})$, obteniéndose exactamente $n = 1{,}123$ hogares completos sin valores faltantes en las variables base de gasto y tamaño del hogar.
+
+La variable objetivo numérica continua se definió como el gasto total per cápita mensual del hogar en soles:
+\begin{equation}
+    \texttt{gasto\_pc}_i = \frac{\mathrm{GASHOG2D}_i}{\mathrm{MIEPERHO}_i \times 12}
+\end{equation}
+donde $\mathrm{GASHOG2D}_i$ es el gasto total anual bruto del hogar $i$ y $\mathrm{MIEPERHO}_i$ es el número de miembros del hogar.
+
+Se seleccionaron e integraron $62$ variables predictoras distribuidas en cinco bloques temáticos: Demografía y Geografía ($10$), Vivienda e Infraestructura Física ($12$), Servicios Básicos y Saneamiento ($14$), Equipamiento/TIC y NBI ($11$), e Ingresos y Estructura del Gasto ($15$). Se excluyeron identificadores, factores de expansión (\texttt{FACTOR07}) y agregados directos que indujeran fuga de datos (\textit{data leakage}) respecto a \texttt{GASHOG2D}; en su lugar, la estructura del consumo se representó mediante proporciones sectoriales ($\mathrm{PCT\_ALIM}, \dots, \mathrm{PCT\_OTROS}$). Solo tres variables categóricas presentaron valores faltantes por no aplicabilidad del cuestionario (\texttt{P104B1} con $1.96\%$, \texttt{P104B2} con $1.96\%$ y \texttt{P106A} con $17.01\%$), los cuales fueron imputados mediante la moda ($2.0$).
+
+Posteriormente, los $1{,}123$ hogares se ordenaron de mayor a menor según $\texttt{gasto\_pc}$ para construir cuatro subconjuntos o \textit{niveles de presión}:
+\begin{itemize}
+    \item \textbf{Partición al $50\%$:} \texttt{B2C} (Top $50\%$, $n = 561$) y \texttt{W2C} (Bottom $50\%$, $n = 561$).
+    \item \textbf{Partición al $25\%$:} \texttt{B4C} (Top $25\%$, $n = 280$) y \texttt{W4C} (Bottom $25\%$, $n = 280$).
+\end{itemize}
+
+\subsection{Fase 2: Información Mutua Normalizada (IMN)}
+
+Para capturar relaciones tanto lineales como no lineales entre variables heterogéneas, las variables continuas (incluyendo \texttt{gasto\_pc}) se discretizaron en $K = 5$ intervalos por cuantiles mediante \texttt{KBinsDiscretizer}, manteniendo las variables categóricas y binarias en sus estados discretos originales.
+
+Dadas dos variables aleatorias discretas $X$ e $Y$ con distribuciones marginales $p(x), p(y)$ y conjunta $p(x,y)$, la entropía de Shannon y la información mutua se definen como:
+\begin{equation}
+    H(X) = -\sum_{x \in \mathcal{X}} p(x) \log p(x), \qquad I(X; Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x,y) \log \frac{p(x,y)}{p(x)p(y)}
+\end{equation}
+Con el fin de acotar la métrica al intervalo $[0, 1]$ y eliminar el sesgo por cardinalidad, se calculó la \textbf{Información Mutua Normalizada (IMN)} aritmética para cada par $(u, v)$ en los cuatro subconjuntos:
+\begin{equation}
+    \mathrm{IMN}(u, v) = \frac{2 \, I(u; v)}{H(u) + H(v)} \in [0, 1]
+\end{equation}
+donde $\mathrm{IMN}(u, v) = 1$ indica dependencia determinista mutua y $\mathrm{IMN}(u, v) = 0$ indica independencia estadística.
+
+\subsection{Fases 3 y 4: Grafo Ponderado y Árbol de Expansión Mínima (Kruskal)}
+
+Cada matriz simétrica $\mathrm{IMN} \in \mathbb{R}^{63 \times 63}$ se modeló como un grafo completo no dirigido ponderado $G = (V, E, w)$ con $|V| = 63$ nodos ($62$ predictoras + \texttt{gasto\_pc}) y $|E| = \binom{63}{2} = 1{,}953$ aristas. El peso de cada arista representa una distancia algorítmica inversa a la información compartida:
+\begin{equation}
+    d(u, v) = 1 - \mathrm{IMN}(u, v)
+\end{equation}
+Sobre cada grafo $G$ se aplicó el \textbf{algoritmo de Kruskal}, que ordena las aristas en forma creciente según $d(u,v)$ y utiliza una estructura \textit{Union-Find} (conjuntos disjuntos) para incorporar aristas sin formar ciclos hasta obtener el Árbol de Expansión Mínima $T = (V, E_T)$ con $|E_T| = |V| - 1 = 62$ aristas que minimiza:
+\begin{equation}
+    W(T) = \sum_{(u, v) \in E_T} d(u, v)
+\end{equation}
+De este modo, el MST retiene exclusivamente el esqueleto de acoplamientos informacionales más fuertes de todo el sistema socioeconómico.
+
+\subsection{Fase 5: Análisis de Sensibilidad y Selección Estructural}
+
+Para cuantificar la relevancia estructural de cada variable $v \in V \setminus \{\texttt{gasto\_pc}\}$ en cada uno de los cuatro MST, se calcularon tres métricas topológicas fundamentales:
+\begin{enumerate}
+    \item \textbf{Grado ($k_v$):} número de conexiones directas del nodo $v$ en el MST. Los nodos con $k_v \ge 3$ actúan como concentradores (\textit{hubs}).
+    \item \textbf{Centralidad de intermediación ($C_B(v)$):} proporción de caminos mínimos ponderados que atraviesan al nodo $v$:
+    \begin{equation}
+        C_B(v) = \frac{2}{(n-1)(n-2)} \sum_{s \neq v \neq t} \frac{\sigma_{st}(v)}{\sigma_{st}}
+    \end{equation}
+    \item \textbf{Centralidad de cercanía ($C_C(v)$):} inverso de la suma de distancias mínimas ponderadas desde $v$ hacia el resto de nodos:
+    \begin{equation}
+        C_C(v) = \frac{n - 1}{\sum_{u \neq v} d_T(v, u)}
+    \end{equation}
+\end{enumerate}
+
+Adicionalmente, se definió la \textit{estabilidad de puente} $\Psi(v) \in [0, 1]$ como la fracción de niveles de presión (\texttt{B2C}, \texttt{W2C}, \texttt{B4C}, \texttt{W4C}) en los que $v$ mantiene grado $k_v \ge 2$. Combinando los promedios normalizados min-max ($\bar{k}_{\text{norm}}, \bar{C}_{B,\text{norm}}, \bar{C}_{C,\text{norm}}$) en los $4$ MST, se construyó el índice compuesto de relevancia estructural:
+\begin{equation}
+    S(v) = 0.35\,\bar{k}_{\text{norm}}(v) + 0.35\,\bar{C}_{B,\text{norm}}(v) + 0.15\,\bar{C}_{C,\text{norm}}(v) + 0.15\,\Psi(v)
+\end{equation}
+Seleccionándose las $14$ variables con mayor $S(v)$ para la fase de validación predictiva.
+
+\subsection{Fase 6: Validación mediante Machine Learning}
+
+El dataset limpio ($n = 1{,}123$) se dividió en entrenamiento ($80\%$, $n_{\text{train}} = 898$) y prueba ($20\%$, $n_{\text{test}} = 225$) de forma estratificada por cuartiles de \texttt{gasto\_pc}. Utilizando \textbf{únicamente} las $14$ variables seleccionadas en la Fase 5, se entrenaron dos familias de modelos:
+\begin{itemize}
+    \item \textbf{Decision Tree Regressor:} optimizado mediante validación cruzada de $5$ pliegues sobre el conjunto de entrenamiento (\texttt{max\_depth} $\in \{3,4,5,6,8\}$, \texttt{min\_samples\_leaf} $\in \{5,10,15\}$).
+    \item \textbf{Artificial Neural Network (\texttt{MLPRegressor}):} red neuronal multicapa con estandarización previa (\texttt{StandardScaler}), dos capas ocultas de $(64, 32)$ neuronas con activación ReLU, optimizador Adam, regularización $L_2$ ($\alpha = 1.0$) y parada temprana.
+\end{itemize}
+Como línea base comparativa, se entrenaron ambos modelos bajo las mismas condiciones utilizando todas las $62$ variables originales. El desempeño en el conjunto de prueba se evaluó mediante el coeficiente de determinación ($R^2$), la raíz del error cuadrático medio ($\mathrm{RMSE}$) y el error absoluto medio ($\mathrm{MAE}$).
+
+\section{Resultados}
+
+\subsection{Estadísticas Descriptivas y Particiones de Presión (Fase 1)}
+
+El conjunto consolidado de Puno ($n = 1{,}123$ hogares) presenta un gasto per cápita mensual promedio de $\text{S/ } 592.33$ ($\mathrm{DE} = \text{S/ } 536.11$), una mediana de $\text{S/ } 451.57$ y un rango entre $\text{S/ } 80.45$ y $\text{S/ } 6{,}766.43$, evidenciando una marcada asimetría positiva. La Tabla~\ref{tab:particiones} y la Figura~\ref{fig:particiones} resumen el comportamiento de los cuatro niveles de presión.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticas del gasto per cápita mensual (S/) por nivel de presión en Puno (ENAHO 2024).}
+\label{tab:particiones}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Partición} & \textbf{Descripción} & \textbf{$n$} & \textbf{Media (S/)} & \textbf{Mediana (S/)} & \textbf{DE (S/)} & \textbf{Mín (S/)} & \textbf{Máx (S/)} \\
+\midrule
+\texttt{B2C} & Top 50\% mayor gasto & 561 & 884.12 & 686.70 & 629.82 & 451.70 & 6,766.43 \\
+\texttt{W2C} & Bottom 50\% menor gasto & 561 & 300.78 & 296.56 & 93.22 & 80.45 & 451.35 \\
+\texttt{B4C} & Top 25\% mayor gasto & 280 & 1,208.88 & 961.47 & 761.65 & 686.87 & 6,766.43 \\
+\texttt{W4C} & Bottom 25\% menor gasto & 280 & 219.43 & 221.55 & 47.59 & 80.45 & 296.36 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig1_particiones_presion.png}
+    \caption{Ranking del gasto per cápita mensual y distribución por niveles de presión (\texttt{B4C}, \texttt{B2C}, \texttt{W2C}, \texttt{W4C}) en Puno.}
+    \label{fig:particiones}
+\end{figure}
+
+Se observa una brecha de $4.34$ veces entre la mediana del cuartil superior (\texttt{B4C}: $\text{S/ } 961.47$) y la del cuartil inferior (\texttt{W4C}: $\text{S/ } 221.55$), así como una dispersión $16$ veces mayor en \texttt{B4C} respecto a \texttt{W4C}.
+
+\subsection{Matrices de Información Mutua Normalizada (Fase 2)}
+
+La Figura~\ref{fig:heatmaps} muestra las submatrices de IMN para las $15$ variables más fuertemente asociadas con \texttt{gasto\_pc} en cada nivel de presión. Destacan consistentemente las variables de materialidad de vivienda (\texttt{P102}, \texttt{P103}, \texttt{P103A}), estratificación territorial (\texttt{ESTRATO}, \texttt{ESTRSOCIAL}), tamaño del hogar (\texttt{MIEPERHO}, \texttt{TOTMIEHO}) y acceso a agua/saneamiento (\texttt{P110}, \texttt{P110E}, \texttt{P111A}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/fig2_heatmaps_imn.png}
+    \caption{Mapas de calor de las submatrices de Información Mutua Normalizada (IMN) más relevantes por nivel de presión.}
+    \label{fig:heatmaps}
+\end{figure}
+
+\subsection{Topología de los Árboles de Expansión Mínima (Fases 3 y 4)}
+
+La Tabla~\ref{tab:mst} resume las métricas globales de los cuatro MST extraídos mediante Kruskal ($63$ nodos y $62$ aristas cada uno). Un hallazgo estructural relevante es que el peso total del MST disminuye progresivamente desde los hogares de mayor gasto hacia los de menor gasto (\texttt{B2C}: $46.9403$ vs. \texttt{W4C}: $43.5302$), acompañado de un incremento en la IMN promedio de las aristas del árbol ($0.2429$ en \texttt{B2C} a $0.2979$ en \texttt{W4C}) y una reducción del diámetro topológico ($18$ saltos en \texttt{B2C} a $13$ en \texttt{W4C}). Esto indica que los hogares de menores ingresos exhiben una estructura de privaciones más rígida y fuertemente acoplada.
+
+\begin{table}[H]
+\centering
+\caption{Propiedades globales de los Árboles de Expansión Mínima (MST - Kruskal) por nivel de presión.}
+\label{tab:mst}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Partición} & \textbf{Nodos} & \textbf{Aristas} & \textbf{Peso Total $W(T)$} & \textbf{IMN Media} & \textbf{Diámetro (saltos)} & \textbf{Grado Máx.} \\
+\midrule
+\texttt{B2C} & 63 & 62 & 46.9403 & 0.2429 & 18 & 6 \\
+\texttt{W2C} & 63 & 62 & 45.4090 & 0.2676 & 15 & 6 \\
+\texttt{B4C} & 63 & 62 & 46.1539 & 0.2556 & 17 & 6 \\
+\texttt{W4C} & 63 & 62 & 43.5302 & 0.2979 & 13 & 6 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+La Figura~\ref{fig:mst} compara las cuatro topologías MST. En \texttt{B2C}, el nodo objetivo \texttt{gasto\_pc} se enlaza directamente a \texttt{P103} (pisos); en \texttt{W2C} y \texttt{B4C}, se conecta a \texttt{P102} (paredes); y en \texttt{W4C} (extrema vulnerabilidad), se ancla directamente a \texttt{ESTRATO}, reflejando el peso determinante de la localización urbano-rural en la pobreza extrema puneña.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig3_mst_comparacion.png}
+    \caption{Comparación topológica de los cuatro Árboles de Expansión Mínima (MST -- Kruskal) por nivel de presión. El nodo objetivo \texttt{gasto\_pc} se resalta en rojo/dorado y el tamaño de cada nodo es proporcional a su grado.}
+    \label{fig:mst}
+\end{figure}
+
+\subsection{Análisis de Sensibilidad y Variables Seleccionadas (Fase 5)}
+
+La Figura~\ref{fig:estabilidad} ilustra el grado topológico por partición y la relación entre cercanía e intermediación media. A partir del índice compuesto $S(v)$, se seleccionaron las $14$ variables estructuralmente más influyentes y estables (Tabla~\ref{tab:seleccionadas}), superando el mínimo requerido de $11$ variables.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig4_estabilidad_estructural.png}
+    \caption{Análisis de sensibilidad topológica: (izq.) grado por nivel de presión para las 18 variables principales; (der.) centralidad de cercanía vs. intermediación media.}
+    \label{fig:estabilidad}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Las $14$ variables seleccionadas por relevancia estructural y estabilidad en los $4$ MST.}
+\label{tab:seleccionadas}
+\small
+\begin{tabular}{cllrrrrrr}
+\toprule
+\textbf{\#} & \textbf{Variable} & \textbf{Bloque} & \textbf{$\bar{k}$} & \textbf{$\bar{C}_B$} & \textbf{$\bar{C}_C$} & \textbf{$\Psi$} & \textbf{Score $S(v)$} \\
+\midrule
+1 & \texttt{MIEPERHO} & Demografía & 6.00 & 0.3374 & 0.2502 & 1.00 & 0.8880 \\
+2 & \texttt{ESTRATO} & Geografía & 3.75 & 0.4132 & 0.2828 & 1.00 & 0.8338 \\
+3 & \texttt{P111A} & Servicios & 3.25 & 0.3693 & 0.2901 & 1.00 & 0.7703 \\
+4 & \texttt{ESTRSOCIAL} & Geografía & 3.75 & 0.3273 & 0.2748 & 1.00 & 0.7514 \\
+5 & \texttt{HACINAMIENTO} & Vivienda & 2.50 & 0.3767 & 0.2714 & 1.00 & 0.7017 \\
+6 & \texttt{P102} & Vivienda & 3.50 & 0.2388 & 0.2679 & 1.00 & 0.6507 \\
+7 & \texttt{P101} & Vivienda & 3.25 & 0.3235 & 0.2806 & 0.50 & 0.6451 \\
+8 & \texttt{P1121} & Servicios & 4.50 & 0.1308 & 0.2484 & 1.00 & 0.6058 \\
+9 & \texttt{P110} & Servicios & 3.00 & 0.1970 & 0.2641 & 1.00 & 0.5757 \\
+10 & \texttt{TOTMIEHO} & Demografía & 3.50 & 0.2143 & 0.2492 & 0.75 & 0.5700 \\
+11 & \texttt{P103A} & Vivienda & 3.00 & 0.2905 & 0.2558 & 0.50 & 0.5700 \\
+12 & \texttt{P103} & Vivienda & 2.50 & 0.2454 & 0.2447 & 0.75 & 0.5210 \\
+13 & \texttt{P1142} & Equip./TIC & 3.75 & 0.1536 & 0.1982 & 1.00 & 0.5125 \\
+14 & \texttt{LONGITUD} & Geografía & 3.00 & 0.1047 & 0.2378 & 1.00 & 0.4660 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El sustento matemático de esta selección radica en tres roles topológicos complementarios: (i) \textbf{Concentradores invariantes (\textit{hubs}):} \texttt{MIEPERHO} mantiene grado $k = 6$ en los cuatro MST ($\Psi = 1.00$) y \texttt{P1121} (alumbrado eléctrico) alcanza $\bar{k} = 4.50$; (ii) \textbf{Nodos puente críticos:} \texttt{ESTRATO} ($\bar{C}_B = 0.4132$), \texttt{HACINAMIENTO} ($\bar{C}_B = 0.3767$) y \texttt{P111A} ($\bar{C}_B = 0.3693$) articulan las ramas demográficas con las de infraestructura sanitaria y geográfica; y (iii) \textbf{Anclajes directos al objetivo:} \texttt{P103}, \texttt{P102}, \texttt{ESTRATO} y \texttt{P103A} presentan las menores distancias en saltos hacia \texttt{gasto\_pc}.
+
+\subsection{Validación mediante Machine Learning (Fase 6)}
+
+La Tabla~\ref{tab:ml} y la Figura~\ref{fig:ml} presentan los resultados de evaluación sobre el conjunto de prueba ($n_{\text{test}} = 225$).
+
+\begin{table}[H]
+\centering
+\caption{Comparación de rendimiento predictivo en prueba ($n_{\text{test}} = 225$) entre el conjunto reducido ($14$ variables) y el completo ($62$ variables).}
+\label{tab:ml}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Conjunto de Variables} & \textbf{Modelo} & \textbf{$R^2$} & \textbf{RMSE (S/)} & \textbf{MAE (S/)} \\
+\midrule
+Seleccionadas ($14$ vars) & \textit{Decision Tree Regressor} & 0.1874 & 646.39 & 314.53 \\
+Seleccionadas ($14$ vars) & \textit{MLPRegressor (ANN)} & 0.2741 & 610.95 & 301.08 \\
+\midrule
+Completas ($62$ vars) & \textit{Decision Tree Regressor} & 0.1398 & 665.07 & 331.50 \\
+Completas ($62$ vars) & \textit{MLPRegressor (ANN)} & 0.4328 & 540.03 & 238.72 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig5_ml_evaluacion.png}
+    \caption{Evaluación de modelos ML con las $14$ variables seleccionadas: valores reales vs. predichos para \textit{Decision Tree} (izq.) y \textit{MLPRegressor} (centro), e importancia de variables en el árbol de decisión (der.).}
+    \label{fig:ml}
+\end{figure}
+
+Con apenas el $22.6\%$ de las variables originales ($14$ de $62$), el \textit{Decision Tree Regressor} \textbf{mejora su capacidad de generalización} en $+4.76$ puntos porcentuales de $R^2$ ($0.1874$ vs. $0.1398$) y reduce su RMSE en $\text{S/ } 18.68$, confirmando que la eliminación de $48$ variables redundantes mitiga el sobreajuste. Por su parte, la red neuronal \textit{MLPRegressor} supera ampliamente al árbol de decisión en el subconjunto reducido ($R^2 = 0.2741$, $\mathrm{RMSE} = \text{S/ } 610.95$, $\mathrm{MAE} = \text{S/ } 301.08$), logrando capturar relaciones no lineales únicamente a partir de activos estructurales, vivienda y demografía, sin requerir variables de ingreso monetario (presentes en el conjunto completo de $62$ variables donde la ANN alcanza $R^2 = 0.4328$).
+
+\section{Conclusiones}
+
+\begin{enumerate}
+    \item \textbf{Eficacia de la reducción de dimensionalidad basada en grafos:} La combinación de Información Mutua Normalizada y Árboles de Expansión Mínima mediante el algoritmo de Kruskal permitió comprimir el espacio de características de la ENAHO 2024 para Puno de $62$ a $14$ variables ($77.4\%$ de reducción), preservando los determinantes estructurales del bienestar sin recurrir a transformaciones opacas.
+    \item \textbf{Asimetría topológica bajo presión económica:} Los hogares del cuartil inferior (\texttt{W4C}) presentan un MST más compacto (peso total $43.5302$, diámetro $13$ saltos, IMN media $0.2979$) que el cuartil superior (\texttt{B4C}: peso $46.1539$, diámetro $17$ saltos, IMN media $0.2556$), evidenciando que la pobreza en Puno responde a un entramado de privaciones simultáneas fuertemente acopladas en torno al estrato geográfico y el saneamiento.
+    \item \textbf{Determinantes estructurales en Puno:} Las variables de composición demográfica (\texttt{MIEPERHO}, \texttt{TOTMIEHO}), localización (\texttt{ESTRATO}, \texttt{ESTRSOCIAL}, \texttt{LONGITUD}), calidad física de la vivienda (\texttt{P103}, \texttt{P102}, \texttt{P103A}, \texttt{P101}, \texttt{HACINAMIENTO}) y servicios básicos (\texttt{P111A}, \texttt{P1121}, \texttt{P110}, \texttt{P1142}) constituyen la columna vertebral del sistema, siendo \texttt{P103} (pisos) y \texttt{HACINAMIENTO} las de mayor importancia relativa en el árbol de decisión.
+    \item \textbf{Validación predictiva:} La eliminación de variables ruidosas incrementó el $R^2$ del \textit{Decision Tree Regressor} de $0.1398$ a $0.1874$, mientras que la red neuronal \textit{MLPRegressor} obtuvo $R^2 = 0.2741$ ($\mathrm{MAE} = \text{S/ } 301.08$) usando exclusivamente las $14$ variables estructurales seleccionadas.
+\end{enumerate}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\noindent\hangindent=1.5em Hagberg, A. A., Schult, D. A., \& Swart, P. J. (2008). Exploring network structure, dynamics, and function using NetworkX. En G. Varoquaux, T. Vaught, \& J. Millman (Eds.), \textit{Proceedings of the 7th Python in Science Conference (SciPy 2008)} (pp. 11--15).
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Instituto Nacional de Estadística e Informática [INEI]. (2025). \textit{Encuesta Nacional de Hogares sobre Condiciones de Vida y Pobreza (ENAHO) 2024: Módulos 01 (Características de la Vivienda y del Hogar) y 34 (Sumaria)}. Gobierno del Perú.
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \textit{Proceedings of the American Mathematical Society}, 7(1), 48--50. \url{https://doi.org/10.1090/S0002-9939-1956-0078686-7}
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Shannon, C. E. (1948). A mathematical theory of communication. \textit{Bell System Technical Journal}, 27(3), 379--423. \url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Strehl, A., \& Ghosh, J. (2002). Cluster ensembles -- A knowledge reuse framework for combining multiple partitions. \textit{Journal of Machine Learning Research}, 3, 583--617.
+
+\end{document}

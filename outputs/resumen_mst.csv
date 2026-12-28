@@ -1,0 +1,5 @@
+particion,n_nodos,n_aristas,peso_total_mst,imn_promedio_mst,diametro_saltos,grado_maximo
+B2C,63,62,46.9403,0.2429,18,6
+W2C,63,62,45.409,0.2676,15,6
+B4C,63,62,46.1539,0.2556,17,6
+W4C,63,62,43.5302,0.2979,13,6

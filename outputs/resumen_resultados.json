@@ -1,0 +1,162 @@
+{
+  "fase1": {
+    "n_total_puno": 1123,
+    "n_features": 62,
+    "gasto_pc_mean": 592.3277345338806,
+    "gasto_pc_median": 451.5722927517361,
+    "gasto_pc_std": 536.10634229021,
+    "gasto_pc_min": 80.44500732421875,
+    "gasto_pc_max": 6766.43359375,
+    "imputation_log": [
+      {
+        "variable": "P104B1",
+        "n_faltantes": 22,
+        "pct_faltantes": 1.96,
+        "estrategia": "moda",
+        "valor_imputado": 2.0
+      },
+      {
+        "variable": "P104B2",
+        "n_faltantes": 22,
+        "pct_faltantes": 1.96,
+        "estrategia": "moda",
+        "valor_imputado": 2.0
+      },
+      {
+        "variable": "P106A",
+        "n_faltantes": 191,
+        "pct_faltantes": 17.01,
+        "estrategia": "moda",
+        "valor_imputado": 2.0
+      }
+    ],
+    "particiones": [
+      {
+        "particion": "B2C",
+        "n": 561,
+        "media": 884.12,
+        "mediana": 686.7,
+        "std": 629.82,
+        "min": 451.7,
+        "max": 6766.43
+      },
+      {
+        "particion": "W2C",
+        "n": 561,
+        "media": 300.78,
+        "mediana": 296.56,
+        "std": 93.22,
+        "min": 80.45,
+        "max": 451.35
+      },
+      {
+        "particion": "B4C",
+        "n": 280,
+        "media": 1208.88,
+        "mediana": 961.47,
+        "std": 761.65,
+        "min": 686.87,
+        "max": 6766.43
+      },
+      {
+        "particion": "W4C",
+        "n": 280,
+        "media": 219.43,
+        "mediana": 221.55,
+        "std": 47.59,
+        "min": 80.45,
+        "max": 296.36
+      }
+    ]
+  },
+  "fase3_4_mst": [
+    {
+      "particion": "B2C",
+      "n_nodos": 63,
+      "n_aristas": 62,
+      "peso_total_mst": 46.9403,
+      "imn_promedio_mst": 0.2429,
+      "diametro_saltos": 18,
+      "grado_maximo": 6
+    },
+    {
+      "particion": "W2C",
+      "n_nodos": 63,
+      "n_aristas": 62,
+      "peso_total_mst": 45.409,
+      "imn_promedio_mst": 0.2676,
+      "diametro_saltos": 15,
+      "grado_maximo": 6
+    },
+    {
+      "particion": "B4C",
+      "n_nodos": 63,
+      "n_aristas": 62,
+      "peso_total_mst": 46.1539,
+      "imn_promedio_mst": 0.2556,
+      "diametro_saltos": 17,
+      "grado_maximo": 6
+    },
+    {
+      "particion": "W4C",
+      "n_nodos": 63,
+      "n_aristas": 62,
+      "peso_total_mst": 43.5302,
+      "imn_promedio_mst": 0.2979,
+      "diametro_saltos": 13,
+      "grado_maximo": 6
+    }
+  ],
+  "fase5_seleccionadas": [
+    "MIEPERHO",
+    "ESTRATO",
+    "P111A",
+    "ESTRSOCIAL",
+    "HACINAMIENTO",
+    "P102",
+    "P101",
+    "P1121",
+    "P110",
+    "TOTMIEHO",
+    "P103A",
+    "P103",
+    "P1142",
+    "LONGITUD"
+  ],
+  "fase6_ml": [
+    {
+      "Conjunto": "Seleccionadas (14 vars)",
+      "Modelo": "Decision Tree Regressor",
+      "Hiperparametros": "max_depth=6, min_leaf=5",
+      "R2": 0.1874,
+      "RMSE": 646.39,
+      "MAE": 314.53
+    },
+    {
+      "Conjunto": "Seleccionadas (14 vars)",
+      "Modelo": "MLPRegressor (ANN)",
+      "Hiperparametros": "capas=(64,32), relu, alpha=1.0",
+      "R2": 0.2741,
+      "RMSE": 610.95,
+      "MAE": 301.08
+    },
+    {
+      "Conjunto": "Completas (62 vars)",
+      "Modelo": "Decision Tree Regressor",
+      "Hiperparametros": "max_depth=3, min_leaf=5",
+      "R2": 0.1398,
+      "RMSE": 665.07,
+      "MAE": 331.5
+    },
+    {
+      "Conjunto": "Completas (62 vars)",
+      "Modelo": "MLPRegressor (ANN)",
+      "Hiperparametros": "capas=(64,32), relu, alpha=1.0",
+      "R2": 0.4328,
+      "RMSE": 540.03,
+      "MAE": 238.72
+    }
+  ],
+  "n_train": 898,
+  "n_test": 225
+}

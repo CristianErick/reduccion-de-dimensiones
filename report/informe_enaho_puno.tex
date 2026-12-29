@@ -260,7 +260,7 @@ El comportamiento de \texttt{INGTPRHD} (transferencias privadas recibidas anuale
 
 En \textbf{B4C}, el $85.00\%$ de los hogares registran cero en \texttt{INGTPRHD} y los cuantiles se degeneran a un único bin efectivo (la variable queda constante tras discretización). Como consecuencia, su entropía $H = 0$ y $\mathrm{IMN}(\texttt{INGTPRHD}, u) = 0$ para todo $u \neq \texttt{INGTPRHD}$, lo que da $\Sigma_{B4C} = 0.0000$.
 
-En \textbf{W4C}, el $88.57\%$ son ceros pero existen $30$ valores únicos distintos de cero, por lo que la discretización conserva al menos cierta variabilidad (no colapsa a un solo bin). La variable retiene una información mutua muy baja pero no nula con el resto de predictoras, dando $\Sigma_{W4C} = 3.0000$ (promedio $\approx 0.048$ por par sobre 62 pares).
+En \textbf{W4C}, el $88.57\%$ son ceros pero existen $30$ valores únicos distintos de cero, por lo que la discretización no colapsa a un solo bin. En la matriz IMN de W4C hay exactamente $3$ variables constantes (entropía $H=0$) que asignan $\mathrm{IMN}=1.0$ entre ellas mismas: $1+1+1=3.0000$, y $\mathrm{IMN}=0.0$ con las otras $58$ variables. Esto da $\Sigma_{W4C} = 3.0000$. En B4C, \texttt{INGTPRHD} colapsa sola a entropía cero ($\Sigma_{B4C} = 0.0000$), y en W2C hay 3 constantes dando $\Sigma_{W2C} = 2.0000$.
 
 Este es un efecto esperado del método de la pizarra: variables con distribución extremadamente sesgada hacia cero pueden mostrar $\Delta_{25}$ elevado no porque sean discriminativas, sino porque una partición colapsa a entropía cero mientras la otra mantiene dispersión residual. La selección pura por $|\Sigma_{B4C} - \Sigma_{W4C}|$ se mantiene por fidelidad al método, pero cabe notar que de las 14 variables docente, aquellas con entropía colapsada en una partición (como \texttt{INGTPRHD}, \texttt{P1135}, \texttt{P107B1}, \texttt{P1141}) deben interpretarse con cautela.
 
@@ -407,7 +407,7 @@ Unión (26 vars) & MLPClassifier & 82.14 & 0.8600 & 0.7679 & 0.8113 & 0.9158 & 4
 }
 \end{table}
 
-En \texttt{B2C vs W2C}, la fila faltante \textbf{Unión 26 (DT)} reporta $\text{Accuracy} = 64.44\%$, $\text{Precisión} = 0.7051$, $\text{Recall} = 0.4911$, $\text{F1} = 0.5789$, $\text{ROC-AUC} = 0.7127$, con matriz de confusión $\text{TN}=90$, $\text{FP}=23$, $\text{FN}=57$, $\text{TP}=55$. En \texttt{B4C vs W4C} se incluyen las 8 combinaciones completas (DT y MLP para Completas 62, Docente 14, Estudiante 14 y Unión 26).
+En \texttt{B2C vs W2C}, la fila de \textbf{Unión 26 (DT)} reporta $\text{Accuracy} = 64.44\%$, $\text{Precisión} = 0.7051$, $\text{Recall} = 0.4911$, $\text{F1} = 0.5789$, $\text{ROC-AUC} = 0.7127$, con matriz de confusión $\text{TN}=90$, $\text{FP}=23$, $\text{FN}=57$, $\text{TP}=55$. En \texttt{B4C vs W4C} se incluyen las 8 combinaciones completas (DT y MLP para Completas 62, Docente 14, Estudiante 14 y Unión 26).
 
 \section{Conclusiones}
 

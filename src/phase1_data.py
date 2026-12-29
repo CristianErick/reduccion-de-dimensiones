@@ -2,13 +2,10 @@
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
 
 from config import (
     DATA_ENAHO100,
     DATA_SUMARIA,
-    FIGURES_DIR,
     MERGE_KEYS,
     OUTPUTS_DIR,
     TARGET_COL,
@@ -119,58 +116,9 @@ def create_pressure_partitions(df_sorted: pd.DataFrame) -> dict[str, pd.DataFram
     return partitions
 
 
-def plot_partitions(df_sorted: pd.DataFrame, partitions: dict[str, pd.DataFrame]) -> None:
-    """Genera figura 300 DPI con la distribución del gasto per cápita y las particiones de presión."""
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    sns.set_theme(style="whitegrid", context="paper")
-
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2), dpi=300)
-
-    # Panel A: Ranking de gasto_pc con zonas B4C, B2C, W2C, W4C
-    ranks = np.arange(1, len(df_sorted) + 1)
-    y = df_sorted[TARGET_COL].values
-    n = len(df_sorted)
-    n25 = n // 4
-    n50 = n // 2
-
-    axes[0].plot(ranks, y, color="#1f4e79", linewidth=2.0, label="Hogares ordenados")
-    axes[0].axvspan(1, n25, color="#2ca02c", alpha=0.22, label=f"B4C: Top 25% (n={len(partitions['B4C'])})")
-    axes[0].axvspan(n25, n50, color="#6baed6", alpha=0.20, label=f"B2C resto (Top 50% total n={len(partitions['B2C'])})")
-    axes[0].axvspan(n - n50, n - n25, color="#fdae6b", alpha=0.22, label=f"W2C resto (Bottom 50% total n={len(partitions['W2C'])})")
-    axes[0].axvspan(n - n25, n, color="#d62728", alpha=0.22, label=f"W4C: Bottom 25% (n={len(partitions['W4C'])})")
-    axes[0].set_title("Ranking del Gasto Per Cápita Mensual (Puno, ENAHO 2024)", fontsize=11, fontweight="bold")
-    axes[0].set_xlabel("Posición del hogar (mayor a menor gasto)", fontsize=10)
-    axes[0].set_ylabel("Gasto per cápita mensual (S/)", fontsize=10)
-    axes[0].legend(loc="upper right", fontsize=8, frameon=True)
-
-    # Panel B: Boxplot comparativo de los 4 niveles de presión
-    order = ["B4C", "B2C", "W2C", "W4C"]
-    palette = {"B4C": "#2ca02c", "B2C": "#3182bd", "W2C": "#fd8d3c", "W4C": "#d62728"}
-    box_df = pd.concat([
-        partitions[k][[TARGET_COL]].assign(Particion=k) for k in order
-    ], ignore_index=True)
-
-    sns.boxplot(data=box_df, x="Particion", y=TARGET_COL, hue="Particion",
-                order=order, palette=palette, legend=False, ax=axes[1], showfliers=True,
-                flierprops={"marker": "o", "markersize": 3, "alpha": 0.4})
-    axes[1].set_title("Distribución de Gasto Per Cápita por Nivel de Presión", fontsize=11, fontweight="bold")
-    axes[1].set_xlabel("Subconjunto / Nivel de Presión", fontsize=10)
-    axes[1].set_ylabel("Gasto per cápita mensual (S/)", fontsize=10)
-
-    for i, k in enumerate(order):
-        med = partitions[k][TARGET_COL].median()
-        axes[1].text(i, med + 80, f"Med: S/ {med:.0f}", ha="center", va="bottom",
-                     fontsize=8.5, fontweight="bold", color="#222222")
-
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / "fig1_particiones_presion.png", dpi=300, bbox_inches="tight")
-    plt.close(fig)
-
-
 def run_phase1() -> tuple[pd.DataFrame, dict[str, pd.DataFrame], dict]:
-    """Ejecuta toda la Fase 1 y guarda los artefactos tabulares y gráficos."""
+    """Construye la base de Puno y guarda el diccionario y las particiones."""
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     df_raw = load_and_merge_puno()
     df_clean, stats = build_features_and_clean(df_raw)

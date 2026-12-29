@@ -1,5 +1,0 @@
-Conjunto,Modelo,Hiperparametros,R2,RMSE,MAE
-Seleccionadas (14 vars),Decision Tree Regressor,"max_depth=6, min_leaf=5",0.1874,646.39,314.53
-Seleccionadas (14 vars),MLPRegressor (ANN),"capas=(64,32), relu, alpha=1.0",0.2741,610.95,301.08
-Completas (62 vars),Decision Tree Regressor,"max_depth=3, min_leaf=5",0.1398,665.07,331.5
-Completas (62 vars),MLPRegressor (ANN),"capas=(64,32), relu, alpha=1.0",0.4328,540.03,238.72

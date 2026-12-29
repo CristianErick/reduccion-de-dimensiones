@@ -376,6 +376,10 @@ def run_phase6(
     y_25 = np.array([1] * n25 + [0] * n25)
     cls25_df, cls25_art = run_classification_task(df_25, y_25, feature_sets, "B4C vs W4C (25%)")
 
+    predictions = {"real": reg_art["y_test"]}
+    for name, values in reg_art["pred_store"].items():
+        predictions[name] = values["mlp_raw"]
+    pd.DataFrame(predictions).to_csv(OUTPUTS_DIR / "predicciones_mlp.csv", index=False)
     reg_df.to_csv(OUTPUTS_DIR / "resultados_ml_regresion.csv", index=False)
     out_df.to_csv(OUTPUTS_DIR / "resultados_ml_sensibilidad_outliers.csv", index=False)
     cls50_df.to_csv(OUTPUTS_DIR / "resultados_ml_clasificacion_b2c_w2c.csv", index=False)

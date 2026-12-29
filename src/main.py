@@ -7,7 +7,6 @@ from phase2_nmi import run_phase2
 from phase3_4_mst import run_phase3_4
 from phase5_sensitivity import run_phase5
 from phase6_ml import run_phase6
-from plots import generate_all_figures
 
 
 def main() -> None:
@@ -37,8 +36,11 @@ def main() -> None:
     print("\n-- Clasificación B2C vs W2C --")
     print(p6["cls50_df"].to_string(index=False))
 
-    print("\n=== GENERACIÓN DE GRÁFICOS (300 DPI en figuras/) ===")
-    figs = generate_all_figures(df_clean, partitions, nmi_matrices, msts, p5, p6)
+    print("\n=== GENERACIÓN DE GRÁFICOS (300 DPI en figuras/final/) ===")
+    # El módulo de figuras lee los CSV producidos por las seis fases.
+    from figuras_final import draw
+    draw()
+    figs = [f"final/fig{i:02}.png" for i in range(1, 18)]
     print(f"{len(figs)} figuras generadas:", figs)
 
     resumen = {

@@ -13,6 +13,17 @@ venv/
 *.out
 *.synctex.gz
 *.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex(busy)
+report/*.txt
+/tmp/
+.pytest_cache/
+.ipynb_checkpoints/
+*.bak
+*.tmp
 
 # OS
 .DS_Store

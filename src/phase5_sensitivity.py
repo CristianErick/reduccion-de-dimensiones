@@ -1,4 +1,4 @@
-"""Fase 5: Selección estructural dual (Método Docente y Método Estudiante), Índice de Jaccard y Anexo S(v)."""
+"""Fase 5: Selección estructural dual (Método Docente y Método Estudiante) e índice de Jaccard."""
 
 import json
 import numpy as np
@@ -191,41 +191,6 @@ def compute_jaccard_analyses(
     return j_mat, j_methods, nb_df
 
 
-def compute_legacy_sv_metrics(msts: dict[str, nx.Graph]) -> pd.DataFrame:
-    """Calcula el índice compuesto histórico S(v) únicamente para referencia en el Anexo técnico."""
-    order = ["B2C", "W2C", "B4C", "W4C"]
-    all_nodes = [n for n in msts["B2C"].nodes() if n != TARGET_COL]
-    betw_maps = {k: nx.betweenness_centrality(msts[k], weight="weight", normalized=True) for k in order}
-    close_maps = {k: nx.closeness_centrality(msts[k], distance="weight") for k in order}
-
-    records = []
-    for node in all_nodes:
-        degs = [msts[k].degree(node) for k in order]
-        betws = [betw_maps[k][node] for k in order]
-        closes = [close_maps[k][node] for k in order]
-        n_active = sum(1 for d in degs if d >= 2)
-        records.append({
-            "variable": node,
-            "bloque": VARIABLE_DICT[node][0],
-            "deg_mean": round(float(np.mean(degs)), 4),
-            "betw_mean": round(float(np.mean(betws)), 4),
-            "close_mean": round(float(np.mean(closes)), 4),
-            "estabilidad_puente": round(n_active / 4.0, 2),
-        })
-
-    df = pd.DataFrame(records)
-    for col in ["deg_mean", "betw_mean", "close_mean"]:
-        cmin, cmax = df[col].min(), df[col].max()
-        df[f"{col}_norm"] = (df[col] - cmin) / (cmax - cmin + 1e-12)
-    df["score_estructural"] = (
-        0.35 * df["deg_mean_norm"]
-        + 0.35 * df["betw_mean_norm"]
-        + 0.15 * df["close_mean_norm"]
-        + 0.15 * df["estabilidad_puente"]
-    ).round(4)
-    return df.sort_values("score_estructural", ascending=False).reset_index(drop=True)
-
-
 def run_phase5(
     nmi_matrices: dict[str, pd.DataFrame],
     msts: dict[str, nx.Graph],
@@ -237,7 +202,6 @@ def run_phase5(
     df_doc, vars_doc = compute_teacher_method(nmi_matrices, msts, n_select=n_select)
     df_est, vars_est = compute_student_method(msts, n_select=n_select)
     j_mst_df, j_methods, j_nb_df = compute_jaccard_analyses(msts, vars_doc, vars_est)
-    df_legacy = compute_legacy_sv_metrics(msts)
 
     df_doc.to_csv(OUTPUTS_DIR / "ranking_docente_62.csv", index=False)
     df_doc.head(n_select).to_csv(OUTPUTS_DIR / "seleccion_docente_14.csv", index=False)
@@ -245,7 +209,6 @@ def run_phase5(
     df_est.head(n_select).to_csv(OUTPUTS_DIR / "seleccion_estudiante_14.csv", index=False)
     j_mst_df.to_csv(OUTPUTS_DIR / "jaccard_mst_4x4.csv")
     j_nb_df.to_csv(OUTPUTS_DIR / "jaccard_vecindario_nodos.csv", index=False)
-    df_legacy.to_csv(OUTPUTS_DIR / "anexo_sv_legacy.csv", index=False)
 
     with open(OUTPUTS_DIR / "jaccard_metodos.json", "w", encoding="utf-8") as f:
         json.dump(j_methods, f, indent=2, ensure_ascii=False)
@@ -258,5 +221,4 @@ def run_phase5(
         "j_mst_df": j_mst_df,
         "j_methods": j_methods,
         "j_nb_df": j_nb_df,
-        "df_legacy": df_legacy,
     }

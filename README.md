@@ -1,31 +1,52 @@
-# Reducción de Dimensiones basada en Estructura de Datos: Análisis de los Determinantes del Gasto Per Cápita de los Hogares en la Región Puno mediante ENAHO (INEI 2024)
+# Reducción de dimensiones en el gasto de los hogares de Puno
 
-Proyecto académico del curso **Estructura de Datos Avanzadas** — Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional del Altiplano (Puno, Perú).
+Proyecto de Estructura de Datos Avanzadas de la Universidad Nacional del Altiplano – Puno.
 
-## Estructura del Proyecto
+[Informe en PDF](report/informe_enaho_puno_final.pdf) · [Presentación HTML](presentacion_enaho_puno_dinamica_v2.html) · [Código LaTeX](report/informe_enaho_puno_final.tex)
 
-- `src/config.py`: Rutas, hiperparámetros (`RANDOM_STATE=42`, `N_BINS=5`) y diccionario de las 62 variables predictoras.
-- `src/phase1_data.py`: Carga y cruce de `Sumaria-2024.csv` y `Enaho01-2024-100.csv` (Puno, `UBIGEO` `21*`), limpieza, imputación y particiones de presión (`B2C`, `W2C`, `B4C`, `W4C`).
-- `src/phase2_nmi.py`: Discretización por cuantiles (`KBinsDiscretizer`) y cálculo de matrices simétricas de Información Mutua Normalizada (IMN).
-- `src/phase3_4_mst.py`: Modelado como grafo completo ponderado ($d(u,v) = 1 - \text{IMN}(u,v)$) y extracción de Árboles de Expansión Mínima (MST) mediante el algoritmo de Kruskal.
-- `src/phase5_sensitivity.py`: Métricas topológicas (`degree`, `betweenness_centrality`, `closeness_centrality`), análisis de estabilidad y selección de 14 variables estructurales.
-- `src/phase6_ml.py`: Validación mediante `DecisionTreeRegressor` y `MLPRegressor` (80/20 train/test) comparando 14 variables seleccionadas frente a las 62 originales.
-- `src/main.py`: Orquestador completo de las Fases 1 a 6.
-- `figures/`: Gráficos en PNG a 300 DPI.
-- `outputs/`: Tablas CSV y resumen JSON con las métricas reales ejecutadas.
-- `report/informe_enaho_puno.tex` y `report/informe_enaho_puno.pdf`: Informe académico formal en LaTeX/PDF.
+## Pregunta de investigación
+
+¿Qué información se conserva al reducir 62 predictores a 14 para estimar el gasto mensual por persona? El análisis usa 1,123 hogares de Puno de la ENAHO 2024. Compara dos criterios de selección.
+
+- **Docente.** Ordena las variables por el cambio en sus asociaciones entre los cuartiles extremos del gasto.
+- **Estudiante.** Suma las conexiones de cada variable en cuatro árboles de expansión mínima.
+
+Las dos listas coinciden en P101 y P103A. Se comparan las listas por separado, su unión y el conjunto completo mediante un árbol de decisión y una red neuronal.
+
+## Datos y resultados
+
+Los archivos fuente proceden del [portal de Microdatos del INEI](https://proyectos.inei.gob.pe/microdatos/), encuesta ENAHO 2024.
+
+| Módulo | Archivo |
+|---|---|
+| 01 · Vivienda | [Enaho01-2024-100.csv](966-Modulo01/966-Modulo01/Enaho01-2024-100.csv) |
+| 34 · Sumaria | [Sumaria-2024.csv](966-Modulo34/966-Modulo34/Sumaria-2024.csv) |
+
+La carpeta [outputs](outputs/) incluye el [diccionario](outputs/diccionario_variables.csv), las matrices de información mutua, las aristas de los árboles, las selecciones y los [resultados de regresión](outputs/resultados_ml_regresion.csv). Las [17 figuras](figuras/final/) se generan a 300 DPI.
+
+Las listas se seleccionaron con la muestra completa y algunos predictores son proporciones calculadas con el gasto total. Estos límites deben tenerse en cuenta al interpretar las predicciones.
 
 ## Ejecución
 
+Desde la raíz del repositorio, con Python 3.13 y un entorno virtual activo, ejecutar
+
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python src/main.py
 ```
 
-Para compilar el informe LaTeX a PDF:
+El programa prepara la base, construye los grafos, selecciona las variables, entrena los modelos y actualiza las figuras. La semilla es 42. Para regenerar únicamente los gráficos desde los CSV incluidos, ejecutar `python src/figuras_final.py`.
+
+## Compilación del informe
+
+El informe se puede compilar directamente con pdfLaTeX y los gráficos incluidos, sin volver a entrenar los modelos.
 
 ```bash
 cd report
-pdflatex -interaction=nonstopmode informe_enaho_puno.tex
-pdflatex -interaction=nonstopmode informe_enaho_puno.tex
+pdflatex -interaction=nonstopmode -halt-on-error informe_enaho_puno_final.tex
+pdflatex -interaction=nonstopmode -halt-on-error informe_enaho_puno_final.tex
+cd ..
+python src/verificar_final.py
 ```
+
+La verificación requiere `pdftotext` en el PATH. Comprueba el PDF, las figuras y las cifras de las tablas de regresión, sensibilidad y clasificación. El texto del informe se mantiene en el archivo LaTeX. Para ver la presentación, descargar el HTML y abrirlo en un navegador.

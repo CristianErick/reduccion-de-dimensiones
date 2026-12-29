@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,caption,xcolor,microtype,tabularx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Reducción de dimensiones y gasto de los hogares de Puno},pdfauthor={Cristian Erick Cauna Anquise},pdfsubject={ENAHO 2024}}
+\captionsetup{labelfont=bf,font=small,skip=5pt}
+\setlength{\heavyrulewidth}{.65pt}
+\setlength{\lightrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\large\bfseries Universidad Nacional del Altiplano -- Puno}\\[4pt]
+Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas\\
+Escuela Profesional de Ingeniería de Sistemas
+\par\vfill
+{\LARGE\bfseries Reducción de dimensiones para estudiar el gasto por persona en los hogares de Puno\par}
+\bigskip
+{\large\itshape Selección de variables mediante información mutua y árboles de expansión mínima (ENAHO 2024)\par}
+\vfill
+\begin{tabular}{@{}rl@{}}
+\textbf{Curso} & Estructura de Datos Avanzadas\\[6pt]
+\textbf{Semestre} & 2026-II\\[6pt]
+\textbf{Estudiante} & Cristian Erick Cauna Anquise\\[6pt]
+\textbf{Código de Matrícula} & 241200
+\end{tabular}
+\par\vfill
+{\footnotesize\textbf{Repositorio:} \url{https://github.com/CristianErick/reduccion-de-dimensiones.git}\par
+\textbf{Dataset:} \url{https://proyectos.inei.gob.pe/microdatos/}\par}
+\vfill
+Puno, Perú\\Diciembre de 2026
+\end{center}
+\clearpage
+\section*{Resumen}
+¿Cuánta información se conserva al trabajar con una lista corta de variables? Se analizaron 1,123 hogares de Puno. A partir de 62 predictores se formaron dos listas de 14, una reducción del 77.4\%. El método del Docente elige las variables cuyas relaciones cambian más entre grupos de gasto. El del Estudiante elige las más conectadas en los árboles.
+
+Los árboles de los cuartiles extremos comparten pocas conexiones. El índice de Jaccard es \mbox{$J(\text{B4C}, \text{W4C}) = 0.2653$}. Las listas solo coinciden en P101 y P103A. Su índice de Jaccard es \mbox{$J(\text{Docente}, \text{Estudiante}) = 0.0769$}.
+
+La red neuronal (MLP) con la lista completa obtuvo $R^2=0.4624$ en soles y $R^2_{\log}=0.5217$ en logaritmos. Al retirar de la evaluación solo el hogar con gasto de S/~6,766.43, el $R^2$ en soles pasó de 0.4624 a 0.6505.
+
+Al clasificar hogares, las exactitudes del MLP con las listas Estudiante y Completas fueron 70.67\%--76.00\% en mitades y 78.57\%--91.07\% en extremos, respectivamente. Distinguir los extremos fue más sencillo que separar hogares cercanos a la mediana.
+
+\medskip\textbf{Palabras clave.} ENAHO 2024, reducción de dimensiones, información mutua normalizada, árbol de expansión mínima, Kruskal, regresión, clasificación.
+\clearpage
+\renewcommand{\contentsname}{Índice general}
+\tableofcontents
+\clearpage
+\section{Introducción}
+En Puno, dos hogares con el mismo gasto mensual pueden tener distintos niveles de gasto por persona si uno tiene más integrantes. También difieren en sus viviendas y en el acceso a servicios. La ENAHO permite investigar qué características se relacionan entre sí y cuáles ayudan a distinguir hogares con distintos gastos (INEI, 2025).
+
+\textbf{Objetivo general.} Evaluar si una selección de 14 variables conserva información suficiente para estimar el gasto por persona y distinguir grupos de gasto en Puno.
+
+\textbf{Objetivos específicos}
+\begin{enumerate}
+\item Construir una base de hogares y ordenar sus gastos mensuales por persona.
+\item Representar las asociaciones de cada grupo mediante un árbol.
+\item Comparar las listas que se obtienen por cambio de asociación y por grado acumulado.
+\item Medir el error en soles, la influencia del gasto máximo y los aciertos al clasificar hogares.
+\end{enumerate}
+\section{Metodología}
+\subsection{Datos y grupos de gasto}
+\textbf{Dataset:} \url{https://proyectos.inei.gob.pe/microdatos/}\par
+Se unieron los módulos 01 (Vivienda) y 34 (Sumaria) por año, mes, conglomerado, vivienda y hogar. Se conservaron los registros de Puno cuyo UBIGEO empieza por 21. Cada fila representa un hogar y tiene el mismo peso en el análisis.
+\[
+\text{gasto\_pc}=\frac{\text{GASHOG2D}}{12\times\text{MIEPERHO}}
+=\frac{\text{gasto anual del hogar}}{12\times\text{número de miembros}}.
+\]
+Para evitar que el modelo copie el resultado, se retiraron de los predictores el objetivo, GASHOG2D, GASHOG1D, GRU11HD--GRU81HD, G05HD, SG23--SG42, INGHOG1D e INGHOG2D. También se excluyeron FACTOR07, UBIGEO y las llaves AÑO, MES, CONGLOME, VIVIENDA y HOGAR. Los faltantes de P104B1, P104B2 y P106A se completaron con la moda, la respuesta más frecuente.
+
+\textbf{Mitades.} B2C reúne los 561 hogares con mayor gasto por persona y W2C los 561 con menor gasto. Se deja fuera el hogar central para mantener grupos iguales.
+
+\textbf{Extremos.} B4C reúne los 280 hogares del extremo superior y W4C los 280 del inferior. Son grupos de la muestra, no categorías oficiales de pobreza.
+\clearpage
+\subsection{Cómo se mide la relación entre variables}
+En cada grupo, se ordenaron los valores de las variables continuas y se distribuyeron por cuantiles en hasta $q = 5$ intervalos. Si muchos valores coinciden, pueden quedar menos intervalos. Las respuestas categóricas conservan sus códigos.
+
+La \textbf{entropía} mide la incertidumbre de una respuesta (Shannon, 1948). Si todos los hogares dan la misma respuesta, su entropía es cero. La información mutua indica cuánto se reduce la incertidumbre sobre una variable al conocer otra. La información mutua normalizada (IMN) permite comparar pares en una escala de cero a uno.
+\[
+H(X)=-\sum_i p_i\log_2 p_i,\qquad
+\mathrm{IMN}(X,Y)=\frac{2I(X;Y)}{H(X)+H(Y)}.
+\]
+Cuando ambas variables son constantes, el programa asigna similitud uno por convenio. Esa coincidencia no permite distinguir hogares.
+\subsection{Del grafo completo al árbol}
+Cada variable y el gasto forman un nodo. Se conecta cada par con distancia $d = 1 - \text{IMN}$. Cuanto mayor es la asociación, menor es la distancia.
+\[
+|V|=63,\qquad |E|=\binom{63}{2}=1,953.
+\]
+El algoritmo ordena las conexiones de menor a mayor distancia (Kruskal, 1956). La estructura \textit{Union-Find} (DSU) comprueba si los extremos ya están unidos por un camino. Si lo están, se descarta la conexión para evitar un ciclo. Si pertenecen a grupos distintos, los une. El árbol de expansión mínima (MST) conecta todos los nodos con 62 aristas. Se usó NetworkX para representar los grafos (Hagberg et al., 2008). Calcular la matriz cuesta $O(|V|^2\cdot n)$ para $n$ hogares y ordenar las aristas en Kruskal cuesta $O(|E|\,\log |E|)$.
+\subsection{Método del Docente}
+Se suman las asociaciones de cada fila, sin la diagonal. Se eligen las mayores diferencias absolutas entre extremos, $\Delta=|\Sigma_{\mathrm{B4C}}-\Sigma_{\mathrm{W4C}}|$.
+
+\textbf{Ejemplo de clase.} Las sumas siguientes son puntos ilustrativos de dos grupos agrícolas. No representan mediciones de IMN de la encuesta.
+\begin{center}\small\begin{tabular}{lcccl}\toprule Variable & Grupo alto & Grupo bajo & Diferencia & Elegida\\\midrule
+$X_1$ & 20 & 21 & 1 & No \\
+$X_2$ & 26 & 33 & 7 & Sí \\
+$X_3$ & 17 & 18 & 1 & No \\
+$X_4$ & 29 & 30 & 1 & No \\
+$X_5$ & 32 & 30 & 2 & Sí \\
+\bottomrule\end{tabular}\end{center}
+Se eligen $X_2$ y $X_5$. Con $m$ pares, sumar distancias da $m - \Sigma$. Al restar los grupos, $m$ se cancela y $|(m-\Sigma_B)-(m-\Sigma_W)| = |\Sigma_B-\Sigma_W|$. Ambos cálculos dan el mismo orden.
+\clearpage
+\textbf{¿Por qué $K=14$?} Se fijó el mismo tamaño en ambos métodos para comparar listas breves. Permite retener los nodos centrales del método por grado y reducir 77.4\% los predictores. Es una decisión de diseño, sin afirmar que sea el único tamaño adecuado.
+\subsection{Método del Estudiante}
+El grado $k$ de un nodo cuenta sus conexiones directas. Una hoja tiene una sola conexión. Se suman los grados del mismo predictor en los cuatro árboles.
+\[
+K_{\text{total}} = k_{\text{B2C}} + k_{\text{W2C}} + k_{\text{B4C}} + k_{\text{W4C}}.
+\]
+Si hay empate en el grado total, se prefiere el predictor que aparece más veces como no-hoja. El tercer criterio suma la IMN del nodo con sus vecinos en cada MST y promedia las cuatro sumas. Se prefiere el mayor promedio. El gasto queda fuera de las listas.
+\subsection{Qué tienen en común dos conjuntos}
+El índice divide el número de elementos compartidos entre el total de elementos distintos (Jaccard, 1901). Se calcula con $J(A, B) = |A \cap B| / |A \cup B|$. Se aplica en tres niveles.
+\begin{itemize}
+\item \textbf{Árboles.} Se comparan las aristas de cada par de MST.
+\item \textbf{Métodos.} Se comparan los códigos seleccionados por cada lista.
+\item \textbf{Vecindarios.} Para un nodo $v$, $J_v$ compara sus vecinos en B4C y W4C.
+\end{itemize}
+\subsection{Evaluación de los modelos}
+Se utilizó una división estratificada 80/20 con \texttt{RANDOM\_STATE = 42}. En regresión se conservaron las proporciones por cuartil ($n_{\text{train}}=898$, $n_{\text{test}}=225$). En clasificación se conservaron las proporciones de cada clase. Las listas IMN/MST se obtuvieron con los 1,123 hogares, por lo que su evaluación puede ser optimista.
+
+Se compararon Completas (62), Docente (14), Estudiante (14) y Unión (26). El árbol de decisión (DT) divide los hogares con preguntas sucesivas. La red neuronal (MLP) combina las entradas y aprende de sus errores. Para la red se usó \texttt{StandardScaler}. Los ajustes se eligieron en entrenamiento con \texttt{GridSearchCV} de cinco pliegues (Pedregosa et al., 2011).
+
+\textbf{Regresión.} Se midieron el ajuste $(R^2)$, la raíz del error cuadrático medio (RMSE) y el error absoluto medio (MAE). También se estimó $R^2_{\log}$ sobre el logaritmo del gasto, que reduce el efecto de los valores muy altos.
+
+\textbf{Clasificación.} Se predijo el grupo alto o bajo en mitades y extremos. Se registraron exactitud, precisión, recall, F1 y los cuatro recuentos de la matriz de confusión.
+\par\textbf{Ajustes elegidos para Completas.} En soles, DT usó profundidad 3, mínimo por hoja 5 y MLP, capas (64, 32), alfa 1.0, tasa inicial 0.001. En mitades, DT usó profundidad 6, mínimo por hoja 15 y MLP, capas (64, 32), alfa 1.0. En extremos, DT usó profundidad 8, mínimo por hoja 20 y MLP, capas (32, 16), alfa 1.0.
+\clearpage
+\section{Resultados}
+\subsection{¿Cuánto gastan los hogares por persona?}
+El gasto mensual por persona varió entre S/~80.45 y S/~6,766.43. La mediana fue S/~451.57. La media, S/~592.33, fue mayor porque algunos hogares registraron gastos elevados.
+\begin{table}[H]\centering\caption{Gasto mensual por persona en soles. DE indica desviación estándar.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrrr}\toprule
+Grupo & $n$ & Media & Mediana & DE & Mínimo & Máximo \\\midrule
+B2C & 561 & 884.12 & 686.70 & 629.82 & 451.70 & 6,766.43 \\
+W2C & 561 & 300.78 & 296.56 & 93.22 & 80.45 & 451.35 \\
+B4C & 280 & 1,208.88 & 961.47 & 761.65 & 686.87 & 6,766.43 \\
+W4C & 280 & 219.43 & 221.55 & 47.59 & 80.45 & 296.36 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.27\textheight,keepaspectratio]{../figuras/final/fig01.png}\caption{El histograma incluye todos los hogares. Las cajas resumen la zona central de cada grupo.}\end{figure}
+Los predictores combinan información de la vivienda, la composición del hogar, los servicios y los recursos económicos. La figura siguiente muestra cuántas variables aporta cada bloque.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.26\textheight,keepaspectratio]{../figuras/final/fig02.png}\caption{Distribución de los predictores por tema.}\end{figure}
+\clearpage
+\subsection{Relaciones entre variables}
+Cada celda compara dos variables. Los tonos más oscuros indican mayor IMN. La diagonal compara cada variable consigo misma. Para interpretar las relaciones entre variables distintas hay que mirar fuera de esa diagonal.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.43\textheight,keepaspectratio]{../figuras/final/fig03.png}\caption{Gasto y variables más relacionadas con él en cada grupo. La selección de ejes cambia por grupo.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.26\textheight,keepaspectratio]{../figuras/final/fig04.png}\caption{B4C menos W4C. El azul indica mayor asociación en B4C y el rojo en W4C. La escala es asimétrica (aprox. $-1.0$ a $+0.2$).}\end{figure}
+\clearpage
+\subsection{Los cuatro árboles y sus conexiones}
+\begin{table}[H]\centering\caption{Propiedades de los árboles de expansión mínima.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrrr}\toprule
+Grupo & Nodos & Aristas & Peso & IMN media & Diámetro & Grado máx. \\\midrule
+B2C & 63 & 62 & 46.9403 & 0.2429 & 18 & 6 \\
+W2C & 63 & 62 & 45.4090 & 0.2676 & 15 & 6 \\
+B4C & 63 & 62 & 46.1539 & 0.2556 & 17 & 6 \\
+W4C & 63 & 62 & 43.5302 & 0.2979 & 13 & 6 \\
+\bottomrule\end{tabular}
+\end{table}
+El peso suma las distancias del árbol. El diámetro cuenta los pasos del camino más largo entre dos nodos. En B4C mide 17 pasos y en W4C mide 13. El segundo árbol conecta sus extremos en menos pasos.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{../figuras/final/fig05.png}\caption{El nodo naranja representa el gasto. El tamaño de cada punto aumenta con su grado.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{../figuras/final/fig06.png}\caption{Los árboles comparten 26 conexiones azules. Cada grupo tiene 36 conexiones propias en naranja. Los nodos conservan su posición para facilitar la comparación.}\end{figure}
+\clearpage
+\subsection{Selección y comparación de variables}\subsubsection{Método del Docente}
+Las primeras columnas muestran la suma de IMN de cada variable con las demás. El orden depende del cambio absoluto entre B4C y W4C. Las últimas columnas indican si también cambia el número de conexiones en el árbol.
+\begin{table}[H]\centering\caption{Variables ordenadas por $|\Sigma_{\mathrm{B4C}}-\Sigma_{\mathrm{W4C}}|$.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrrrr}\toprule
+Puesto & Código & $\Sigma_{\text{B4C}}$ & $\Sigma_{\text{W4C}}$ & $\Delta$ & $k_B$ & $k_W$ & $|\Delta k|$ \\
+\midrule
+1 & \texttt{INGTPRHD} & 0.0000 & 3.0000 & 3.0000 & 1 & 1 & 0 \\
+2 & \texttt{P1135} & 0.4691 & 3.0000 & 2.5309 & 1 & 1 & 0 \\
+3 & \texttt{P107B1} & 0.7131 & 3.0000 & 2.2869 & 2 & 4 & 2 \\
+4 & \texttt{P103} & 3.6264 & 1.8021 & 1.8243 & 3 & 1 & 2 \\
+5 & \texttt{INGTPUHD} & 1.2022 & 2.6210 & 1.4188 & 2 & 2 & 0 \\
+6 & \texttt{P1141} & 1.5949 & 3.0000 & 1.4051 & 2 & 1 & 1 \\
+7 & \texttt{P101} & 2.6229 & 3.9681 & 1.3452 & 1 & 5 & 4 \\
+8 & \texttt{P1143} & 1.7203 & 0.4399 & 1.2804 & 2 & 1 & 1 \\
+9 & \texttt{P104A} & 3.2001 & 2.0219 & 1.1782 & 3 & 1 & 2 \\
+10 & \texttt{NBI1} & 1.0809 & 2.2270 & 1.1461 & 2 & 2 & 0 \\
+11 & \texttt{P1171\$01} & 2.1974 & 1.0527 & 1.1446 & 1 & 1 & 0 \\
+12 & \texttt{P103A} & 4.4792 & 3.3666 & 1.1125 & 5 & 1 & 4 \\
+13 & \texttt{INGNETHD} & 2.7827 & 1.6751 & 1.1077 & 1 & 2 & 1 \\
+14 & \texttt{NBI2} & 0.8420 & 1.8406 & 0.9987 & 1 & 3 & 2 \\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize En W4C, INGTPRHD, P1135, P107B1 y P1141 quedan constantes al discretizar (IMN de 1.0 entre sí). INGTPRHD tiene 248 ceros de 280. P1135 y P1141 valen cero y P107B1 vale 2 en todo el grupo.\par
+Se calculó $\Delta$ antes de redondear las sumas. Restar los valores impresos puede dar diferencias de $\pm 0.0001$ en P1171\$01, P103A, INGNETHD y NBI2.\end{minipage}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{../figuras/final/fig07.png}\caption{Cambio de las asociaciones entre los extremos del gasto.}\end{figure}
+La primera posición de INGTPRHD requiere cautela. Un puntaje alto puede aparecer porque varias respuestas son constantes dentro de un grupo. Por sí solo, el puntaje no demuestra que una variable explique el gasto.
+\clearpage
+\subsubsection{Método del Estudiante}
+La lista comienza con MIEPERHO, que cuenta los miembros del hogar. Su grado acumulado es 24. La columna no-hoja indica cuántas veces una variable se conecta con al menos otras dos.
+\begin{table}[H]\centering\caption{Grado de cada variable y suma de conexiones en los cuatro árboles.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrrr}\toprule
+Código & B2C & W2C & B4C & W4C & $K_{\text{total}}$ & No-hoja \\\midrule
+\texttt{MIEPERHO} & 6 & 6 & 6 & 6 & 24 & 4/4 \\
+\texttt{P1121} & 4 & 4 & 5 & 5 & 18 & 4/4 \\
+\texttt{P1142} & 2 & 4 & 4 & 5 & 15 & 4/4 \\
+\texttt{ESTRATO} & 4 & 3 & 4 & 4 & 15 & 4/4 \\
+\texttt{ESTRSOCIAL} & 3 & 4 & 4 & 4 & 15 & 4/4 \\
+\texttt{P102} & 4 & 4 & 3 & 3 & 14 & 4/4 \\
+\texttt{TOTMIEHO} & 2 & 5 & 1 & 6 & 14 & 3/4 \\
+\texttt{P111A} & 3 & 3 & 3 & 4 & 13 & 4/4 \\
+\texttt{P101} & 1 & 6 & 1 & 5 & 13 & 2/4 \\
+\texttt{P110} & 4 & 2 & 4 & 2 & 12 & 4/4 \\
+\texttt{LONGITUD} & 3 & 3 & 3 & 3 & 12 & 4/4 \\
+\texttt{P103A} & 5 & 1 & 5 & 1 & 12 & 2/4 \\
+\texttt{P1132} & 4 & 3 & 3 & 1 & 11 & 3/4 \\
+\texttt{HACINAMIENTO} & 3 & 3 & 2 & 2 & 10 & 4/4 \\
+\bottomrule\end{tabular}
+\end{table}
+{\small\textbf{Desempate en el corte.} \texttt{HACINAMIENTO} e \texttt{INGMO2HD} empatan en grado total (10) y frecuencia de no-hoja (4/4). El promedio de las sumas de IMN con los vecinos decide el orden: 0.5214 (puesto 14) y 0.5117 (puesto 15), respectivamente.\par}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{../figuras/final/fig08.png}\caption{Grado acumulado y frecuencia de no-hoja entre paréntesis. Se resalta P1132 en naranja como ejemplo de lectura.}\end{figure}
+\textbf{Cómo leer P1132.} El uso de gas en balón tiene grados 4, 3, 3 y 1. La suma es 11. Solo es hoja en W4C, de modo que aparece como no-hoja en 3 de los 4 árboles.
+\clearpage
+\subsubsection{Coincidencia entre árboles y listas}
+\begin{table}[H]\centering\caption{Jaccard de las aristas de los cuatro árboles.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrr}\toprule
+Árbol & B2C & W2C & B4C & W4C \\\midrule
+B2C & 1.0000 & 0.3778 & 0.5696 & 0.3053 \\
+W2C & 0.3778 & 1.0000 & 0.3778 & 0.5309 \\
+B4C & 0.5696 & 0.3778 & 1.0000 & 0.2653 \\
+W4C & 0.3053 & 0.5309 & 0.2653 & 1.0000 \\
+\bottomrule\end{tabular}
+\end{table}
+B4C y W4C comparten 26 de 98 conexiones distintas. Su índice es 26/98 = 0.2653. Un valor cercano a cero indica que muchas conexiones cambian de un grupo a otro.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.25\textheight,keepaspectratio]{../figuras/final/fig09.png}\caption{El tono más oscuro indica más conexiones compartidas.}\end{figure}
+Las listas tienen en común P101 y P103A, que describen el tipo de vivienda y el material del techo. Su unión contiene 26 variables. El índice entre métodos es 2/26 = 0.0769.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{../figuras/final/fig10.png}\caption{Las dos listas comparten los códigos de la zona central.}\end{figure}
+\clearpage
+\textbf{¿Qué variables mantienen sus vecinos?}
+ESTRATO conserva 3 vecinos de 5 distintos entre B4C y W4C. Por tanto, $J_v = 0.60$. Una hoja puede tener estabilidad máxima si conserva su único vecino.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{../figuras/final/fig11.png}\caption{Nodos de mayor y menor estabilidad de vecindario entre B4C y W4C. Se muestra una selección cuando hay empates.}\end{figure}
+\textbf{Variables fuera de las dos listas cortas.} La tabla muestra los puestos de diez predictores que quedaron por debajo del corte de 14 en ambos métodos. Siguen presentes en la lista completa.
+\begin{table}[H]\centering\caption{Diez predictores excluidos de las listas cortas.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrr}\toprule
+Variable & Puesto docente & Puesto estudiante & $\Delta$ & $K_{\text{total}}$ \\\midrule
+\texttt{PCT\_VIV} & 16 & 37 & 0.9536 & 6 \\
+\texttt{NBI3} & 32 & 35 & 0.6015 & 6 \\
+\texttt{ALTITUD} & 59 & 38 & 0.0670 & 6 \\
+\texttt{P106A} & 44 & 36 & 0.2627 & 6 \\
+\texttt{INGINDHD} & 61 & 47 & 0.0297 & 5 \\
+\texttt{PCT\_TRANSP} & 52 & 49 & 0.1158 & 5 \\
+\texttt{P1171\$02} & 58 & 50 & 0.0696 & 4 \\
+\texttt{P1171\$12} & 22 & 51 & 0.8588 & 4 \\
+\texttt{RATIO\_DEP} & 62 & 54 & 0.0104 & 4 \\
+\texttt{PCT\_ALIM} & 53 & 62 & 0.1002 & 4 \\
+\bottomrule\end{tabular}
+\end{table}
+PCT\_VIV, la proporción destinada a vivienda, quedó cerca del corte docente (puesto \#16, $\Delta=0.9536$). NBI3 identifica la ausencia de servicios higiénicos. P111A, incluida en la lista del Estudiante, distingue varias formas de acceso a esos servicios.
+\clearpage
+\subsection{Evaluación de los modelos}\subsubsection{Regresión en soles y logaritmos}
+El MLP con la lista completa obtuvo el mayor $R^2$ en soles. Para el árbol, el mejor resultado fue Estudiante ($R^2=0.2217$). Un error menor es preferible tanto en RMSE como en MAE.
+\begin{table}[H]\centering\caption{Estimación del gasto mensual por persona en la muestra de prueba.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrr}\toprule
+Lista & Modelo & $R^2$ & RMSE (S/) & MAE (S/) & $R^2_{\log}$ \\\midrule
+Completas (62) & DT & 0.1398 & 665.07 & 331.50 & 0.3217 \\
+Completas (62) & MLP & 0.4624 & 525.77 & 233.31 & 0.5217 \\
+Docente (14) & DT & 0.2076 & 638.32 & 318.89 & 0.2773 \\
+Docente (14) & MLP & 0.1910 & 644.96 & 330.76 & 0.1704 \\
+Estudiante (14) & DT & 0.2217 & 632.61 & 323.08 & 0.2136 \\
+Estudiante (14) & MLP & 0.2298 & 629.31 & 318.19 & 0.3383 \\
+Unión (26) & DT & 0.1916 & 644.73 & 313.48 & 0.2702 \\
+Unión (26) & MLP & 0.3383 & 583.30 & 294.27 & 0.3007 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.27\textheight,keepaspectratio]{../figuras/final/fig12.png}\caption{Comparación del árbol y la red neuronal. Los errores se expresan en soles.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.175\textheight,keepaspectratio]{../figuras/final/fig13.png}\caption{MLP Completas. La diagonal marca predicciones perfectas. Un residuo positivo indica que el modelo estimó menos de lo observado.}\end{figure}
+\clearpage
+\subsubsection{Por qué el ajuste es moderado y qué mide la exactitud}
+\begin{enumerate}
+\item \textbf{El $R^2$ mide variación explicada.} Compara la suma de errores al cuadrado con la que se obtendría al predecir la media. No es una nota sobre cien ni un porcentaje de aciertos. El MAE promedia el tamaño de los errores. El RMSE da más peso a los mayores.
+
+\item \textbf{Un solo hogar pesa mucho.} El máximo de S/~6,766.43 equivale a unas 15 veces la mediana de S/~451.57. Con MLP Completas concentra 56.18\% del error cuadrático total. Al retirarlo quedan 224 hogares, el $R^2$ pasa de 0.4624 a 0.6505 y el RMSE baja de S/~525.77 a S/~348.82.
+
+\item \textbf{La encuesta ofrece información parcial.} Se excluyeron los importes que permitirían reconstruir directamente el gasto. La lista completa conserva proporciones calculadas con el gasto total, lo que limita su uso si se desconoce ese total. Los módulos usados tampoco describen por completo ahorros, deudas, remesas o pagos puntuales de salud y educación.
+
+\item \textbf{La exactitud sí cuenta aciertos.} Para el MLP con Estudiante y Completas, las exactitudes fueron 70.67\%--76.00\% en mitades y 78.57\%--91.07\% en extremos. Acertar el grupo no exige estimar el monto exacto.
+\end{enumerate}
+\begin{table}[H]\centering\caption{Sensibilidad del MLP con todas las variables. Solo se recorta la prueba.}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrr}\toprule
+Evaluación & $n_{\text{eval}}$ & $R^2$ & RMSE (S/) & MAE (S/) \\\midrule
+Todos & 225 & 0.4624 & 525.77 & 233.31 \\
+Sin máximo & 224 & 0.6505 & 348.82 & 207.96 \\
+Sin el 1\% & 223 & 0.6142 & 327.99 & 200.80 \\
+Sin el 2\% & 221 & 0.6139 & 273.72 & 185.53 \\
+Sin el 5\% & 214 & 0.4100 & 232.98 & 167.19 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.19\textheight,keepaspectratio]{../figuras/final/fig14.png}\caption{Cambios al excluir los mayores gastos, sin volver a entrenar.}\end{figure}
+El ajuste se calcula con \mbox{$R^2 = 1 - \text{SSE}/\text{SST}$}. SSE es el error cuadrático total y SST es la variación total del gasto. Al retirar el 5\% superior, la SST disminuye y el $R^2$ puede bajar aunque el RMSE siga disminuyendo.
+\clearpage
+\subsubsection{Clasificación binaria}
+La clase positiva corresponde al gasto alto. Se evaluaron 225 hogares en mitades y 112 en extremos. La precisión indica cuántos de los clasificados como altos realmente lo eran. El recall indica cuántos de los altos se detectaron. F1 resume ambas medidas.
+\begin{table}[H]\centering\caption{Aciertos y errores de clasificación en los dos grupos de prueba.}\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.06}\begin{tabular}{lrrrrrrr}\toprule
+Tarea & Lista & Modelo & Accuracy (\%) & Precisión & Recall & F1 & TN/FP/FN/TP \\\midrule
+B2C/W2C & Completas (62) & DT & 68.44 & 0.6694 & 0.7232 & 0.6953 & 73/40/31/81 \\
+B2C/W2C & Completas (62) & MLP & 76.00 & 0.7900 & 0.7054 & 0.7453 & 92/21/33/79 \\
+B2C/W2C & Docente (14) & DT & 65.78 & 0.7692 & 0.4464 & 0.5650 & 98/15/62/50 \\
+B2C/W2C & Docente (14) & MLP & 68.44 & 0.8254 & 0.4643 & 0.5943 & 102/11/60/52 \\
+B2C/W2C & Estudiante (14) & DT & 64.44 & 0.6667 & 0.5714 & 0.6154 & 81/32/48/64 \\
+B2C/W2C & Estudiante (14) & MLP & 70.67 & 0.7500 & 0.6161 & 0.6765 & 90/23/43/69 \\
+B2C/W2C & Unión (26) & DT & 64.44 & 0.7051 & 0.4911 & 0.5789 & 90/23/57/55 \\
+B2C/W2C & Unión (26) & MLP & 66.67 & 0.7079 & 0.5625 & 0.6269 & 87/26/49/63 \\
+B4C/W4C & Completas (62) & DT & 85.71 & 0.8846 & 0.8214 & 0.8519 & 50/6/10/46 \\
+B4C/W4C & Completas (62) & MLP & 91.07 & 0.9259 & 0.8929 & 0.9091 & 52/4/6/50 \\
+B4C/W4C & Docente (14) & DT & 75.89 & 0.7843 & 0.7143 & 0.7477 & 45/11/16/40 \\
+B4C/W4C & Docente (14) & MLP & 76.79 & 0.8750 & 0.6250 & 0.7292 & 51/5/21/35 \\
+B4C/W4C & Estudiante (14) & DT & 81.25 & 0.8182 & 0.8036 & 0.8108 & 46/10/11/45 \\
+B4C/W4C & Estudiante (14) & MLP & 78.57 & 0.8077 & 0.7500 & 0.7778 & 46/10/14/42 \\
+B4C/W4C & Unión (26) & DT & 77.68 & 0.8039 & 0.7321 & 0.7664 & 46/10/15/41 \\
+B4C/W4C & Unión (26) & MLP & 82.14 & 0.8600 & 0.7679 & 0.8113 & 49/7/13/43 \\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize TN y TP son aciertos en el grupo bajo y alto, respectivamente. FP cuenta hogares bajos clasificados como altos. FN cuenta hogares altos clasificados como bajos.\end{minipage}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.315\textheight,keepaspectratio]{../figuras/final/fig15.png}\caption{Exactitud y F1 por lista para mitades y extremos.}\end{figure}
+\clearpage
+\textbf{Cómo interpretar la matriz de confusión}\par
+En la tarea de mitades, el MLP con Estudiante acertó 90 casos de gasto bajo y 69 de gasto alto. La suma de la diagonal da 159 aciertos entre 225 hogares. Así se obtiene la exactitud de 70.67\%.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{../figuras/final/fig16.png}\caption{Matriz de confusión de MLP Estudiante para B2C frente a W2C. Las filas indican el grupo observado y las columnas el estimado.}\end{figure}
+El modelo confundió a 43 hogares de gasto alto con hogares de gasto bajo. El error inverso ocurrió en 23 casos. Los dos recuentos permiten ver en qué dirección se equivoca más el modelo.
+\par\textbf{¿Qué variables usa el árbol para estimar el gasto?}\par
+En la lista docente destaca \texttt{P103} (61.28\%). En Estudiante destaca \texttt{P103A} (42.08\%). La importancia mide la contribución de cada variable a reducir el error en las divisiones del árbol. No demuestra causalidad.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.27\textheight,keepaspectratio]{../figuras/final/fig17.png}\caption{Importancia de las seis variables principales de cada árbol de regresión.}\end{figure}
+\clearpage
+\section{Conclusiones}
+\begin{enumerate}
+\item Ambas listas reducen los predictores de 62 a 14 (77.4\%). Solo coinciden en P101 y P103A. Buscar cambios de asociación y sumar conexiones ($K_{\text{total}}$) da resultados distintos.
+\item Los árboles de los extremos comparten 26 de 98 aristas distintas. Su Jaccard de 0.2653 indica que la mayoría de las conexiones cambia.
+\item El MLP con todas las variables logró el mejor ajuste en soles ($R^2=0.4624$). Entre las listas cortas, Estudiante obtuvo 0.2298 y Docente 0.1910 con esa misma red.
+\item Al excluir solo el gasto máximo, el ajuste de la red completa cambió de 0.4624 $\rightarrow$ 0.6505. Este diagnóstico muestra por qué conviene informar también el error en soles.
+\item Con la lista Estudiante, el MLP acertó 70.67\% en mitades y 78.57\% en extremos. La lista breve permite distinguir grupos, aunque se pierde precisión al estimar montos.
+\end{enumerate}
+\small
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\noindent\hangindent=1.5em Hagberg, A. A., Schult, D. A., \& Swart, P. J. (2008). Exploring network structure, dynamics, and function using NetworkX. En G. Varoquaux, T. Vaught, \& J. Millman (Eds.), \textit{Proceedings of the 7th Python in Science Conference (SciPy 2008)} (pp. 11--15).
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Instituto Nacional de Estadística e Informática [INEI]. (2025). \textit{Encuesta Nacional de Hogares sobre Condiciones de Vida y Pobreza (ENAHO) 2024: Módulos 01 (Características de la Vivienda y del Hogar) y 34 (Sumaria)}. Gobierno del Perú. Archivos fuente: \texttt{Enaho01-2024-100.csv} y \texttt{Sumaria-2024.csv}. \url{https://proyectos.inei.gob.pe/microdatos/}
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Jaccard, P. (1901). Étude comparative de la distribution florale dans une portion des Alpes et du Jura. \textit{Bulletin de la Société Vaudoise des Sciences Naturelles}, 37(142), 547--579. \url{https://doi.org/10.5169/seals-266450}
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \textit{Proceedings of the American Mathematical Society}, 7(1), 48--50. \url{https://doi.org/10.1090/S0002-9939-1956-0078686-7}
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Shannon, C. E. (1948). A mathematical theory of communication. \textit{Bell System Technical Journal}, 27(3), 379--423.
+\clearpage
+\normalsize\appendix\section{Glosario de códigos INEI}
+\small D indica Docente, E indica Estudiante y el guion identifica códigos de referencia.\par
+\singlespacing\footnotesize
+\textbf{Claves de lectura.} IMN mide la asociación entre dos variables. MST designa el árbol de expansión mínima. DT es el árbol de decisión y MLP es la red neuronal.\par\smallskip
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{0.98}
+\begin{tabular}{lcl}
+\toprule Código & Lista & Significado\\\midrule
+\texttt{ALTITUD} & \textendash{} & Altitud del conglomerado \\
+\texttt{ESTRATO} & E & Estrato geográfico por tamaño poblacional / área urbano-rural \\
+\texttt{ESTRSOCIAL} & E & Estrato socioeconómico del hogar \\
+\texttt{HACINAMIENTO} & E & Índice de hacinamiento \\
+\texttt{INGINDHD} & \textendash{} & Ingreso neto anual de actividad principal independiente \\
+\texttt{INGMO2HD} & \textendash{} & Ingreso monetario neto total anual del hogar \\
+\texttt{INGNETHD} & D & Ingreso neto anual de actividad principal dependiente \\
+\texttt{INGTPRHD} & D & Ingreso anual por transferencias corrientes privadas \\
+\texttt{INGTPUHD} & D & Ingreso anual por transferencias corrientes públicas totales \\
+\texttt{INGTRAHD} & \textendash{} & Ingreso anual por transferencias corrientes monetarias del país \\
+\texttt{LONGITUD} & E & Longitud geográfica del conglomerado \\
+\texttt{MIEPERHO} & E & Total de miembros del hogar \\
+\texttt{NBI1} & D & Vivienda con características físicas inadecuadas \\
+\texttt{NBI2} & D & Vivienda con hacinamiento \\
+\texttt{NBI3} & \textendash{} & Hogar en vivienda sin servicios higiénicos \\
+\texttt{P101} & D/E & Tipo de vivienda \\
+\texttt{P102} & E & Material predominante en las paredes exteriores \\
+\texttt{P103} & D & Material predominante en los pisos \\
+\texttt{P103A} & D/E & Material predominante en los techos \\
+\texttt{P104} & \textendash{} & Número total de habitaciones de la vivienda \\
+\texttt{P104A} & D & Habitaciones usadas exclusivamente para dormir \\
+\texttt{P104B1} & \textendash{} & ¿La vivienda cuenta con licencia de construcción? \\
+\texttt{P104B2} & \textendash{} & ¿Construida con asistencia técnica de ingeniero civil o arquitecto? \\
+\texttt{P106A} & \textendash{} & ¿La vivienda cuenta con título de propiedad? \\
+\texttt{P107B1} & D & Crédito o préstamo en últimos 12 meses para compra de vivienda \\
+\texttt{P110} & E & Procedencia principal del agua del hogar \\
+\texttt{P110E} & \textendash{} & Recipiente/fuente de extracción de muestra de agua \\
+\texttt{P111A} & E & Conexión del baño o servicio higiénico \\
+\texttt{P1121} & E & Tipo de alumbrado del hogar: electricidad \\
+\texttt{P1124} & \textendash{} & Tipo de alumbrado del hogar: vela \\
+\texttt{P1132} & E & Combustible para cocinar: gas \\
+\texttt{P1135} & D & Combustible para cocinar: carbón \\
+\texttt{P1137} & \textendash{} & Combustible para cocinar: otro \\
+\texttt{P1141} & D & El hogar dispone de teléfono fijo \\
+\texttt{P1142} & E & El hogar dispone de teléfono celular \\
+\texttt{P1143} & D & El hogar dispone de conexión a TV por cable o satelital \\
+\texttt{P1145} & \textendash{} & El hogar no tiene ningún servicio TIC \\
+\texttt{P1171\$01} & D & Registró gasto mensual por consumo de agua \\
+\texttt{P1171\$02} & \textendash{} & Registró gasto mensual por consumo de electricidad \\
+\texttt{P1171\$12} & \textendash{} & Registró gasto mensual por consumo de celular \\
+\texttt{PCT\_ALIM} & \textendash{} & Proporción del gasto total destinada a alimentos \\
+\texttt{PCT\_OTROS} & \textendash{} & Proporción del gasto total destinada a otros bienes y servicios \\
+\texttt{PCT\_SALUD} & \textendash{} & Proporción del gasto total destinada a salud \\
+\texttt{PCT\_TRANSP} & \textendash{} & Proporción del gasto total destinada a transporte y comunicaciones \\
+\texttt{PCT\_VEST} & \textendash{} & Proporción del gasto total destinada a vestido y calzado \\
+\texttt{PCT\_VIV} & \textendash{} & Proporción del gasto total destinada a vivienda y energía \\
+\texttt{RATIO\_DEP} & \textendash{} & Razón de dependencia económica \\
+\texttt{TOTMIEHO} & E & Total de personas en el hogar \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

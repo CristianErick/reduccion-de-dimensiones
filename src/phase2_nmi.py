@@ -3,12 +3,10 @@
 import warnings
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
 from sklearn.preprocessing import KBinsDiscretizer
 from sklearn.metrics import normalized_mutual_info_score
 
-from config import FIGURES_DIR, N_BINS, OUTPUTS_DIR, TARGET_COL, VARIABLE_DICT
+from config import N_BINS, OUTPUTS_DIR, TARGET_COL, VARIABLE_DICT
 
 
 def discretize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
@@ -50,60 +48,8 @@ def compute_nmi_matrix(disc_df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(mat, index=cols, columns=cols)
 
 
-def plot_nmi_heatmaps(nmi_matrices: dict[str, pd.DataFrame]) -> None:
-    """Genera mapas de calor 300 DPI de las submatrices más relevantes (Top 16 por IMN con gasto_pc)."""
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    order = ["B2C", "W2C", "B4C", "W4C"]
-    titles = {
-        "B2C": "B2C (Top 50% Gasto)",
-        "W2C": "W2C (Bottom 50% Gasto)",
-        "B4C": "B4C (Top 25% Gasto)",
-        "W4C": "W4C (Bottom 25% Gasto)",
-    }
-
-    fig, axes = plt.subplots(2, 2, figsize=(15, 13), dpi=300)
-    for ax, key in zip(axes.ravel(), order):
-        mat = nmi_matrices[key]
-        # Seleccionar gasto_pc + top 15 variables con mayor IMN respecto a gasto_pc
-        top_vars = (
-            mat[TARGET_COL]
-            .drop(TARGET_COL)
-            .sort_values(ascending=False)
-            .head(15)
-            .index.tolist()
-        )
-        sub_cols = [TARGET_COL] + top_vars
-        sub_mat = mat.loc[sub_cols, sub_cols]
-
-        sns.heatmap(
-            sub_mat,
-            ax=ax,
-            cmap="YlGnBu",
-            vmin=0.0,
-            vmax=0.65,
-            annot=True,
-            fmt=".2f",
-            annot_kws={"size": 6.5},
-            linewidths=0.4,
-            cbar_kws={"shrink": 0.8},
-        )
-        ax.set_title(f"Submatriz IMN — {titles[key]}", fontsize=11, fontweight="bold", pad=8)
-        ax.tick_params(axis="x", labelsize=7.5, rotation=45)
-        ax.tick_params(axis="y", labelsize=7.5, rotation=0)
-
-    fig.suptitle(
-        "Información Mutua Normalizada (IMN): Top 15 Variables Asociadas a gasto_pc por Nivel de Presión",
-        fontsize=13,
-        fontweight="bold",
-        y=0.995,
-    )
-    plt.tight_layout(rect=[0, 0, 1, 0.98])
-    plt.savefig(FIGURES_DIR / "fig2_heatmaps_imn.png", dpi=300, bbox_inches="tight")
-    plt.close(fig)
-
-
 def run_phase2(partitions: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
-    """Ejecuta la Fase 2 sobre las 4 particiones y exporta matrices IMN y heatmaps."""
+    """Calcula y exporta una matriz de IMN por partición."""
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
     nmi_matrices = {}
 

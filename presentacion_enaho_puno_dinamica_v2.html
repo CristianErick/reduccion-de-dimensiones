@@ -999,12 +999,7 @@ html, body {
       </div>
     </div>
 
-    <div data-anim data-d="5" style="width:100%; max-width:920px; margin-top:6px; pointer-events:auto; padding:8px 12px; background:rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.25); border-radius:10px;">
-      <span style="font-size:11px; font-weight:700; color:#67e8f9; letter-spacing:0.05em; text-transform:uppercase;">Código y datos abiertos</span>
-      <div style="font-size:12.5px; font-weight:600; color:#f8fafc; margin-top:3px; word-break:break-all;" class="mono">https://github.com/CristianErick/reduccion-de-dimensiones.git</div>
-    </div>
-
-    <div data-anim data-d="6" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:4px; pointer-events:auto;">
+    <div data-anim data-d="5" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:4px; pointer-events:auto;">
       <button onclick="goTo(1)" style="background:linear-gradient(135deg,#2563eb,#06b6d4); border:none; color:#fff; padding:11px 24px; border-radius:999px; font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; box-shadow:0 10px 28px rgba(37,99,235,0.45); transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
         Iniciar exposición →
       </button>
@@ -2166,7 +2161,7 @@ html, body {
           <div class="ml-bar-row">
             <span style="font-size:12.5px; font-weight:700; color:#047857;">Decision Tree (14 vars)</span>
             <div class="bar-track" style="height:18px;"><div class="bar-fill" id="mlb-dt14" style="background:linear-gradient(90deg,#059669,#34d399);"></div></div>
-            <span class="mono" style="font-weight:700; text-align:right; font-size:12.5px;" id="mlv-dt14">0.2217</span>
+            <span class="mono" style="font-weight:700; text-align:right; font-size:12.5px;" id="mlv-dt14">0.1874</span>
           </div>
           <div class="ml-bar-row">
             <span style="font-size:12.5px; font-weight:500; color:var(--ink-muted);">Decision Tree (62 vars)</span>
@@ -2176,12 +2171,12 @@ html, body {
           <div class="ml-bar-row">
             <span style="font-size:12.5px; font-weight:700; color:var(--terracotta);">MLPRegressor ANN (14 vars)</span>
             <div class="bar-track" style="height:18px;"><div class="bar-fill" id="mlb-ann14" style="background:linear-gradient(90deg,#d95b26,#fb923c);"></div></div>
-            <span class="mono" style="font-weight:700; text-align:right; font-size:12.5px;" id="mlv-ann14">0.2298</span>
+            <span class="mono" style="font-weight:700; text-align:right; font-size:12.5px;" id="mlv-ann14">0.2741</span>
           </div>
           <div class="ml-bar-row">
             <span style="font-size:12.5px; font-weight:500; color:var(--indigo-deep);">MLPRegressor ANN (62 vars)*</span>
             <div class="bar-track" style="height:18px;"><div class="bar-fill" id="mlb-ann62" style="background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
-            <span class="mono" style="font-weight:600; text-align:right; color:var(--indigo-deep); font-size:12.5px;" id="mlv-ann62">0.4624</span>
+            <span class="mono" style="font-weight:600; text-align:right; color:var(--indigo-deep); font-size:12.5px;" id="mlv-ann62">0.4328</span>
           </div>
         </div>
 
@@ -2192,10 +2187,10 @@ html, body {
               <tr><th>Conjunto</th><th>Modelo</th><th>Hiperparámetros</th><th>R²</th><th>RMSE (S/)</th><th>MAE (S/)</th></tr>
             </thead>
             <tbody>
-              <tr style="background:rgba(5,150,105,0.06);"><td><strong>Seleccionadas (14)</strong></td><td>Decision Tree</td><td class="mono" style="font-size:10.5px;">max_depth=6, min_leaf=5</td><td class="mono"><strong>0.2217</strong></td><td class="mono">632.61</td><td class="mono">323.08</td></tr>
-              <tr style="background:rgba(217,91,38,0.06);"><td><strong>Seleccionadas (14)</strong></td><td>MLPRegressor (ANN)</td><td class="mono" style="font-size:10.5px;">capas=(64,32), relu, α=1.0</td><td class="mono"><strong>0.2298</strong></td><td class="mono"><strong>629.31</strong></td><td class="mono"><strong>318.19</strong></td></tr>
+              <tr style="background:rgba(5,150,105,0.06);"><td><strong>Seleccionadas (14)</strong></td><td>Decision Tree</td><td class="mono" style="font-size:10.5px;">max_depth=6, min_leaf=5</td><td class="mono"><strong>0.1874</strong></td><td class="mono">646.39</td><td class="mono">314.53</td></tr>
+              <tr style="background:rgba(217,91,38,0.06);"><td><strong>Seleccionadas (14)</strong></td><td>MLPRegressor (ANN)</td><td class="mono" style="font-size:10.5px;">capas=(64,32), relu, α=1.0</td><td class="mono"><strong>0.2741</strong></td><td class="mono"><strong>610.95</strong></td><td class="mono"><strong>301.08</strong></td></tr>
               <tr><td>Completas (62)</td><td>Decision Tree</td><td class="mono" style="font-size:10.5px;">max_depth=3, min_leaf=5</td><td class="mono">0.1398</td><td class="mono">665.07</td><td class="mono">331.50</td></tr>
-              <tr><td>Completas (62)*</td><td>MLPRegressor (ANN)</td><td class="mono" style="font-size:10.5px;">capas=(64,32), relu, α=1.0</td><td class="mono">0.4624</td><td class="mono">525.77</td><td class="mono">233.31</td></tr>
+              <tr><td>Completas (62)*</td><td>MLPRegressor (ANN)</td><td class="mono" style="font-size:10.5px;">capas=(64,32), relu, α=1.0</td><td class="mono">0.4328</td><td class="mono">540.03</td><td class="mono">238.72</td></tr>
             </tbody>
           </table>
         </div>
@@ -2204,15 +2199,15 @@ html, body {
         <div class="grid-3" style="gap:8px;">
           <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:9px; padding:6px 10px;">
             <div class="mono" style="font-size:10px; color:#047857; font-weight:700;">DT · ΔR²</div>
-            <div class="mono" style="font-size:13.5px; font-weight:800; color:#065f46;">+8.19 pp <span style="font-size:10.5px; font-weight:600;">(+58.6% rel.)</span></div>
+            <div class="mono" style="font-size:13.5px; font-weight:800; color:#065f46;">+4.76 pp <span style="font-size:10.5px; font-weight:600;">(+34.0% rel.)</span></div>
           </div>
           <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:6px 10px;">
             <div class="mono" style="font-size:10px; color:#1d4ed8; font-weight:700;">DT · ΔRMSE</div>
-            <div class="mono" style="font-size:13.5px; font-weight:800; color:#1e3a8a;">−S/ 32.46</div>
+            <div class="mono" style="font-size:13.5px; font-weight:800; color:#1e3a8a;">−S/ 18.68</div>
           </div>
           <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:9px; padding:6px 10px;">
             <div class="mono" style="font-size:10px; color:#c2410c; font-weight:700;">DT · ΔMAE</div>
-            <div class="mono" style="font-size:13.5px; font-weight:800; color:#9a3412;">−S/ 8.42</div>
+            <div class="mono" style="font-size:13.5px; font-weight:800; color:#9a3412;">−S/ 16.97</div>
           </div>
         </div>
       </div>
@@ -2268,7 +2263,7 @@ html, body {
           <span class="pill pill-green">Reducción de sobreajuste</span>
           <h3 style="font-size:15.5px; margin:5px 0 3px;">Decision Tree mejora al podar 48 variables</h3>
           <p style="font-size:12.5px; color:var(--ink-muted); line-height:1.4;">
-            Sube de <strong class="mono">R² = 0.1398 → 0.2217</strong> (+8.19 pp), reduce RMSE en <strong>S/ 32.46</strong> y MAE en <strong>S/ 8.42</strong>.
+            Sube de <strong class="mono">R² = 0.1398 → 0.1874</strong> (+4.76 pp), reduce RMSE en <strong>S/ 18.68</strong> y MAE en <strong>S/ 16.97</strong>.
           </p>
         </div>
 
@@ -2276,29 +2271,29 @@ html, body {
           <span class="pill pill-orange">Poder no lineal (ANN 14 vars)</span>
           <h3 style="font-size:15.5px; margin:5px 0 3px;">Solo activos, vivienda y demografía</h3>
           <p style="font-size:12.5px; color:var(--ink-muted); line-height:1.4;">
-            <strong>MLPRegressor</strong> logra <strong class="mono">R² = 0.2298</strong> (<span class="mono">RMSE = S/ 629.31</span>, <span class="mono">MAE = S/ 318.19</span>) sin ingresos monetarios.
+            <strong>MLPRegressor</strong> logra <strong class="mono">R² = 0.2741</strong> (<span class="mono">RMSE = S/ 610.95</span>, <span class="mono">MAE = S/ 301.08</span>) sin ingresos monetarios.
           </p>
         </div>
 
         <!-- Conceptual SVG Contrast: 62 vars (with income) vs 14 structural vars -->
         <div class="card" style="padding:10px 14px; background:#eff6ff; border-color:#bfdbfe;">
-          <div style="font-size:11px; font-weight:700; color:#1e3a8a; text-transform:uppercase; margin-bottom:4px;">Contraste crítico: ¿por qué 62 vars logra R² = 0.4624?</div>
+          <div style="font-size:11px; font-weight:700; color:#1e3a8a; text-transform:uppercase; margin-bottom:4px;">Contraste crítico: ¿por qué 62 vars logra R² = 0.4328?</div>
           <svg viewBox="0 0 380 120" style="width:100%; height:112px;" aria-label="Contraste entre MLP 62 variables con ingresos y modelos con 14 variables estructurales">
             <!-- Row 1: MLP 62 -->
             <rect x="4" y="6" width="372" height="34" rx="7" fill="#fff" stroke="#93c5fd"/>
-            <text x="12" y="21" font-size="9.5" font-weight="800" fill="#1e3a8a" font-family="JetBrains Mono, monospace">MLP (62 vars) · R²=0.4624</text>
+            <text x="12" y="21" font-size="9.5" font-weight="800" fill="#1e3a8a" font-family="JetBrains Mono, monospace">MLP (62 vars) · R²=0.4328</text>
             <rect x="12" y="26" width="128" height="9" rx="3" fill="#059669"/><rect x="143" y="26" width="96" height="9" rx="3" fill="#f59e0b"/>
             <text x="246" y="33" font-size="8.5" font-weight="700" fill="#b45309" font-family="JetBrains Mono, monospace">+ Ingresos monetarios</text>
 
             <!-- Row 2: MLP 14 -->
             <rect x="4" y="45" width="372" height="34" rx="7" fill="#fff" stroke="#fdba74"/>
-            <text x="12" y="60" font-size="9.5" font-weight="800" fill="#9a3412" font-family="JetBrains Mono, monospace">MLP (14 vars) · R²=0.2298</text>
+            <text x="12" y="60" font-size="9.5" font-weight="800" fill="#9a3412" font-family="JetBrains Mono, monospace">MLP (14 vars) · R²=0.2741</text>
             <rect x="12" y="65" width="128" height="9" rx="3" fill="#d95b26"/>
             <text x="148" y="72" font-size="8.5" font-weight="700" fill="#7c2d12" font-family="JetBrains Mono, monospace">Solo estructurales (vivienda/demog/serv.)</text>
 
             <!-- Row 3: DT 14 -->
             <rect x="4" y="84" width="372" height="32" rx="7" fill="#fff" stroke="#86efac"/>
-            <text x="12" y="99" font-size="9.5" font-weight="800" fill="#065f46" font-family="JetBrains Mono, monospace">DT  (14 vars) · R²=0.2217</text>
+            <text x="12" y="99" font-size="9.5" font-weight="800" fill="#065f46" font-family="JetBrains Mono, monospace">DT  (14 vars) · R²=0.1874</text>
             <rect x="12" y="103" width="88" height="8" rx="3" fill="#059669"/>
             <text x="108" y="110" font-size="8.5" font-weight="700" fill="#047857" font-family="JetBrains Mono, monospace">Sin ingresos · vence a DT(62)=0.1398</text>
           </svg>
@@ -2341,7 +2336,7 @@ html, body {
       <div class="card-dark" style="border-left:4px solid #fbbf24; padding:9px 12px;">
         <div class="mono" style="font-size:10px; color:#fbbf24; font-weight:700;">04 · VALIDACIÓN PREDICTIVA</div>
         <h3 style="font-size:14.5px; margin:2px 0;">Mejor generalización del árbol</h3>
-        <p style="font-size:12px; color:#cbd5e1; line-height:1.35;">Decision Tree sube de <span class="mono">R² = 0.1398</span> a <span class="mono">0.2217</span> (−S/ 32.46 RMSE). MLPRegressor alcanza <span class="mono">R² = 0.2298</span> (<span class="mono">MAE = S/ 318.19</span>) sin ingresos monetarios.</p>
+        <p style="font-size:12px; color:#cbd5e1; line-height:1.35;">Decision Tree sube de <span class="mono">R² = 0.1398</span> a <span class="mono">0.1874</span> (−S/ 18.68 RMSE). MLPRegressor alcanza <span class="mono">R² = 0.2741</span> (<span class="mono">MAE = S/ 301.08</span>) sin ingresos monetarios.</p>
       </div>
     </div>
 
@@ -2462,8 +2457,8 @@ const NOTES = [
   "<strong>9:15 – 10:15 · Asimetría topológica</strong><ul><li>Explica el hallazgo central: al ir hacia W4C el peso baja (46.94 → 43.53), la IMN media sube (+22.6%) y el diámetro cae de 18 a 13 saltos.</li><li>Traducción: la pobreza extrema en Puno es un paquete rígido de carencias interconectadas.</li></ul>",
   "<strong>10:15 – 11:15 · Índice S(v)</strong><ul><li>Explica la fórmula ponderada: 35% grado, 35% intermediación, 15% cercanía y 15% estabilidad Ψ.</li><li>Nombra los 3 roles: hubs (<code>MIEPERHO</code>), puentes (<code>ESTRATO, HACINAMIENTO, P111A</code>) y anclajes (<code>P103, P102</code>).</li></ul>",
   "<strong>11:15 – 12:15 · Tabla 14 variables</strong><ul><li>Puedes filtrar por <strong>Vivienda</strong> o <strong>Geografía</strong> y ordenar por <strong>C̄_B</strong> para mostrar que <code>ESTRATO</code> tiene la mayor intermediación (0.4132).</li></ul>",
-  "<strong>12:15 – 13:15 · Validación ML</strong><ul><li>Cambia entre <strong>R²</strong>, <strong>RMSE</strong> y <strong>MAE</strong>. Remarca que el <strong>Decision Tree mejora al quitar 48 variables</strong> (0.1398 → 0.2217, −S/ 32.46 RMSE).</li></ul>",
-  "<strong>13:15 – 14:00 · Importancia y balance</strong><ul><li>Señala que <code>P103</code> (pisos) y <code>HACINAMIENTO</code> lideran la importancia en el árbol.</li><li>Si preguntan por qué la ANN de 62 vars llega a R²=0.4624, responde con seguridad: las 62 incluyen ingresos monetarios; las 14 solo usan variables estructurales.</li></ul>",
+  "<strong>12:15 – 13:15 · Validación ML</strong><ul><li>Cambia entre <strong>R²</strong>, <strong>RMSE</strong> y <strong>MAE</strong>. Remarca que el <strong>Decision Tree mejora al quitar 48 variables</strong> (0.1398 → 0.1874, −S/ 18.68 RMSE).</li></ul>",
+  "<strong>13:15 – 14:00 · Importancia y balance</strong><ul><li>Señala que <code>P103</code> (pisos) y <code>HACINAMIENTO</code> lideran la importancia en el árbol.</li><li>Si preguntan por qué la ANN de 62 vars llega a R²=0.4328, responde con seguridad: las 62 incluyen ingresos monetarios; las 14 solo usan variables estructurales.</li></ul>",
   "<strong>14:00 – 15:00 · Conclusiones</strong><ul><li>Cierra resumiendo los 4 puntos en 45 segundos y deja espacio para preguntas del jurado. ¡Éxitos!</li></ul>"
 ];
 
@@ -3261,21 +3256,21 @@ const ML_DATA = {
     pill: 'DT mejora +4.76 pp con 14 vars',
     max: 0.48,
     fmt: v => v.toFixed(4),
-    vals: { dt14: 0.2217, dt62: 0.1398, ann14: 0.2298, ann62: 0.4624 }
+    vals: { dt14: 0.1874, dt62: 0.1398, ann14: 0.2741, ann62: 0.4328 }
   },
   rmse: {
     title: 'Raíz del Error Cuadrático Medio RMSE (S/) — menor es mejor',
-    pill: 'DT reduce RMSE en S/ 32.46',
+    pill: 'DT reduce RMSE en S/ 18.68',
     max: 720,
     fmt: v => 'S/ ' + v.toFixed(2),
-    vals: { dt14: 632.61, dt62: 665.07, ann14: 629.31, ann62: 525.77 }
+    vals: { dt14: 646.39, dt62: 665.07, ann14: 610.95, ann62: 540.03 }
   },
   mae: {
     title: 'Error Absoluto Medio MAE (S/) — menor es mejor',
-    pill: 'ANN (14 vars): MAE S/ 318.19',
+    pill: 'ANN (14 vars): MAE S/ 301.08',
     max: 370,
     fmt: v => 'S/ ' + v.toFixed(2),
-    vals: { dt14: 323.08, dt62: 331.50, ann14: 318.19, ann62: 233.31 }
+    vals: { dt14: 314.53, dt62: 331.50, ann14: 301.08, ann62: 238.72 }
   }
 };
 let activeML = 'r2';

@@ -2,6 +2,8 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -25,24 +27,21 @@
     urlcolor=blue!60!black
 }
 
-% Hacer el texto del PDF 100\% buscable y copiable (sin ligaduras rotas ni glifos raros)
-\input{glyphtounicode}
-\pdfgentounicode=1
+\decimalpoint
 
 \title{
     \vspace{-1.0cm}
-    \normalsize \textbf{UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO} \\
+    \normalsize \textbf{UNIVERSIDAD NACIONAL DEL ALTIPLANO --- Puno} \\
     \small Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas \\
     \small Escuela Profesional de Ingeniería de Sistemas \\
     \small Curso: Estructura de Datos Avanzadas \\[0.8cm]
     \LARGE \textbf{Reducción de Dimensiones basada en Estructura de Datos: Análisis de los Determinantes del Gasto Per Cápita de los Hogares en la Región Puno mediante ENAHO (INEI 2024)}
 }
 
-\author{Proyecto Académico -- Ingeniería de Sistemas y Ciencia de Datos \\
-        Cristian Erick Cauna Anquise \\
-        Código de Matrícula: \textbf{241200} \\
-        Semestre Académico: \textbf{2026-II}}
-\date{Puno, Perú --- Diciembre de 2026}
+\author{Cristian Erick Cauna Anquise \--- Código 241200 \--- Semestre 2026-II \\
+Puno, Perú \--- Diciembre de 2026}
+
+\date{Diciembre de 2026}
 
 \begin{document}
 
@@ -52,7 +51,7 @@
 
 \vspace{0.3cm}
 \begin{abstract}
-\noindent El análisis de encuestas socioeconómicas de alta dimensionalidad como la Encuesta Nacional de Hogares (ENAHO) del INEI presenta el desafío de identificar los determinantes estructurales del bienestar sin incurrir en sobreajuste ni pérdida de interpretabilidad. En este estudio se aplica una metodología de reducción de dimensionalidad basada en teoría de la información y teoría de grafos sobre $n = 1{,}123$ hogares del departamento de Puno (ENAHO 2024), cruzando los módulos \textit{Sumaria} y \textit{Enaho01-100} y construyendo $62$ variables predictoras junto al objetivo \textit{gasto total per cápita mensual} (\texttt{gasto\_pc}, media $\text{S/ } 592.33$, mediana $\text{S/ } 451.57$). Se definen cuatro niveles de presión socioeconómica mediante particiones al $50\%$ (\texttt{B2C}, \texttt{W2C}) y al $25\%$ (\texttt{B4C}, \texttt{W4C}), calculando matrices simétricas de Información Mutua Normalizada (IMN) tras discretización por cuantiles. Cada matriz se transforma en un grafo completo ponderado con distancia $d(u,v) = 1 - \mathrm{IMN}(u,v)$ y se extrae su Árbol de Expansión Mínima (MST) mediante el algoritmo de Kruskal. El análisis de sensibilidad topológica (grado, intermediación, cercanía y estabilidad estructural) permite reducir el espacio de $62$ a $14$ variables clave ($77.4\%$ de reducción). La validación con aprendizaje automático (división 80/20 estratificada, $n_{\text{train}}=898$, $n_{\text{test}}=225$) demuestra que el \textit{Decision Tree Regressor} mejora su desempeño de $R^2 = 0.1398$ ($\mathrm{RMSE} = \text{S/ } 665.07$) con $62$ variables a $R^2 = 0.2217$ ($\mathrm{RMSE} = \text{S/ } 632.61$) con las $14$ variables del Método del Estudiante, mientras que el \textit{MLPRegressor} alcanza $R^2 = 0.2298$ ($\mathrm{RMSE} = \text{S/ } 629.31$, $\mathrm{MAE} = \text{S/ } 318.19$) utilizando únicamente variables estructurales de vivienda, demografía y servicios básicos.
+\noindent El análisis de encuestas socioeconómicas de alta dimensionalidad como la Encuesta Nacional de Hogares (ENAHO) del INEI presenta el desafío de identificar los determinantes estructurales del bienestar sin incurrir en sobreajuste ni pérdida de interpretabilidad. En este estudio se aplica una metodología de reducción de dimensionalidad basada en teoría de la información y teoría de grafos sobre $n = 1{,}123$ hogares del departamento de Puno (ENAHO 2024), cruzando los módulos \textit{Sumaria} y \textit{Enaho01-100} y construyendo $62$ variables predictoras junto al objetivo \textit{gasto total per cápita mensual} (\texttt{gasto\_pc}, media $\text{S/ } 592.33$, mediana $\text{S/ } 451.57$). Se definen cuatro niveles de presión socioeconómica mediante particiones al $50\%$ (\texttt{B2C}, \texttt{W2C}) y al $25\%$ (\texttt{B4C}, \texttt{W4C}), calculando matrices simétricas de Información Mutua Normalizada (IMN) tras discretización por cuantiles. Cada matriz se transforma en un grafo completo ponderado con distancia $d(u,v) = 1 - \mathrm{IMN}(u,v)$ y se extrae su Árbol de Expansión Mínima (MST) mediante el algoritmo de Kruskal. Se comparan dos métodos de selección de $K = 14$ variables ($77.4\%$ de reducción): el \textbf{Método del Docente}, basado en la diferencia absoluta de sumas de IMN entre extremos al $25\%$ ($\Delta_{25} = |\Sigma_{\texttt{B4C}} - \Sigma_{\texttt{W4C}}|$), y el \textbf{Método del Estudiante}, basado en el Grado Acumulado ($K_{\text{total}}$) en los 4 MST. El índice de Jaccard entre ambos métodos es $J = 2/26 = 0.0769$ (intersección: \texttt{P101}, \texttt{P103A}). La validación con aprendizaje automático (división $80/20$ estratificada, $n_{\text{train}} = 898$, $n_{\text{test}} = 225$) demuestra que el \textit{Decision Tree Regressor} mejora de $R^2 = 0.1398$ ($\mathrm{RMSE} = \text{S/ } 665.07$) con $62$ variables a $R^2 = 0.2217$ ($\mathrm{RMSE} = \text{S/ } 632.61$) con las $14$ variables del Método del Estudiante, mientras que el \textit{MLPRegressor} alcanza $R^2 = 0.2298$ ($\mathrm{RMSE} = \text{S/ } 629.31$) en escala cruda y $R^2 = 0.3383$ ($\mathrm{RMSE} = \text{S/ } 642.55$) en escala logarítmica. En clasificación binaria (\texttt{B4C vs. W4C}, $n_{\text{test}} = 112$), el \textit{Decision Tree} con \textit{Estudiante (14)} alcanza $81.25\%$ y el \textit{MLPClassifier} con \textit{Unión (26)} alcanza $82.14\%$.
 \end{abstract}
 
 \vspace{0.3cm}
@@ -69,12 +68,13 @@ Las encuestas nacionales de hogares constituyen la principal fuente empírica pa
 En la región Puno, caracterizada por una marcada heterogeneidad geográfica (sierra altiplánica y ceja de selva), brechas urbano-rurales y desigualdad en el acceso a infraestructura básica, comprender qué factores estructuran el \textit{gasto per cápita mensual del hogar} (\texttt{gasto\_pc}) resulta fundamental. A diferencia de los métodos lineales de reducción de dimensionalidad como el Análisis de Componentes Principales (PCA), que proyectan las variables en combinaciones lineales difíciles de interpretar en términos de política social, los métodos basados en \textbf{estructuras de datos de grafos} y \textbf{teoría de la información} preservan las variables originales y revelan la arquitectura de dependencias no lineales entre ellas.
 
 El presente proyecto académico, desarrollado para el curso \textit{Estructura de Datos Avanzadas} de la Escuela Profesional de Ingeniería de Sistemas de la Universidad Nacional del Altiplano (UNA--Puno), tiene como objetivo general implementar, evaluar y validar un pipeline reproducible de reducción de dimensionalidad basado en Información Mutua Normalizada (IMN) y Árboles de Expansión Mínima (MST) sobre los datos reales de la ENAHO 2024 para Puno. Los objetivos específicos son:
+
 \begin{enumerate}
     \item Integrar y depurar los módulos \textit{Sumaria-2024} y \textit{Enaho01-2024-100} para los hogares de Puno, conformando un conjunto de $62$ variables predictoras y cuatro particiones de presión económica (\texttt{B2C}, \texttt{W2C}, \texttt{B4C}, \texttt{W4C}).
     \item Cuantificar las dependencias estadísticas no lineales mediante matrices simétricas de Información Mutua Normalizada (IMN).
     \item Modelar dichas matrices como grafos completos ponderados y extraer sus Árboles de Expansión Mínima (MST) mediante el algoritmo de Kruskal.
     \item Identificar y justificar matemáticamente al menos $11$ variables estructurales (seleccionando $14$) a partir de métricas topológicas de centralidad y estabilidad entre niveles de presión.
-    \item Validar el poder predictivo del subconjunto reducido mediante modelos de regresión (\textit{Decision Tree Regressor} y \textit{MLPRegressor}) y clasificación (\textit{Decision Tree Classifier} y \textit{MLPClassifier}), comparando su rendimiento frente al conjunto completo de $62$ variables.
+    \item Validar el poder predictivo del subconjunto reducido mediante modelos de regresión (\textit{Decision Tree Regressor} y \textit{MLPRegressor}) y clasificación binaria, comparando su rendimiento frente al conjunto completo de $62$ variables.
 \end{enumerate}
 
 \section{Metodología}
@@ -87,13 +87,13 @@ Se cargaron los archivos oficiales de la ENAHO 2024 del INEI en formato CSV (\te
 
 La variable objetivo numérica continua se definió como el gasto total per cápita mensual del hogar en soles:
 \begin{equation}
-    \texttt{gasto\_pc}_i = \frac{\mathrm{GASHOG2D}_i}{\mathrm{MIEPERHO}_i \times 12}
+    \texttt{gasto\_pc} = \frac{\mathrm{GASHOG2D}}{\mathrm{MIEPERHO} \times 12}
 \end{equation}
 donde $\mathrm{GASHOG2D}_i$ es el gasto total anual bruto del hogar $i$ y $\mathrm{MIEPERHO}_i$ es el número de miembros del hogar.
 
-Se seleccionaron e integraron $62$ variables predictoras distribuidas en cinco bloques temáticos: Demografía y Geografía ($10$), Vivienda e Infraestructura Física ($12$), Servicios Básicos y Saneamiento ($14$), Equipamiento/TIC y NBI ($11$), e Ingresos y Estructura del Gasto ($15$). Se excluyeron identificadores, factores de expansión (\texttt{FACTOR07}) y agregados directos que indujeran fuga de datos (\textit{data leakage}) respecto a \texttt{GASHOG2D}; en su lugar, la estructura del consumo se representó mediante proporciones sectoriales ($\mathrm{PCT\_ALIM}, \dots, \mathrm{PCT\_OTROS}$). Solo tres variables categóricas presentaron valores faltantes por no aplicabilidad del cuestionario (\texttt{P104B1} con $1.96\%$, \texttt{P104B2} con $1.96\%$ y \texttt{P106A} con $17.01\%$), los cuales fueron imputados mediante la moda ($2.0$).
+Se seleccionaron e integraron $62$ variables predictoras distribuidas en cinco bloques temáticos: Demografía y Geografía ($10$), Vivienda e Infraestructura Física ($12$), Servicios Básicos y Saneamiento ($14$), Equipamiento/TIC y NBI ($11$), e Ingresos y Estructura del Gasto ($15$). Se excluyeron identificadores administrativos, factores de expansión (\texttt{FACTOR07}) y agregados directos que indujeran fuga de datos (\textit{data leakage}) respecto a \texttt{GASHOG2D} (\texttt{GASHOG1D}, montos absolutos de grupo de consumo \texttt{GRU*}, subcomponentes monetarios \texttt{G05HD}, \texttt{IG06HD}, \texttt{SG23--SG42}, y agregados de ingreso \texttt{INGHOG1D}, \texttt{INGHOG2D}); en su lugar, la estructura del consumo se representó mediante proporciones sectoriales (\texttt{PCT\_ALIM}, \dots, \texttt{PCT\_OTROS}). Solo tres variables categóricas presentaron valores faltantes por no aplicabilidad del cuestionario (\texttt{P104B1} con $1.96\%$, \texttt{P104B2} con $1.96\%$ y \texttt{P106A} con $17.01\%$), los cuales fueron imputados mediante la moda ($2.0$).
 
-Posteriormente, los $1{,}123$ hogares se ordenaron de mayor a menor según $\texttt{gasto\_pc}$ para construir cuatro subconjuntos o \textit{niveles de presión}:
+Posteriormente, los $1{,}123$ hogares se ordenaron de mayor a menor según \texttt{gasto\_pc} para construir cuatro subconjuntos o \textit{niveles de presión}:
 \begin{itemize}
     \item \textbf{Partición al $50\%$:} \texttt{B2C} (Top $50\%$, $n = 561$) y \texttt{W2C} (Bottom $50\%$, $n = 561$).
     \item \textbf{Partición al $25\%$:} \texttt{B4C} (Top $25\%$, $n = 280$) y \texttt{W4C} (Bottom $25\%$, $n = 280$).
@@ -125,33 +125,81 @@ Sobre cada grafo $G$ se aplicó el \textbf{algoritmo de Kruskal}, que ordena las
 \end{equation}
 De este modo, el MST retiene exclusivamente el esqueleto de acoplamientos informacionales más fuertes de todo el sistema socioeconómico.
 
-\subsection{Fase 5A: Método del Docente (Diferencia Absoluta de Sumas IMN)}
+\subsection{Fase 5A: Método 1 --- Método del Docente (Diferencia Absoluta de Sumas IMN) \label{sec:docente}}
 
-El Método del Docente (pizarra) ordena las variables por la diferencia absoluta de sumas de IMN entre las particiones de mayor y menor presión al $25\%$:
+El Método del Docente selecciona variables según la diferencia absoluta de sumas de IMN entre las particiones de mayor y menor gasto al $25\%$:
 \begin{equation}
-    \Delta_{25}(v) = \left| \sum_{u \neq v} \mathrm{IMN}_{B4C}(u,v) - \sum_{u \neq v} \mathrm{IMN}_{W4C}(u,v) \right|
+    \Delta_{25}(v) = \left| \Sigma_{\texttt{B4C}}(v) - \Sigma_{\texttt{W4C}}(v) \right|
 \end{equation}
-desempate por $\Delta_{50}$ y orden alfabético. Se seleccionan las $14$ variables con mayor $\Delta_{25}$.
+donde $\Sigma_{\texttt{partición}}(v) = \sum_{u \neq v} \mathrm{IMN}(u, v)$ es la suma de la fila/columna de la variable $v$ en la matriz de IMN de la partición dada, excluyendo la diagonal.
 
-\subsection{Fase 5B: Método del Estudiante (Grado Acumulado en los 4 MST)}
+\subsubsection{Tabla ilustrativa de la pizarra (ejemplo didáctico $X1$--$X5$)}
 
-El Método del Estudiante califica cada variable por su grado acumulado $K_{\text{total}}$ en los cuatro MST, desempatando por número de particiones donde no es hoja ($k \ge 2$), IMN media de vecinos y orden alfabético inverso. Se seleccionan las $14$ variables con mayor $K_{\text{total}}$.
+Para explicar el criterio $\left| \Sigma_{\texttt{B}} - \Sigma_{\texttt{W}} \right|$, se presenta el siguiente ejemplo ilustrativo con 5 variables agrícolas ($X1$--$X5$):
 
-\subsection{Fase 5C: Índice de Jaccard y Concordancia entre Métodos}
+\begin{table}[H]
+\centering
+\small
+\caption{Ejemplo ilustrativo de la pizarra: criterio $\left| \Sigma_{\texttt{Best}} - \Sigma_{\texttt{Worst}} \right|$ para selección de variables.}
+\label{tab:pizarra}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Variable} & $\boldsymbol{\Sigma}_{\texttt{Best}}$ & $\boldsymbol{\Sigma}_{\texttt{Worst}}$ & $\boldsymbol{|\Sigma_{\texttt{B}} - \Sigma_{\texttt{W}}|}$ & \textbf{Seleccionada} \\
+\midrule
+$X1$ & $20$ & $21$ & $1$ & No \\
+$X2$ & $26$ & $33$ & $7$ & Sí \\
+$X3$ & $17$ & $18$ & $1$ & No \\
+$X4$ & $29$ & $30$ & $1$ & No \\
+$X5$ & $32$ & $30$ & $2$ & Sí \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Se calcula el Índice de Jaccard entre el conjunto de $14$ variables del Docente y el de $14$ del Estudiante:
-\[
-    J = \frac{|A \cap B|}{|A \cup B|} = \frac{2}{26} \approx 0.0769
-\]
-donde la intersección es $\{ \texttt{P101}, \texttt{P103A} \}$ y la unión tiene $26$ variables. Adicionalmente se evalúa el Jaccard de vecindario entre B4C y W4C para cada variable y la matriz $4\times4$ de solapamiento de aristas entre los cuatro MST.
+\noindent \textbf{Variables seleccionadas:} $\{X2, X5\}$.
 
-\subsection{Fase 6: Validación mediante Machine Learning}
+\noindent\textbf{Aclaración:} los números de esta tabla son \textit{sumas ilustrativas de asociación/distancia} para explicar el criterio $\left| \Sigma_{\texttt{B}} - \Sigma_{\texttt{W}} \right|$, no sumas reales de IMN acotada en $(0,1)$. Con 4 pares y $\mathrm{IMN} \in (0,1)$, la suma no podría alcanzar valores como $32$; los valores ilustrativos sirven únicamente para mostrar el mecanismo de comparación por diferencia absoluta.
 
-El dataset limpio ($n = 1{,}123$) se dividió en entrenamiento ($80\%$, $n_{\text{train}} = 898$) y prueba ($20\%$, $n_{\text{test}} = 225$) de forma estratificada por cuartiles de \texttt{gasto\_pc}. Utilizando los subconjuntos seleccionados (Docente 14, Estudiante 14 y Unión 26), se entrenaron dos familias de modelos de regresión (\textit{Decision Tree Regressor} y \textit{MLPRegressor}) en escala cruda y logarítmica, y dos familias de clasificación (\textit{Decision Tree Classifier} y \textit{MLPClassifier}) para las tareas \texttt{B2C vs W2C} y \texttt{B4C vs W4C}. Como línea base, se evaluaron ambos modelos con las $62$ variables completas.
+\subsection{Fase 5B: Método 2 --- Método Propuesto (Estudiante): Grado Acumulado en los 4 MST \label{sec:estudiante}}
+
+El Método del Estudiante selecciona variables según el \textbf{Grado Acumulado} ($K_{\text{total}}$) en los 4 Árboles de Expansión Mínima. Para cada variable $v \in V \setminus \{\texttt{gasto\_pc}\}$, se calcula:
+\begin{equation}
+    K_{\text{total}}(v) = k_{\texttt{B2C}}(v) + k_{\texttt{W2C}}(v) + k_{\texttt{B4C}}(v) + k_{\texttt{W4C}}(v)
+\end{equation}
+donde $k_{\texttt{partición}}(v)$ es el grado del nodo $v$ en el MST correspondiente. Las variables con mayor $K_{\text{total}}$ actúan como concentradores (\textit{hubs}) estructurales invariantes entre los niveles de presión. Los desempates se resuelven considerando el grado promedio y la estabilidad de puente $\Psi(v)$.
+
+\noindent\textbf{Nota:} el índice compuesto $S(v)$ del documento anterior se conserva únicamente en el Anexo A como referencia histórica comparativa; no es el método principal de selección en este informe.
+
+\subsection{Fase 6: Índice de Jaccard en Tres Niveles \label{sec:jaccard}}
+
+Se calcula el índice de Jaccard en tres niveles para comparar los dos métodos de selección:
+
+\begin{enumerate}
+    \item \textbf{Nivel de aristas MST ($4 \times 4$):} similitud entre los conjuntos de aristas de los cuatro MST (Tabla~\ref{tab:jaccard_mst}).
+    \item \textbf{Nivel de métodos (Docente vs. Estudiante):} intersección y unión de los $14$ variables seleccionadas por cada método, dando $J = 2/26 = 0.0769$ con intersección $\{ \texttt{P101}, \texttt{P103A} \}$.
+    \item \textbf{Nivel de vecindario de nodos ($J_v$):} solapamiento de vecinos inmediatos en los MST de \texttt{B4C} y \texttt{W4C} para cada nodo.
+\end{enumerate}
+
+\subsection{Fase 7: Validación mediante Machine Learning \label{sec:ml}}
+
+El dataset limpio ($n = 1{,}123$) se dividió en entrenamiento ($80\%$, $n_{\text{train}} = 898$) y prueba ($20\%$, $n_{\text{test}} = 225$) de forma estratificada por cuartiles de \texttt{gasto\_pc}. Utilizando los subconjuntos de variables seleccionados (Completas $62$, Docente $14$, Estudiante $14$, Unión $26$), se entrenaron dos familias de modelos:
+
+\begin{itemize}
+    \item \textbf{Decision Tree Regressor/Classifier:} optimizado mediante validación cruzada de $5$ pliegues sobre el conjunto de entrenamiento.
+    \item \textbf{MLPRegressor/MLPClassifier (ANN):} red neuronal multicapa con estandarización previa (\texttt{StandardScaler}), activación ReLU, optimizador Adam y parada temprana.
+\end{itemize}
+
+Para regresión, se evaluó tanto en escala cruda como en escala logarítica: se modeló $\log(\texttt{gasto\_pc})$ y se transformaron las predicciones mediante $\exp(\hat{y}_{\log})$ para volver a la escala original de soles. Se reportaron $R^2$, $\mathrm{RMSE}$, $\mathrm{MAE}$, $\mathrm{MdAE}$ y exactitud por tolerancia $\pm 30\%$ y $\pm 50\%$.
+
+La fórmula del coeficiente de determinación es:
+\begin{equation}
+    R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
+\end{equation}
+
+También se realizó análisis de sensibilidad a \textit{outliers} excluyendo progresivamente los valores máximos de prueba ($0\%$, sin el máximo $\text{S/ } 6{,}766.43$, $-1\%$, $-2\%$, $-5\%$) y clasificación binaria (\texttt{B2C vs. W2C} y \texttt{B4C vs. W4C}).
 
 \section{Resultados}
 
-\subsection{Estadísticas Descriptivas y Particiones de Presión (Fase 1)}
+\subsection{Particiones de Presión y Estadísticas Descriptivas (Fase 1)}
 
 El conjunto consolidado de Puno ($n = 1{,}123$ hogares) presenta un gasto per cápita mensual promedio de $\text{S/ } 592.33$ ($\mathrm{DE} = \text{S/ } 536.11$), una mediana de $\text{S/ } 451.57$ y un rango entre $\text{S/ } 80.45$ y $\text{S/ } 6{,}766.43$, evidenciando una marcada asimetría positiva.
 
@@ -160,28 +208,71 @@ El conjunto consolidado de Puno ($n = 1{,}123$ hogares) presenta un gasto per c�
 \caption{Estadísticas del gasto per cápita mensual (S/) por nivel de presión en Puno (ENAHO 2024).}
 \label{tab:particiones}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Partición} & \textbf{Descripción} & \textbf{$n$} & \textbf{Media (S/)} & \textbf{Mediana (S/)} & \textbf{DE (S/)} & \textbf{Mín (S/)} & \textbf{Máx (S/)} \\
+\textbf{Partición} & \textbf{$n$} & \textbf{Media (S/)} & \textbf{Mediana (S/)} & \textbf{DE (S/)} & \textbf{Mín (S/)} & \textbf{Máx (S/)} \\
 \midrule
-\texttt{B2C} & Top 50\% mayor gasto & 561 & 884.12 & 686.70 & 629.82 & 451.70 & 6,766.43 \\
-\texttt{W2C} & Bottom 50\% menor gasto & 561 & 300.78 & 296.56 & 93.22 & 80.45 & 451.35 \\
-\texttt{B4C} & Top 25\% mayor gasto & 280 & 1,208.88 & 961.47 & 761.65 & 686.87 & 6,766.43 \\
-\texttt{W4C} & Bottom 25\% menor gasto & 280 & 219.43 & 221.55 & 47.59 & 80.45 & 296.36 \\
+\texttt{B2C} & $561$ & $884.12$ & $686.70$ & $629.82$ & $451.70$ & $6{,}766.43$ \\
+\texttt{W2C} & $561$ & $300.78$ & $296.56$ & $93.22$ & $80.45$ & $451.35$ \\
+\texttt{B4C} & $280$ & $1{,}208.88$ & $961.47$ & $761.65$ & $686.87$ & $6{,}766.43$ \\
+\texttt{W4C} & $280$ & $219.43$ & $221.55$ & $47.59$ & $80.45$ & $296.36$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\subsection{Matrices de Información Mutua Normalizada (Fase 2)}
-
-La Figura~\ref{fig:heatmaps} muestra las submatrices de IMN para las $15$ variables más fuertemente asociadas con \texttt{gasto\_pc} en cada nivel de presión. Destacan consistentemente las variables de materialidad de vivienda (\texttt{P102}, \texttt{P103}, \texttt{P103A}), estratificación territorial (\texttt{ESTRATO}, \texttt{ESTRSOCIAL}), tamaño del hogar (\texttt{MIEPERHO}, \texttt{TOTMIEHO}) y acceso a agua/saneamiento (\texttt{P110}, \texttt{P110E}, \texttt{P111A}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig01_distribucion_gasto_pc.png}
+    \caption{Distribución del gasto per cápita mensual y los cuatro niveles de presión (\texttt{B4C}, \texttt{B2C}, \texttt{W2C}, \texttt{W4C}) en Puno.}
+    \label{fig:fig01}
+\end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig2_heatmaps_imn.png}
-    \caption{Mapas de calor de las submatrices de Información Mutua Normalizada (IMN) más relevantes por nivel de presión.}
-    \label{fig:heatmaps}
+    \includegraphics[width=0.98\textwidth]{../figuras/fig02_bloques_62_variables.png}
+    \caption{Los $62$ variables predictoras organizadas en cinco bloques temáticos (Demografía/Geografía, Vivienda, Servicios, Equipamiento/TIC/NBI, Ingresos/Gasto).}
+    \label{fig:fig02}
+\end{figure}
+
+\subsubsection{Tabla de exclusiones (Fase 1)}
+
+Las siguientes variables fueron excluidas del conjunto de $62$ predictoras para evitar fuga de datos (\textit{data leakage}) y sesgos:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Variables excluidas en la Fase 1 por fuga de datos, identificadores o constantes.}
+\label{tab:exclusiones}
+\begin{tabular}{lp{9cm}}
+\toprule
+\textbf{Variable(s)} & \textbf{Motivo de exclusión} \\
+\midrule
+\texttt{GASHOG2D} & Gasto total anual del hogar (numerador directo del objetivo \texttt{gasto\_pc}) \\
+\texttt{GASHOG1D} & Gasto monetario anual del hogar (componente directo de \texttt{GASHOG2D}) \\
+\texttt{GRU11HD--GRU81HD} & Montos absolutos de gasto por grupo de consumo (reemplazados por proporciones \texttt{PCT\_*}) \\
+\texttt{G05HD, IG06HD, SG23--SG42} & Subcomponentes monetarios directos que suman hacia \texttt{GASHOG2D} \\
+\texttt{INGHOG1D, INGHOG2D} & Agregados totales de ingreso anual del hogar (alta colinealidad contable) \\
+\texttt{FACTOR07} & Factor de expansión muestral anual (variable de ponderación, no atributo del hogar) \\
+\texttt{AÑO, MES, CONGLOME, VIVIENDA, HOGAR, UBIGEO, CODCCPP, NOMCCPP} & Identificadores administrativos y geográficos de cruce \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matrices de Información Mutua Normalizada (Fase 2)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig03_matrices_imn_4escenarios.png}
+    \caption{Mapas de calor de las matrices de Información Mutua Normalizada (IMN) para los cuatro niveles de presión.}
+    \label{fig:fig03}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig04_diferencia_imn_b4c_w4c.png}
+    \caption{Diferencia de IMN entre las particiones \texttt{B4C} y \texttt{W4C} para el Método del Docente.}
+    \label{fig:fig04}
 \end{figure}
 
 \subsection{Topología de los Árboles de Expansión Mínima (Fases 3 y 4)}
@@ -197,225 +288,353 @@ La Tabla~\ref{tab:mst} resume las métricas globales de los cuatro MST extraído
 \toprule
 \textbf{Partición} & \textbf{Nodos} & \textbf{Aristas} & \textbf{Peso Total $W(T)$} & \textbf{IMN Media} & \textbf{Diámetro (saltos)} & \textbf{Grado Máx.} \\
 \midrule
-\texttt{B2C} & 63 & 62 & 46.9403 & 0.2429 & 18 & 6 \\
-\texttt{W2C} & 63 & 62 & 45.4090 & 0.2676 & 15 & 6 \\
-\texttt{B4C} & 63 & 62 & 46.1539 & 0.2556 & 17 & 6 \\
-\texttt{W4C} & 63 & 62 & 43.5302 & 0.2979 & 13 & 6 \\
+\texttt{B2C} & $63$ & $62$ & $46.9403$ & $0.2429$ & $18$ & $6$ \\
+\texttt{W2C} & $63$ & $62$ & $45.4090$ & $0.2676$ & $15$ & $6$ \\
+\texttt{B4C} & $63$ & $62$ & $46.1539$ & $0.2556$ & $17$ & $6$ \\
+\texttt{W4C} & $63$ & $62$ & $43.5302$ & $0.2979$ & $13$ & $6$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
-
-La Figura~\ref{fig:mst} compara las cuatro topologías MST. En \texttt{B2C}, el nodo objetivo \texttt{gasto\_pc} se enlaza directamente a \texttt{P103} (pisos); en \texttt{W2C} y \texttt{B4C}, se conecta a \texttt{P102} (paredes); y en \texttt{W4C} (extrema vulnerabilidad), se ancla directamente a \texttt{ESTRATO}, reflejando el peso determinante de la localización urbano-rural en la pobreza extrema puneña.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\textwidth]{../figures/fig3_mst_comparacion.png}
-    \caption{Comparación topológica de los cuatro Árboles de Expansión Mínima (MST -- Kruskal) por nivel de presión. El nodo objetivo \texttt{gasto\_pc} se resalta en rojo/dorado y el tamaño de cada nodo es proporcional a su grado.}
-    \label{fig:mst}
+    \includegraphics[width=0.98\textwidth]{../figuras/fig05_mst_4escenarios.png}
+    \caption{Los cuatro Árboles de Expansión Mínima (MST -- Kruskal) por nivel de presión, mostrando la topología de dependencias entre variables.}
+    \label{fig:fig05}
 \end{figure}
 
-\subsection{Método del Docente: Variables Seleccionadas (Tabla 3)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig06_comparacion_b4c_vs_w4c_aristas.png}
+    \caption{Comparación de aristas entre los MST de \texttt{B4C} y \texttt{W4C}, destacando las diferencias estructurales.}
+    \label{fig:fig06}
+\end{figure}
 
-La Tabla~\ref{tab:docente} presenta las $14$ variables seleccionadas por el Método del Docente, ordenadas por $\Delta_{25} = |\Sigma_{B4C} - \Sigma_{W4C}|$. Los valores $\Sigma$ representan la suma de IMN de cada variable contra el resto de predictoras en la respectiva partición.
+El nodo objetivo \texttt{gasto\_pc} presenta un anclaje diferente en cada partición: \texttt{P103} (pisos) en \texttt{B2C}, \texttt{P102} (paredes) en \texttt{W2C} y \texttt{B4C}, y \texttt{ESTRATO} en \texttt{W4C}.
+
+\subsection{Método del Docente: Top 14 Variables (Tabla 3) \label{sec:tabla3}}
 
 \begin{table}[H]
 \centering
-\caption{Las $14$ variables seleccionadas por el Método del Docente, ordenadas por $\Delta_{25} = |\Sigma_{B4C} - \Sigma_{W4C}|$.}
+\small
+\caption{Las $14$ variables seleccionadas por el Método del Docente ($\Delta_{25} = |\Sigma_{\texttt{B4C}} - \Sigma_{\texttt{W4C}}|$), ordenadas por $\Delta_{25}$ descendente.}
 \label{tab:docente}
-\small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{crrrrrr}
+\begin{tabular}{clrrrrrr}
 \toprule
-\textbf{Rank} & \textbf{Variable} & \textbf{$\Sigma_{B4C}$} & \textbf{$\Sigma_{W4C}$} & \textbf{$\Delta_{25}$} & \textbf{$\Sigma_{B2C}$} & \textbf{$\Sigma_{W2C}$} \\
+\textbf{Rank} & \textbf{Variable} & \textbf{Bloque} & $\Sigma_{\texttt{B4C}}$ & $\Sigma_{\texttt{W4C}}$ & $\Delta_{25}$ & \textbf{Significado INEI} \\
 \midrule
-1 & \texttt{INGTPRHD} & 0.0000 & 3.0000 & 3.0000 & 0.0000 & 2.0000 \\
-2 & \texttt{P1135} & 0.4691 & 3.0000 & 2.5309 & 0.2451 & 0.2898 \\
-3 & \texttt{P107B1} & 0.7131 & 3.0000 & 2.2869 & 0.3486 & 2.0000 \\
-4 & \texttt{P103} & 3.6264 & 1.8021 & 1.8243 & 3.3279 & 2.0509 \\
-5 & \texttt{INGTPUHD} & 1.2022 & 2.6210 & 1.4188 & 1.6898 & 1.8815 \\
-6 & \texttt{P1141} & 1.5949 & 3.0000 & 1.4051 & 0.9972 & 2.0000 \\
-7 & \texttt{P101} & 2.6229 & 3.9681 & 1.3452 & 2.5080 & 3.2087 \\
-8 & \texttt{P1143} & 1.7203 & 0.4399 & 1.2804 & 1.2954 & 0.3463 \\
-9 & \texttt{P104A} & 3.2001 & 2.0219 & 1.1782 & 2.5160 & 1.7067 \\
-10 & \texttt{NBI1} & 1.0809 & 2.2270 & 1.1461 & 1.1033 & 1.9996 \\
-11 & \texttt{P1171\$01} & 2.1974 & 1.0527 & 1.1446 & 1.7766 & 1.1867 \\
-12 & \texttt{P103A} & 4.4792 & 3.3666 & 1.1125 & 4.3224 & 2.8140 \\
-13 & \texttt{INGNETHD} & 2.7827 & 1.6751 & 1.1077 & 2.3727 & 1.5584 \\
-14 & \texttt{NBI2} & 0.8420 & 1.8406 & 0.9987 & 1.1114 & 1.4266 \\
+1 & \texttt{INGTPRHD} & Ingresos/Gasto & $0.0000$ & $3.0000$ & $3.0000$ & Ingreso anual por transferencias corrientes privadas (S/) \\
+2 & \texttt{P1135} & Servicios & $0.4691$ & $3.0000$ & $2.5309$ & Combustible para cocinar: carbón \\
+3 & \texttt{P107B1} & Vivienda & $0.7131$ & $3.0000$ & $2.2869$ & Crédito o préstamo en últimos 12 meses para compra de vivienda \\
+4 & \texttt{P103} & Vivienda & $3.6264$ & $1.8021$ & $1.8243$ & Material predominante en los pisos \\
+5 & \texttt{INGTPUHD} & Ingresos/Gasto & $1.2022$ & $2.6210$ & $1.4188$ & Ingreso anual por transferencias corrientes públicas totales (S/) \\
+6 & \texttt{P1141} & Equipamiento/TIC & $1.5949$ & $3.0000$ & $1.4051$ & El hogar dispone de teléfono fijo \\
+7 & \texttt{P101} & Vivienda & $2.6229$ & $3.9681$ & $1.3452$ & Tipo de vivienda \\
+8 & \texttt{P1143} & Equipamiento/TIC & $1.7203$ & $0.4399$ & $1.2804$ & El hogar dispone de conexión a TV por cable o satelital \\
+9 & \texttt{P104A} & Vivienda & $3.2001$ & $2.0219$ & $1.1782$ & Habitaciones usadas exclusivamente para dormir \\
+10 & \texttt{NBI1} & NBI & $1.0809$ & $2.2270$ & $1.1461$ & NBI 1: Vivienda con características físicas inadecuadas \\
+11 & \texttt{P1171\$01} & Equipamiento/TIC & $2.1974$ & $1.0527$ & $1.1446$ & Registró gasto mensual por consumo de agua (sí/no) \\
+12 & \texttt{P103A} & Vivienda & $4.4792$ & $3.3666$ & $1.1125$ & Material predominante en los techos \\
+13 & \texttt{INGNETHD} & Ingresos/Gasto & $2.7827$ & $1.6751$ & $1.1077$ & Ingreso neto anual de actividad principal dependiente (S/) \\
+14 & \texttt{NBI2} & NBI & $0.8420$ & $1.8406$ & $0.9987$ & NBI 2: Vivienda con hacinamiento \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\noindent\textbf{Notas al pie de la Tabla 3:}
-\begin{itemize}
-    \item \texttt{P1171\$01} (gasto mensual en agua) proviene del módulo de vivienda \texttt{Enaho01-100} (no de los subtotales \texttt{GRU*} ni de \texttt{GASHOG2D} en \texttt{Sumaria}). El Método del Estudiante ($K_{\text{total}}$) es 100\% estructural y no utiliza montos en soles.
-    \item $\Delta_{25} = |\Sigma_{B4C} - \Sigma_{W4C}|$ se calculó con precisión completa de punto flotante antes de redondear a 4 decimales. Esto explica diferencias visuales de $0.0001$ en \texttt{P1171\$01}, \texttt{P103A}, \texttt{INGNETHD} y \texttt{NBI2}.
-\end{itemize}
+\noindent\textbf{Notas al pie bajo la Tabla 3:}
+\begin{enumerate}
+    \item \texttt{P1171\$01} (gasto mensual en agua) proviene del módulo de vivienda \texttt{Enaho01-100} (no de los subtotales \texttt{GRU*} ni de \texttt{GASHOG2D} en \texttt{Sumaria}), y el Método del Estudiante ($K_{\text{total}}$) es $100\%$ estructural sin montos en soles. El signo `\$` se escapa correctamente como `\texttt{P1171\$01}` para que no se imprima la barra invertida en el PDF.
+    \item $\Delta_{25} = |\Sigma_{\texttt{B4C}} - \Sigma_{\texttt{W4C}}|$ se calculó con precisión completa de punto flotante antes de redondear a 4 decimales. Esto explica diferencias visuales de $0.0001$ en \texttt{P1171\$01}, \texttt{P103A}, \texttt{INGNETHD} y \texttt{NBI2}.
+\end{enumerate}
 
-\subsubsection{Nota técnica sobre \texttt{INGTPRHD} ($\Sigma_{B4C} = 0.0000$, $\Sigma_{W4C} = 3.0000$)}
+\subsubsection{Diagnóstico de variables con colapso de cuantiles ($H = 0$) \label{sec:ingthd}}
 
-El comportamiento de \texttt{INGTPRHD} (transferencias privadas recibidas anuales) se explica por el colapso de cuantiles al discretizar con \texttt{KBinsDiscretizer($K=5$, strategy='quantile')}:
-
-En \textbf{B4C}, el $85.00\%$ de los hogares registran cero en \texttt{INGTPRHD} y los cuantiles se degeneran a un único bin efectivo (la variable queda constante tras discretización). Como consecuencia, su entropía $H = 0$ y $\mathrm{IMN}(\texttt{INGTPRHD}, u) = 0$ para todo $u \neq \texttt{INGTPRHD}$, lo que da $\Sigma_{B4C} = 0.0000$.
-
-En \textbf{W4C}, el $88.57\%$ son ceros pero existen $30$ valores únicos distintos de cero, por lo que la discretización no colapsa a un solo bin. En la matriz IMN de W4C hay exactamente $3$ variables constantes (entropía $H=0$) que asignan $\mathrm{IMN}=1.0$ entre ellas mismas: $1+1+1=3.0000$, y $\mathrm{IMN}=0.0$ con las otras $58$ variables. Esto da $\Sigma_{W4C} = 3.0000$. En B4C, \texttt{INGTPRHD} colapsa sola a entropía cero ($\Sigma_{B4C} = 0.0000$), y en W2C hay 3 constantes dando $\Sigma_{W2C} = 2.0000$.
-
-Este es un efecto esperado del método de la pizarra: variables con distribución extremadamente sesgada hacia cero pueden mostrar $\Delta_{25}$ elevado no porque sean discriminativas, sino porque una partición colapsa a entropía cero mientras la otra mantiene dispersión residual. La selección pura por $|\Sigma_{B4C} - \Sigma_{W4C}|$ se mantiene por fidelidad al método, pero cabe notar que de las 14 variables docente, aquellas con entropía colapsada en una partición (como \texttt{INGTPRHD}, \texttt{P1135}, \texttt{P107B1}, \texttt{P1141}) deben interpretarse con cautela.
-
-\subsection{Método del Estudiante: Índice Estructural $S(v)$}
-
-El Método del Estudiante seleccionó las $14$ variables con mayor grado acumulado $K_{\text{total}}$ en los cuatro MST. La Tabla~\ref{tab:seleccionadas} resume las variables seleccionadas y sus métricas topológicas.
+Cuatro variables del conjunto del Docente presentan colapso de bins bajo \texttt{KBinsDiscretizer($K=5$, strategy='quantile')} en ciertas particiones, lo que genera entropía $H = 0$:
 
 \begin{table}[H]
 \centering
-\caption{Las $14$ variables seleccionadas por el Método del Estudiante (grado acumulado en los 4 MST).}
-\label{tab:seleccionadas}
 \small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{clrrrrr}
+\caption{Diagnóstico de variables con colapso de cuantiles ($H = 0$) en las cuatro particiones.}
+\label{tab:colapso}
+\begin{tabular}{lcccccccc}
 \toprule
-\textbf{\#} & \textbf{Variable} & \textbf{$\bar{k}$} & \textbf{$\bar{C}_B$} & \textbf{$\bar{C}_C$} & \textbf{$\Psi$} & \textbf{Score $S(v)$} \\
+\textbf{Variable} & \textbf{\% ceros} & \textbf{Únicos $\neq 0$} & \textbf{Bins B4C} & $H_{\texttt{B4C}}$ & $\Sigma_{\texttt{B4C}}$ & $\Sigma_{\texttt{W4C}}$ & $\Sigma_{\texttt{B2C}}$ & $\Sigma_{\texttt{W2C}}$ \\
 \midrule
-1 & \texttt{MIEPERHO} & 6.00 & 0.3374 & 0.2502 & 1.00 & 0.8880 \\
-2 & \texttt{ESTRATO} & 3.75 & 0.4132 & 0.2828 & 1.00 & 0.8338 \\
-3 & \texttt{P111A} & 3.25 & 0.3693 & 0.2901 & 1.00 & 0.7703 \\
-4 & \texttt{ESTRSOCIAL} & 3.75 & 0.3273 & 0.2748 & 1.00 & 0.7514 \\
-5 & \texttt{HACINAMIENTO} & 2.50 & 0.3767 & 0.2714 & 1.00 & 0.7017 \\
-6 & \texttt{P102} & 3.50 & 0.2388 & 0.2679 & 1.00 & 0.6507 \\
-7 & \texttt{P101} & 3.25 & 0.3235 & 0.2806 & 0.50 & 0.6451 \\
-8 & \texttt{P1121} & 4.50 & 0.1308 & 0.2484 & 1.00 & 0.6058 \\
-9 & \texttt{P110} & 3.00 & 0.1970 & 0.2641 & 1.00 & 0.5757 \\
-10 & \texttt{TOTMIEHO} & 3.50 & 0.2143 & 0.2492 & 0.75 & 0.5700 \\
-11 & \texttt{P103A} & 3.00 & 0.2905 & 0.2558 & 0.50 & 0.5700 \\
-12 & \texttt{P103} & 2.50 & 0.2454 & 0.2447 & 0.75 & 0.5210 \\
-13 & \texttt{P1142} & 3.75 & 0.1536 & 0.1982 & 1.00 & 0.5125 \\
-14 & \texttt{LONGITUD} & 3.00 & 0.1047 & 0.2378 & 1.00 & 0.4660 \\
+\texttt{INGTPRHD} & $87.44\%$ & $121$ & $1$ & $0.000000$ & $0.0000$ & $3.0000$ & $0.0000$ & $2.0000$ \\
+\texttt{P1135} & $99.55\%$ & $1$ & $2$ & $0.042415$ & $0.4691$ & $3.0000$ & $0.2451$ & $0.2898$ \\
+\texttt{P107B1} & $0.00\%$ & $2$ & $2$ & $0.042415$ & $0.7131$ & $3.0000$ & $0.3486$ & $2.0000$ \\
+\texttt{P1141} & $98.58\%$ & $1$ & $2$ & $0.187862$ & $1.5949$ & $3.0000$ & $0.9972$ & $2.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Mecanismo observado:} en \texttt{W4C}, las 4 variables colapsadas (\texttt{INGTPRHD}, \texttt{P1135}, \texttt{P107B1}, \texttt{P1141}) reciben en scikit-learn $\mathrm{IMN}(\text{constante}, \text{constante}) = 1.0$ únicamente entre ellas ($1 + 1 + 1 = 3.0000$) y $0.0$ contra el resto; en \texttt{W2C}, las 3 que colapsan dan $2.0000$ (\texttt{INGTPRHD}, \texttt{P107B1}, \texttt{P1141}); y en \texttt{B4C}, \texttt{INGTPRHD} colapsa sola, dando $\Sigma_{\texttt{B4C}} = 0.0000$. La variable \texttt{P107B1} tiene $0.00\%$ de ceros (no es inflada en ceros, sino una variable categórica de dos códigos que se uniformiza en los cuantiles inferiores). Al exigir $H > 0$ en todas las particiones, \textbf{5 de las 14} variables del Docente cambiarían (\texttt{INGTPRHD}, \texttt{P1135}, \texttt{P107B1}, \texttt{P1141}, \texttt{P101}); las 9 restantes se mantendrían.
+
+\subsection{Método del Estudiante: Top 14 Variables por $K_{\text{total}}$ (Tabla 4) \label{sec:tabla4}}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Las $14$ variables seleccionadas por el Método del Estudiante (Grado Acumulado $K_{\text{total}}$ en los 4 MST), ordenadas por $K_{\text{total}}$ descendente.}
+\label{tab:estudiante}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clrrrrrrr}
+\toprule
+\textbf{Rank} & \textbf{Variable} & \textbf{Bloque} & $k_{\texttt{B2C}}$ & $k_{\texttt{W2C}}$ & $k_{\texttt{B4C}}$ & $k_{\texttt{W4C}}$ & $\boldsymbol{K_{\text{total}}}$ & \textbf{Significado INEI} \\
+\midrule
+1 & \texttt{MIEPERHO} & Demografía & $6$ & $6$ & $6$ & $6$ & $24$ & Total de miembros del hogar (excluye trabajadores del hogar) \\
+2 & \texttt{P1121} & Servicios & $4$ & $4$ & $5$ & $5$ & $18$ & Tipo de alumbrado del hogar: electricidad \\
+3 & \texttt{P1142} & Equipamiento/TIC & $2$ & $4$ & $4$ & $5$ & $15$ & El hogar dispone de teléfono celular \\
+4 & \texttt{ESTRATO} & Geografía & $4$ & $3$ & $4$ & $4$ & $15$ & Estrato geográfico por tamaño poblacional / área urbano-rural \\
+5 & \texttt{ESTRSOCIAL} & Geografía & $3$ & $4$ & $4$ & $4$ & $15$ & Estrato socioeconómico del hogar \\
+6 & \texttt{P102} & Vivienda & $4$ & $4$ & $3$ & $3$ & $14$ & Material predominante en las paredes exteriores \\
+7 & \texttt{TOTMIEHO} & Demografía & $2$ & $5$ & $1$ & $6$ & $14$ & Total de personas en el hogar (incluye trabajadores y pensionistas) \\
+8 & \texttt{P111A} & Servicios & $3$ & $3$ & $3$ & $4$ & $13$ & Conexión del baño o servicio higiénico \\
+9 & \texttt{P101} & Vivienda & $1$ & $6$ & $1$ & $5$ & $13$ & Tipo de vivienda \\
+10 & \texttt{P110} & Servicios & $4$ & $2$ & $4$ & $2$ & $12$ & Procedencia principal del agua del hogar \\
+11 & \texttt{LONGITUD} & Geografía & $3$ & $3$ & $3$ & $3$ & $12$ & Longitud geográfica del conglomerado \\
+12 & \texttt{P103A} & Vivienda & $5$ & $1$ & $5$ & $1$ & $12$ & Material predominante en los techos \\
+13 & \texttt{P1132} & Servicios & $4$ & $3$ & $3$ & $1$ & $11$ & Combustible para cocinar: gas (balón GLP) \\
+14 & \texttt{HACINAMIENTO} & Vivienda & $3$ & $3$ & $2$ & $2$ & $10$ & Índice de hacinamiento ($\mathrm{MIEPERHO}$ / dormitorios) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Las variables compartidas entre ambos métodos (intersección) son \texttt{P101} y \texttt{P103A} ($2$ de $14$), dando un Índice de Jaccard $J = 2/26 \approx 0.0769$. La unión tiene $26$ variables.
+\noindent El grado de \texttt{P1132} en los 4 MST es: \texttt{B2C} = 4, \texttt{B4C} = 3, \texttt{W2C} = 3, \texttt{W4C} = 1, confirmando la consistencia con la Figura~\ref{fig:fig08}. El grado máximo observado en cualquier MST es $k = 6$ (alcanzado por \texttt{MIEPERHO} en los 4 MST).
 
-\subsection{Validación por Regresión (Fase 6)}
-
-La Tabla~\ref{tab:regresion} compara el rendimiento predictivo en prueba ($n_{\text{test}} = 225$) entre el conjunto completo ($62$ variables) y los subconjuntos reducidos ($14$ y $26$ variables), en escala cruda y logarítmica.
+\subsection{Índice de Jaccard en Tres Niveles \label{sec:jaccard_results}}
 
 \begin{table}[H]
 \centering
-\caption{Rendimiento de regresión en prueba ($n_{\text{test}} = 225$): conjunto completo vs. reducidos.}
+\small
+\caption{Índice de Jaccard entre aristas de los 4 MST (nivel de aristas).}
+\label{tab:jaccard_mst}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & \textbf{B2C} & \textbf{W2C} & \textbf{B4C} & \textbf{W4C} \\
+\midrule
+\texttt{B2C} & $1.0000$ & $0.3778$ & $0.5696$ & $0.3053$ \\
+\texttt{W2C} & $0.3778$ & $1.0000$ & $0.3778$ & $0.5309$ \\
+\texttt{B4C} & $0.5696$ & $0.3778$ & $1.0000$ & $0.2653$ \\
+\texttt{W4C} & $0.3053$ & $0.5309$ & $0.2653$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\noindent\textbf{Nivel de métodos:} la intersección entre Docente y Estudiante es $\{ \texttt{P101}, \texttt{P103A} \}$ (2 variables), la unión tiene 26 variables, por lo que $J = 2/26 = 0.0769$. Esto es distinto del Anexo A histórico ($S(v)$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig07_metodo_docente_delta.png}
+    \caption{Método del Docente: valores de $\Sigma_{\texttt{B4C}}$, $\Sigma_{\texttt{W4C}}$ y $\left| \Delta k \right|$ para las 14 variables seleccionadas.}
+    \label{fig:fig07}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig08_metodo_estudiante_grado.png}
+    \caption{Método del Estudiante: grado acumulado $K_{\text{total}}$ por variable en los 4 MST, con $P1132$ resaltado ($B2C=4$, $B4C=3$, $W2C=3$, $W4C=1$).}
+    \label{fig:fig08}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig09_jaccard_mst_4x4.png}
+    \caption{Matriz de Jaccard $4 \times 4$ entre los aristas de los 4 MST.}
+    \label{fig:fig09}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig10_jaccard_venn_metodos.png}
+    \caption{Diagrama de Venn de la intersección entre Docente (14) y Estudiante (14): $\{ \texttt{P101}, \texttt{P103A} \}$, $J = 2/26 = 0.0769$.}
+    \label{fig:fig10}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig11_jaccard_vecindario_nodos.png}
+    \caption{Índice de Jaccard de vecindario ($J_v$) entre los MST de \texttt{B4C} y \texttt{W4C} para los nodos más relevantes.}
+    \label{fig:fig11}
+\end{figure}
+
+\subsection{Validación por Regresión (Fase 6) \label{sec:regresion}}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparación de rendimiento predictivo en prueba ($n_{\text{test}} = 225$) entre conjuntos de variables, en escala cruda y logarítica.}
 \label{tab:regresion}
-\small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrr}
+\begin{tabular}{llrrrrrr}
 \toprule
-\textbf{Conjunto} & \textbf{Modelo} & \textbf{$R^2$ crudo} & \textbf{RMSE crudo (S/)} & \textbf{MAE crudo (S/)} \\
+\textbf{Conjunto} & \textbf{Modelo} & $\boldsymbol{R^2}$ & $\boldsymbol{RMSE}$ & $\boldsymbol{MAE}$ & $\boldsymbol{MdAE}$ & $\boldsymbol{Tol30\%}$ & $\boldsymbol{Tol50\%}$ \\
 \midrule
-Completas (62 vars) & Decision Tree Regressor & 0.1398 & 665.07 & 331.50 \\
-Completas (62 vars) & MLPRegressor (ANN) & 0.4624 & 525.77 & 233.31 \\
-Docente (14 vars) & Decision Tree Regressor & 0.2076 & 638.32 & 318.89 \\
-Docente (14 vars) & MLPRegressor (ANN) & 0.1910 & 644.96 & 330.76 \\
-Estudiante (14 vars) & Decision Tree Regressor & 0.2217 & 632.61 & 323.08 \\
-Estudiante (14 vars) & MLPRegressor (ANN) & 0.2298 & 629.31 & 318.19 \\
-Unión (26 vars) & Decision Tree Regressor & 0.1916 & 644.73 & 313.48 \\
-Unión (26 vars) & MLPRegressor (ANN) & 0.3383 & 583.30 & 294.27 \\
+Completas ($62$ vars) & Decision Tree Regressor & $0.1398$ & $665.07$ & $331.50$ & $206.78$ & $34.22$ & $58.22$ \\
+Completas ($62$ vars) & MLPRegressor (ANN) & $0.4624$ & $525.77$ & $233.31$ & $128.63$ & $49.78$ & $74.22$ \\
+Docente ($14$ vars) & Decision Tree Regressor & $0.2076$ & $638.32$ & $318.89$ & $208.92$ & $35.56$ & $56.44$ \\
+Docente ($14$ vars) & MLPRegressor (ANN) & $0.1910$ & $644.96$ & $330.76$ & $203.73$ & $33.78$ & $59.56$ \\
+Estudiante ($14$ vars) & Decision Tree Regressor & $0.2217$ & $632.61$ & $323.08$ & $180.59$ & $39.56$ & $58.22$ \\
+Estudiante ($14$ vars) & MLPRegressor (ANN) & $0.2298$ & $629.31$ & $318.19$ & $187.60$ & $35.56$ & $60.00$ \\
+Unión ($26$ vars) & Decision Tree Regressor & $0.1916$ & $644.73$ & $313.48$ & $182.36$ & $40.00$ & $60.89$ \\
+Unión ($26$ vars) & MLPRegressor (ANN) & $0.3383$ & $583.30$ & $294.27$ & $179.34$ & $40.00$ & $63.56$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Con apenas el $22.6\%$ de las variables originales ($14$ de $62$), el \textit{Decision Tree Regressor} (Estudiante) mejora su $R^2$ de $0.1398$ a $0.2217$ y reduce su RMSE de $\text{S/ } 665.07$ a $\text{S/ } 632.61$, confirmando que la eliminación de variables redundantes mitiga el sobreajuste.
+\noindent\textbf{Escala logarítica:} para el modelo en escala $\log(\texttt{gasto\_pc})$, las mejores $R^2_{\log}$ son: Completas MLP $0.5217$, Docente DT $0.2773$, Estudiante MLP $0.3383$, Unión MLP $0.3007$. Los errores en escala original tras aplicar $\exp(\hat{y}_{\log})$ se reportan como $\mathrm{RMSE}_{\log\exp}$, $\mathrm{MAE}_{\log\exp}$, $\mathrm{MdAE}_{\log\exp}$.
 
-\subsection{Sensibilidad a Outliers y Caída de $R^2$ al Excluir el Top 5\% (Tabla 8)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig12_comparativo_regresion.png}
+    \caption{Comparativo de rendimiento de regresión por conjunto de variables y modelo.}
+    \label{fig:fig12}
+\end{figure}
 
-La Tabla~\ref{tab:outliers} muestra el efecto de excluir progresivamente los hogares de mayor gasto del conjunto de prueba. Cuando se excluye el Top $5\%$ ($n = 214$), el coeficiente $R^2$ puede volverse negativo o cercano a cero aunque el $\mathrm{RMSE}$ siga bajando.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig13_real_vs_predicho_y_residuos.png}
+    \caption{Valores reales vs. predichos y análisis de residuos para los mejores modelos.}
+    \label{fig:fig13}
+\end{figure}
+
+\subsection{Sensibilidad a \textit{Outliers} (Fase 6) \label{sec:sensibilidad}}
 
 \begin{table}[H]
 \centering
-\caption{Sensibilidad de $R^2$ y $\mathrm{RMSE}$ ante exclusión de outliers (Top $5\%$, $n_{\text{eval}} = 214$).}
-\label{tab:outliers}
 \small
+\caption{Sensibilidad de $R^2$ y $\mathrm{RMSE}$ ante la exclusión progresiva de \textit{outliers} en el conjunto de prueba.}
+\label{tab:sensibilidad}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrr}
+\begin{tabular}{lllrrrr}
 \toprule
-\textbf{Conjunto} & \textbf{Modelo} & \textbf{$R^2$} & \textbf{RMSE (S/)} & \textbf{MAE (S/)} \\
+\textbf{Conjunto} & \textbf{Modelo} & \textbf{Escenario} & $\boldsymbol{n_{\text{eval}}}$ & $\boldsymbol{R^2}$ & $\boldsymbol{RMSE}$ & $\boldsymbol{MdAE}$ \\
 \midrule
-Completas (62 vars) & Decision Tree & -0.1328 & 322.82 & 235.50 \\
-Completas (62 vars) & MLPRegressor & 0.4100 & 232.98 & 167.19 \\
-Docente (14 vars) & Decision Tree & -0.0602 & 312.31 & 235.28 \\
-Docente (14 vars) & MLPRegressor & -0.1217 & 321.25 & 243.56 \\
-Estudiante (14 vars) & Decision Tree & -0.0207 & 306.43 & 229.64 \\
-Estudiante (14 vars) & MLPRegressor & 0.0019 & 303.02 & 226.68 \\
-Unión (26 vars) & Decision Tree & 0.0672 & 292.95 & 220.52 \\
-Unión (26 vars) & MLPRegressor & -0.0056 & 304.16 & 222.12 \\
+Completas ($62$ vars) & Decision Tree & $0\%$ (Todos) & $225$ & $0.1398$ & $665.07$ & $206.78$ \\
+Completas ($62$ vars) & MLPRegressor & $0\%$ (Todos) & $225$ & $0.4624$ & $525.77$ & $128.63$ \\
+Completas ($62$ vars) & Decision Tree & Sin máx. $\text{S/ } 6{,}766.43$ & $224$ & $0.1954$ & $529.30$ & $206.24$ \\
+Completas ($62$ vars) & MLPRegressor & Sin máx. $\text{S/ } 6{,}766.43$ & $224$ & $0.6505$ & $348.82$ & $127.91$ \\
+Completas ($62$ vars) & Decision Tree & $1\%$ extremo & $223$ & $0.1959$ & $473.52$ & $205.71$ \\
+Completas ($62$ vars) & MLPRegressor & $1\%$ extremo & $223$ & $0.6142$ & $327.99$ & $127.20$ \\
+Completas ($62$ vars) & Decision Tree & $2\%$ extremo & $221$ & $0.1380$ & $409.00$ & $204.38$ \\
+Completas ($62$ vars) & MLPRegressor & $2\%$ extremo & $221$ & $0.6139$ & $273.72$ & $122.66$ \\
+Completas ($62$ vars) & Decision Tree & $5\%$ extremo & $214$ & $-0.1328$ & $322.82$ & $200.55$ \\
+Completas ($62$ vars) & MLPRegressor & $5\%$ extremo & $214$ & $0.4100$ & $232.98$ & $116.99$ \\
+Docente ($14$ vars) & Decision Tree & $5\%$ extremo & $214$ & $-0.0602$ & $312.31$ & $206.37$ \\
+Docente ($14$ vars) & MLPRegressor & $5\%$ extremo & $214$ & $-0.1217$ & $321.25$ & $195.50$ \\
+Estudiante ($14$ vars) & Decision Tree & $5\%$ extremo & $214$ & $-0.0207$ & $306.43$ & $174.80$ \\
+Estudiante ($14$ vars) & MLPRegressor & $5\%$ extremo & $214$ & $0.0019$ & $303.02$ & $182.88$ \\
+Unión ($26$ vars) & Decision Tree & $5\%$ extremo & $214$ & $0.0672$ & $292.95$ & $175.16$ \\
+Unión ($26$ vars) & MLPRegressor & $5\%$ extremo & $214$ & $-0.0056$ & $304.16$ & $158.92$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-La caída de $R^2$ a valores negativos al excluir el Top $5\%$ se explica así: al recortar la cola superior de la distribución, la varianza total del subconjunto evaluado ($\mathrm{SST} = \sum (y_i - \bar{y})^2$) se reduce drásticamente. Como $R^2 = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}$, con $\mathrm{SST}$ muy pequeño, incluso errores moderados ($\mathrm{SSE}$ del orden de $\text{S/ } 230\text{--}320$) hacen que $R^2 \leq 0$. Esto no implica que el modelo peore en error absoluto —de hecho $\mathrm{RMSE}$ baja de $\text{S/ } 525.77$ a $\text{S/ } 232.98$ para Completas MLP— sino que el denominador de $R^2$ se contrae más que el numerador. Es un artefacto métrico de evaluar sobre una muestra con baja varianza, no una degradación real del poder predictivo.
+\noindent En el recorte $-5\%$ ($n_{\text{eval}} = 214$), el \textit{Docente + MLP} cae a $R^2 = -0.1217$ y el \textit{Unión + MLP} a $-0.0056$ (\textit{Estudiante + MLP} = $0.0019$) aunque el $\mathrm{RMSE}$ sigue disminuyendo (por ejemplo: Completas MLP: $525.77 \to 232.98$, Unión MLP: $583.30 \to 304.16$). Al recortar la cola superior, la varianza total del subconjunto evaluado ($\mathrm{SST}$) se contrae drásticamente: la desviación estándar de \texttt{gasto\_pc} pasa de $\text{S/ } 717.07$ ($n = 225$) a $\text{S/ } 303.31$ ($n = 214$). Dado que $R^2 = 1 - \frac{SSE}{SST}$, errores moderados de modelos entrenados sobre toda la distribución producen $R^2 \le 0$ cuando $SST$ es pequeño, incluso si $\mathrm{RMSE}$ mejora.
 
-\subsection{Validación por Clasificación (Tabla 9)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig14_sensibilidad_r2_outliers.png}
+    \caption{Sensibilidad de $R^2$ ante la exclusión de \textit{outliers} en el conjunto de prueba.}
+    \label{fig:fig14}
+\end{figure}
 
-La Tabla~\ref{tab:clasif50} y la Tabla~\ref{tab:clasif25} presentan los resultados de clasificación binaria para las tareas \texttt{B2C vs W2C} ($50\%$) y \texttt{B4C vs W4C} ($25\%$), respectivamente.
+\subsection{Clasificación Binaria (Fase 6) \label{sec:clasificacion}}
+
+\subsubsection{Tabla 9A: \texttt{B2C vs. W2C} ($n_{\text{test}} = 225$)}
 
 \begin{table}[H]
 \centering
-\caption{Clasificación \texttt{B2C vs W2C} ($50\%$, $n_{\text{test}} = 225$): Accuracy, Precisión, Recall, F1, ROC-AUC y matriz de confusión.}
-\label{tab:clasif50}
 \small
+\caption{Resultados de clasificación binaria para \texttt{B2C vs. W2C} ($n_{\text{train}} = 897$, $n_{\text{test}} = 225$).}
+\label{tab:clas_b2c_w2c}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrrrrr}
+\begin{tabular}{lllrrrrrr}
 \toprule
-\textbf{Conjunto} & \textbf{Modelo} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{ROC} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} \\
+\textbf{Conjunto} & \textbf{Modelo} & \textbf{Hiperparámetros} & \textbf{Accuracy} & \textbf{Precisión} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} \\
 \midrule
-Completas (62 vars) & Decision Tree & 68.44 & 0.6694 & 0.7232 & 0.6953 & 0.7505 & 73 & 40 & 31 & 81 \\
-Completas (62 vars) & MLPClassifier & 76.00 & 0.7900 & 0.7054 & 0.7453 & 0.8067 & 92 & 21 & 33 & 79 \\
-Docente (14 vars) & Decision Tree & 65.78 & 0.7692 & 0.4464 & 0.5650 & 0.6563 & 98 & 15 & 62 & 50 \\
-Docente (14 vars) & MLPClassifier & 68.44 & 0.8254 & 0.4643 & 0.5943 & 0.7335 & 102 & 11 & 60 & 52 \\
-Estudiante (14 vars) & Decision Tree & 64.44 & 0.6667 & 0.5714 & 0.6154 & 0.7068 & 81 & 32 & 48 & 64 \\
-Estudiante (14 vars) & MLPClassifier & 70.67 & 0.7500 & 0.6161 & 0.6765 & 0.7826 & 90 & 23 & 43 & 69 \\
-Unión (26 vars) & Decision Tree & 64.44 & 0.7051 & 0.4911 & 0.5789 & 0.7127 & 90 & 23 & 57 & 55 \\
-Unión (26 vars) & MLPClassifier & 66.67 & 0.7079 & 0.5625 & 0.6269 & 0.7749 & 87 & 26 & 49 & 63 \\
+Completas ($62$ vars) & Decision Tree & depth=6, leaf=15 & $68.44$ & $0.6694$ & $0.7232$ & $0.6953$ & $0.7505$ \\
+Completas ($62$ vars) & MLPClassifier & capas=(64, 32), $\alpha=1.0$ & $76.00$ & $0.7900$ & $0.7054$ & $0.7453$ & $0.8067$ \\
+Docente ($14$ vars) & Decision Tree & depth=3, leaf=15 & $65.78$ & $0.7692$ & $0.4464$ & $0.5650$ & $0.6563$ \\
+Docente ($14$ vars) & MLPClassifier & capas=(64, 32), $\alpha=1.0$ & $68.44$ & $0.8254$ & $0.4643$ & $0.5943$ & $0.7335$ \\
+Estudiante ($14$ vars) & Decision Tree & depth=4, leaf=5 & $64.44$ & $0.6667$ & $0.5714$ & $0.6154$ & $0.7068$ \\
+Estudiante ($14$ vars) & MLPClassifier & capas=(64, 32), $\alpha=1.0$ & $70.67$ & $0.7500$ & $0.6161$ & $0.6765$ & $0.7826$ \\
+Unión ($26$ vars) & Decision Tree & depth=5, leaf=20 & $64.44$ & $0.7051$ & $0.4911$ & $0.5789$ & $0.7127$ \\
+Unión ($26$ vars) & MLPClassifier & capas=(64, 32), $\alpha=1.0$ & $66.67$ & $0.7079$ & $0.5625$ & $0.6269$ & $0.7749$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
+
+\subsubsection{Tabla 9B: \texttt{B4C vs. W4C} ($n_{\text{test}} = 112$)}
 
 \begin{table}[H]
 \centering
-\caption{Clasificación \texttt{B4C vs W4C} ($25\%$, $n_{\text{test}} = 112$): Accuracy, Precisión, Recall, F1, ROC-AUC y matriz de confusión.}
-\label{tab:clasif25}
 \small
+\caption{Resultados de clasificación binaria para \texttt{B4C vs. W4C} ($n_{\text{train}} = 448$, $n_{\text{test}} = 112$).}
+\label{tab:clas_b4c_w4c}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrrrrr}
+\begin{tabular}{lllrrrrrr}
 \toprule
-\textbf{Conjunto} & \textbf{Modelo} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{ROC} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} \\
+\textbf{Conjunto} & \textbf{Modelo} & \textbf{Hiperparámetros} & \textbf{Accuracy} & \textbf{Precisión} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} \\
 \midrule
-Completas (62 vars) & Decision Tree & 85.71 & 0.8846 & 0.8214 & 0.8519 & 0.9102 & 50 & 6 & 10 & 46 \\
-Completas (62 vars) & MLPClassifier & 91.07 & 0.9259 & 0.8929 & 0.9091 & 0.9442 & 52 & 4 & 6 & 50 \\
-Docente (14 vars) & Decision Tree & 75.89 & 0.7843 & 0.7143 & 0.7477 & 0.8321 & 45 & 11 & 16 & 40 \\
-Docente (14 vars) & MLPClassifier & 76.79 & 0.8750 & 0.6250 & 0.7292 & 0.8772 & 51 & 5 & 21 & 35 \\
-Estudiante (14 vars) & Decision Tree & 81.25 & 0.8182 & 0.8036 & 0.8108 & 0.8642 & 46 & 10 & 11 & 45 \\
-Estudiante (14 vars) & MLPClassifier & 78.57 & 0.8077 & 0.7500 & 0.7778 & 0.8772 & 46 & 10 & 14 & 42 \\
-Unión (26 vars) & Decision Tree & 77.68 & 0.8039 & 0.7321 & 0.7664 & 0.8286 & 46 & 10 & 15 & 41 \\
-Unión (26 vars) & MLPClassifier & 82.14 & 0.8600 & 0.7679 & 0.8113 & 0.9158 & 49 & 7 & 13 & 43 \\
+Completas ($62$ vars) & Decision Tree & depth=8, leaf=20 & $85.71$ & $0.8846$ & $0.8214$ & $0.8519$ & $0.9102$ \\
+Completas ($62$ vars) & MLPClassifier & capas=(32, 16), $\alpha=1.0$ & $91.07$ & $0.9259$ & $0.8929$ & $0.9091$ & $0.9442$ \\
+Docente ($14$ vars) & Decision Tree & depth=8, leaf=20 & $75.89$ & $0.7843$ & $0.7143$ & $0.7477$ & $0.8321$ \\
+Docente ($14$ vars) & MLPClassifier & capas=(64, 32), $\alpha=0.1$ & $76.79$ & $0.8750$ & $0.6250$ & $0.7292$ & $0.8772$ \\
+Estudiante ($14$ vars) & Decision Tree & depth=5, leaf=20 & $81.25$ & $0.8182$ & $0.8036$ & $0.8108$ & $0.8642$ \\
+Estudiante ($14$ vars) & MLPClassifier & capas=(64, 32), $\alpha=0.1$ & $78.57$ & $0.8077$ & $0.7500$ & $0.7778$ & $0.8772$ \\
+Unión ($26$ vars) & Decision Tree & depth=6, leaf=15 & $77.68$ & $0.8039$ & $0.7321$ & $0.7664$ & $0.8286$ \\
+Unión ($26$ vars) & MLPClassifier & capas=(64, 32), $\alpha=5.0$ & $82.14$ & $0.8600$ & $0.7679$ & $0.8113$ & $0.9158$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-En \texttt{B2C vs W2C}, la fila de \textbf{Unión 26 (DT)} reporta $\text{Accuracy} = 64.44\%$, $\text{Precisión} = 0.7051$, $\text{Recall} = 0.4911$, $\text{F1} = 0.5789$, $\text{ROC-AUC} = 0.7127$, con matriz de confusión $\text{TN}=90$, $\text{FP}=23$, $\text{FN}=57$, $\text{TP}=55$. En \texttt{B4C vs W4C} se incluyen las 8 combinaciones completas (DT y MLP para Completas 62, Docente 14, Estudiante 14 y Unión 26).
+\noindent En \texttt{B4C vs. W4C}, el \textit{Decision Tree} con \textit{Estudiante (14)} alcanza $81.25\%$ de exactitud, mientras que el \textit{MLPClassifier} con \textit{Unión (26)} alcanza $82.14\%$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig15_clasificacion_exactitud_b2c_w2c.png}
+    \caption{Exactitud de clasificación para \texttt{B2C vs. W2C} por conjunto de variables y modelo.}
+    \label{fig:fig15}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig16_matriz_confusion_y_roc.png}
+    \caption{Matriz de confusión y curvas ROC para los mejores modelos de clasificación.}
+    \label{fig:fig16}
+\end{figure}
+
+\subsection{Importancia de Variables}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figuras/fig17_importancia_variables.png}
+    \caption{Importancia de variables en el árbol de decisión para los conjuntos Docente y Estudiante.}
+    \label{fig:fig17}
+\end{figure}
+
+\noindent Para el conjunto Docente, las variables de mayor importancia son \texttt{P103} ($0.6128$), \texttt{P103A} ($0.1613$) y \texttt{P1143} ($0.1239$). Para el conjunto Estudiante, las principales son \texttt{P103A} ($0.4208$), \texttt{HACINAMIENTO} ($0.4133$) y \texttt{ESTRATO} ($0.0860$).
 
 \section{Conclusiones}
 
 \begin{enumerate}
     \item \textbf{Eficacia de la reducción de dimensionalidad basada en grafos:} La combinación de Información Mutua Normalizada y Árboles de Expansión Mínima mediante el algoritmo de Kruskal permitió comprimir el espacio de características de la ENAHO 2024 para Puno de $62$ a $14$ variables ($77.4\%$ de reducción), preservando los determinantes estructurales del bienestar sin recurrir a transformaciones opacas.
+    \item \textbf{Dos métodos de selección complementarios:} El Método del Docente ($\Delta_{25} = |\Sigma_{\texttt{B4C}} - \Sigma_{\texttt{W4C}}|$) y el Método del Estudiante ($K_{\text{total}}$ en 4 MST) tienen una intersección pequeña ($J = 2/26 = 0.0769$, $\{ \texttt{P101}, \texttt{P103A} \}$), lo que indica que capturan aspectos estructurales diferentes del sistema.
     \item \textbf{Asimetría topológica bajo presión económica:} Los hogares del cuartil inferior (\texttt{W4C}) presentan un MST más compacto (peso total $43.5302$, diámetro $13$ saltos, IMN media $0.2979$) que el cuartil superior (\texttt{B4C}: peso $46.1539$, diámetro $17$ saltos, IMN media $0.2556$), evidenciando que la pobreza en Puno responde a un entramado de privaciones simultáneas fuertemente acopladas en torno al estrato geográfico y el saneamiento.
-    \item \textbf{Determinantes estructurales en Puno:} Las variables de composición demográfica (\texttt{MIEPERHO}, \texttt{TOTMIEHO}), localización (\texttt{ESTRATO}, \texttt{ESTRSOCIAL}, \texttt{LONGITUD}), calidad física de la vivienda (\texttt{P103}, \texttt{P102}, \texttt{P103A}, \texttt{P101}, \texttt{HACINAMIENTO}) y servicios básicos (\texttt{P111A}, \texttt{P1121}, \texttt{P110}, \texttt{P1142}) constituyen la columna vertebral del sistema, siendo \texttt{P103} (pisos) y \texttt{HACINAMIENTO} las de mayor importancia relativa en el árbol de decisión. El anclaje directo del nodo objetivo \texttt{gasto\_pc} recorre: \texttt{P103} en \texttt{B2C} $\rightarrow$ \texttt{P102} en \texttt{W2C} y \texttt{B4C} $\rightarrow$ \texttt{ESTRATO} en \texttt{W4C}.
-    \item \textbf{Validación predictiva:} La eliminación de variables ruidosas incrementó el $R^2$ del \textit{Decision Tree Regressor} de $0.1398$ a $0.2217$, mientras que la red neuronal \textit{MLPRegressor} obtuvo $R^2 = 0.2298$ ($\mathrm{MAE} = \text{S/ } 318.19$) usando exclusivamente las $14$ variables estructurales seleccionadas.
+    \item \textbf{Anclaje del nodo objetivo \texttt{gasto\_pc}:} El recorrido completo a través de las 4 particiones es \texttt{P103} (\texttt{B2C}) $\to$ \texttt{P102} (\texttt{W2C} y \texttt{B4C}) $\to$ \texttt{ESTRATO} (\texttt{W4C}), reflejando el peso determinante de la calidad de vivienda y la localización urbano-rural en el gasto per cápita.
+    \item \textbf{Validación predictiva:} La eliminación de variables ruidosas incrementó el $R^2$ del \textit{Decision Tree Regressor} de $0.1398$ a $0.2217$ (Estudiante, 14 vars). En clasificación (\texttt{B4C vs. W4C}), el \textit{Decision Tree} con \textit{Estudiante (14)} alcanzó $81.25\%$ y el \textit{MLPClassifier} con \textit{Unión (26)} alcanzó $82.14\%$.
+    \item \textbf{Sensibilidad a \textit{outliers}:} La caída de $R^2$ a valores negativos en el recorte $-5\%$ ($n_{\text{eval}} = 214$) se explica por la contracción drástica de $\mathrm{SST}$ ($SD$ de $\text{S/ } 717.07$ a $\text{S/ } 303.31$), no por un empeoramiento del $\mathrm{RMSE}$.
 \end{enumerate}
 
 \section*{Referencias}
@@ -425,6 +644,9 @@ En \texttt{B2C vs W2C}, la fila de \textbf{Unión 26 (DT)} reporta $\text{Accura
 
 \vspace{0.2cm}
 \noindent\hangindent=1.5em Instituto Nacional de Estadística e Informática [INEI]. (2025). \textit{Encuesta Nacional de Hogares sobre Condiciones de Vida y Pobreza (ENAHO) 2024: Módulos 01 (Características de la Vivienda y del Hogar) y 34 (Sumaria)}. Gobierno del Perú.
+
+\vspace{0.2cm}
+\noindent\hangindent=1.5em Jaccard, P. (1901). Étude comparative de la distribution florale dans une portion des Alpes et des Jura. \textit{Bulletin de la Société Vaudoise des Sciences Naturelles}, 37, 547--579.
 
 \vspace{0.2cm}
 \noindent\hangindent=1.5em Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \textit{Proceedings of the American Mathematical Society}, 7(1), 48--50. \url{https://doi.org/10.1090/S0002-9939-1956-0078686-7}
@@ -438,28 +660,39 @@ En \texttt{B2C vs W2C}, la fila de \textbf{Unión 26 (DT)} reporta $\text{Accura
 \vspace{0.2cm}
 \noindent\hangindent=1.5em Strehl, A., \& Ghosh, J. (2002). Cluster ensembles --- A knowledge reuse framework for combining multiple partitions. \textit{Journal of Machine Learning Research}, 3, 583--617.
 
-\section*{Anexo A: Ejemplo didáctico de la pizarra (Método del Docente)}
+\appendix
+\section{Anexo A: Índice Compuesto $S(v)$ --- Referencia Histórica}
+\label{anexo_sv}
 
-Para ilustrar el Método del Docente antes de aplicarlo a ENAHO, considere 5 variables agrícolas $X_1$--$X_5$ con sumas de IMN en particiones \textit{Best} y \textit{Worst}:
+\noindent El siguiente cuadro presenta el índice compuesto $S(v)$ del documento anterior, conservado únicamente como referencia histórica comparativa. El método principal de selección en este informe es el Grado Acumulado $K_{\text{total}}$ (Método del Estudiante, Sección~\ref{sec:estudiante}) y la diferencia absoluta de sumas IMN $\Delta_{25}$ (Método del Docente, Sección~\ref{sec:docente}).
 
 \begin{table}[H]
 \centering
-\caption{Ejemplo didáctico: sumas de IMN y selección por $|\Sigma_B - \Sigma_W|$.}
-\label{tab:pizarra}
 \small
-\begin{tabular}{ccrrr}
+\caption{Índice compuesto $S(v)$ histórico (Anexo A) generado desde \texttt{anexo\_sv\_legacy.csv}.}
+\label{tab:anexo_sv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
 \toprule
-\textbf{Variable} & \textbf{$\Sigma_{Best}$} & \textbf{$\Sigma_{Worst}$} & \textbf{$|\Sigma_B - \Sigma_W|$} & \textbf{Seleccionada} \\
+\textbf{Variable} & \textbf{Bloque} & $\boldsymbol{deg_{\text{mean}}}$ & $\boldsymbol{betw_{\text{mean}}}$ & $\boldsymbol{close_{\text{mean}}}$ & $\boldsymbol{\Psi}$ & $\boldsymbol{S(v)}$ \\
 \midrule
-$X_1$ & 20 & 21 & 1 & No \\
-$X_2$ & 26 & 33 & 7 & Sí \\
-$X_3$ & 17 & 18 & 1 & No \\
-$X_4$ & 29 & 30 & 1 & No \\
-$X_5$ & 32 & 30 & 2 & Sí \\
+\texttt{MIEPERHO} & Demografía & $6.00$ & $0.3374$ & $0.2502$ & $1.00$ & $0.8880$ \\
+\texttt{ESTRATO} & Geografía & $3.75$ & $0.4132$ & $0.2828$ & $1.00$ & $0.8338$ \\
+\texttt{P111A} & Servicios & $3.25$ & $0.3693$ & $0.2901$ & $1.00$ & $0.7703$ \\
+\texttt{ESTRSOCIAL} & Geografía & $3.75$ & $0.3273$ & $0.2748$ & $1.00$ & $0.7514$ \\
+\texttt{HACINAMIENTO} & Vivienda & $2.50$ & $0.3767$ & $0.2714$ & $1.00$ & $0.7017$ \\
+\texttt{P102} & Vivienda & $3.50$ & $0.2388$ & $0.2679$ & $1.00$ & $0.6507$ \\
+\texttt{P101} & Vivienda & $3.25$ & $0.3235$ & $0.2806$ & $0.50$ & $0.6451$ \\
+\texttt{P1121} & Servicios & $4.50$ & $0.1308$ & $0.2484$ & $1.00$ & $0.6058$ \\
+\texttt{P110} & Servicios & $3.00$ & $0.1970$ & $0.2641$ & $1.00$ & $0.5757$ \\
+\texttt{TOTMIEHO} & Demografía & $3.50$ & $0.2143$ & $0.2492$ & $0.75$ & $0.5700$ \\
+\texttt{P103A} & Vivienda & $3.00$ & $0.2905$ & $0.2558$ & $0.50$ & $0.5700$ \\
+\texttt{P103} & Vivienda & $2.50$ & $0.2454$ & $0.2447$ & $0.75$ & $0.5210$ \\
+\texttt{P1142} & Equipamiento/TIC & $3.75$ & $0.1536$ & $0.1982$ & $1.00$ & $0.5125$ \\
+\texttt{LONGITUD} & Geografía & $3.00$ & $0.1047$ & $0.2378$ & $1.00$ & $0.4660$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
-
-Se seleccionan $\{X_2, X_5\}$ por tener las mayores diferencias absolutas ($7$ y $2$). Análogamente, en ENAHO se seleccionan las 14 variables con mayor $|\Sigma_{B4C} - \Sigma_{W4C}|$ (Tabla~\ref{tab:docente}).
 
 \end{document}

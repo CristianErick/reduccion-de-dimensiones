@@ -1,0 +1,15 @@
+rank_estudiante,variable,bloque,descripcion,k_B2C,k_W2C,k_B4C,k_W4C,K_total,k_prom,N_no_hoja,IMN_vecinos
+1,MIEPERHO,Demografía,Total de miembros del hogar (excluye trabajadores del hogar),6,6,6,6,24,6.0,4,1.8773
+2,P1121,Servicios,Tipo de alumbrado del hogar: electricidad,4,4,5,5,18,4.5,4,2.1874
+3,P1142,Equipamiento/TIC,El hogar dispone de teléfono celular,2,4,4,5,15,3.75,4,2.4576
+4,ESTRATO,Geografía,Estrato geográfico por tamaño poblacional / área urbano-rural (1–8),4,3,4,4,15,3.75,4,1.0923
+5,ESTRSOCIAL,Geografía,Estrato socioeconómico del hogar,3,4,4,4,15,3.75,4,0.8848
+6,P102,Vivienda,"Material predominante en las paredes exteriores (ladrillo, adobe, piedra, etc.)",4,4,3,3,14,3.5,4,0.8263
+7,TOTMIEHO,Demografía,Total de personas en el hogar (incluye trabajadores y pensionistas),2,5,1,6,14,3.5,3,1.4335
+8,P111A,Servicios,"Conexión del baño o servicio higiénico (red pública, letrina, pozo, campo)",3,3,3,4,13,3.25,4,0.8104
+9,P101,Vivienda,"Tipo de vivienda (casa independiente, choza/cabaña, quinta, etc.)",1,6,1,5,13,3.25,2,0.7257
+10,P110,Servicios,"Procedencia principal del agua del hogar (red pública, pozo, manantial, etc.)",4,2,4,2,12,3.0,4,0.7648
+11,LONGITUD,Geografía,Longitud geográfica del conglomerado,3,3,3,3,12,3.0,4,0.6499
+12,P103A,Vivienda,"Material predominante en los techos (concreto, tejas, calamina, paja, etc.)",5,1,5,1,12,3.0,2,0.6844
+13,P1132,Servicios,Combustible para cocinar: gas (balón GLP),4,3,3,1,11,2.75,3,0.325
+14,HACINAMIENTO,Vivienda,Índice de hacinamiento (MIEPERHO / dormitorios P104A),3,3,2,2,10,2.5,4,0.5214

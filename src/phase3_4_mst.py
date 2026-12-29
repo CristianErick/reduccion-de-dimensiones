@@ -198,7 +198,6 @@ def run_phase3_4(nmi_matrices: dict[str, pd.DataFrame]) -> tuple[dict[str, nx.Gr
         })
 
     pd.DataFrame(summary).to_csv(OUTPUTS_DIR / "resumen_mst.csv", index=False)
-    plot_mst_comparison(msts)
     return graphs, msts, summary
 
 

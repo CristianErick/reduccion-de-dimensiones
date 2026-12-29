@@ -200,7 +200,6 @@ def run_phase1() -> tuple[pd.DataFrame, dict[str, pd.DataFrame], dict]:
     stats["particiones"] = part_rows
     pd.DataFrame(part_rows).to_csv(OUTPUTS_DIR / "resumen_particiones.csv", index=False)
 
-    plot_partitions(df_clean, partitions)
     return df_clean, partitions, stats
 
 

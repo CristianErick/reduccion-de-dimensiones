@@ -1,0 +1,63 @@
+rank_docente,variable,bloque,descripcion,Sum_B2C,Sum_W2C,Delta_50,Sum_B4C,Sum_W4C,Delta_25,Delta_dist_25,Delta_prom,k_B4C,k_W4C,dk_25
+1,INGTPRHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes privadas (S/),0.0,2.0,2.0,0.0,3.0,3.0,3.0,2.5,1,1,0
+2,P1135,Servicios,Combustible para cocinar: carbón,0.2451,0.2898,0.0447,0.4691,3.0,2.5309,2.5309,1.2878,1,1,0
+3,P107B1,Vivienda,Crédito o préstamo en últimos 12 meses para compra de vivienda,0.3486,2.0,1.6514,0.7131,3.0,2.2869,2.2869,1.9691,2,4,2
+4,P103,Vivienda,"Material predominante en los pisos (cemento, tierra, loseta, madera, etc.)",3.3279,2.0509,1.277,3.6264,1.8021,1.8243,1.8243,1.5507,3,1,2
+5,INGTPUHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes públicas totales (S/),1.6898,1.8815,0.1916,1.2022,2.621,1.4188,1.4188,0.8052,2,2,0
+6,P1141,Equipamiento/TIC,El hogar dispone de teléfono fijo,0.9972,2.0,1.0028,1.5949,3.0,1.4051,1.4051,1.204,2,1,1
+7,P101,Vivienda,"Tipo de vivienda (casa independiente, choza/cabaña, quinta, etc.)",2.508,3.2087,0.7007,2.6229,3.9681,1.3452,1.3452,1.0229,1,5,4
+8,P1143,Equipamiento/TIC,El hogar dispone de conexión a TV por cable o satelital,1.2954,0.3463,0.9492,1.7203,0.4399,1.2804,1.2804,1.1148,2,1,1
+9,P104A,Vivienda,Habitaciones usadas exclusivamente para dormir,2.516,1.7067,0.8094,3.2001,2.0219,1.1782,1.1782,0.9938,3,1,2
+10,NBI1,NBI,NBI 1: Vivienda con características físicas inadecuadas,1.1033,1.9996,0.8963,1.0809,2.227,1.1461,1.1461,1.0212,2,2,0
+11,P1171$01,Equipamiento/TIC,Registró gasto mensual por consumo de agua (sí/no),1.7766,1.1867,0.5899,2.1974,1.0527,1.1446,1.1446,0.8673,1,1,0
+12,P103A,Vivienda,"Material predominante en los techos (concreto, tejas, calamina, paja, etc.)",4.3224,2.814,1.5083,4.4792,3.3666,1.1125,1.1125,1.3104,5,1,4
+13,INGNETHD,Ingresos/Gasto,Ingreso neto anual de actividad principal dependiente (S/),2.3727,1.5584,0.8144,2.7827,1.6751,1.1077,1.1077,0.961,1,2,1
+14,NBI2,NBI,NBI 2: Vivienda con hacinamiento,1.1114,1.4266,0.3152,0.842,1.8406,0.9987,0.9987,0.657,1,3,2
+15,P104,Vivienda,"Número total de habitaciones de la vivienda (sin baño, cocina ni pasadizos)",2.2197,1.5534,0.6662,3.0874,2.089,0.9984,0.9984,0.8323,2,2,0
+16,PCT_VIV,Ingresos/Gasto,Proporción del gasto total destinada a vivienda y energía,1.0484,1.6498,0.6014,1.4648,2.4184,0.9536,0.9536,0.7775,1,2,1
+17,ESTRATO,Geografía,Estrato geográfico por tamaño poblacional / área urbano-rural (1–8),4.5432,3.5321,1.0111,4.7143,3.7647,0.9496,0.9496,0.9804,4,4,0
+18,LATITUD,Geografía,Latitud geográfica del conglomerado,3.0155,1.6674,1.3481,2.9965,2.0602,0.9363,0.9363,1.1422,1,2,1
+19,TOTMIEHO,Demografía,Total de personas en el hogar (incluye trabajadores y pensionistas),3.45,4.2771,0.8271,4.1239,5.0381,0.9143,0.9143,0.8707,1,6,5
+20,INGMO2HD,Ingresos/Gasto,Ingreso monetario neto total anual del hogar (S/),2.4992,1.8079,0.6913,2.8606,1.9822,0.8784,0.8784,0.7848,2,2,0
+21,P1142,Equipamiento/TIC,El hogar dispone de teléfono celular,3.4816,3.96,0.4784,3.4545,4.3132,0.8588,0.8588,0.6686,4,5,1
+22,P1171$12,Equipamiento/TIC,Registró gasto mensual por consumo de celular (sí/no),3.4816,3.96,0.4784,3.4545,4.3132,0.8588,0.8588,0.6686,1,1,0
+23,P1145,Equipamiento/TIC,"El hogar no tiene ningún servicio TIC (fijo, celular, cable ni Internet)",3.5139,3.9589,0.445,3.4545,4.3132,0.8588,0.8588,0.6519,1,1,0
+24,MIEPERHO,Demografía,Total de miembros del hogar (excluye trabajadores del hogar),3.5144,4.2822,0.7678,4.2011,5.0573,0.8563,0.8563,0.812,6,6,0
+25,P105A,Vivienda,"Régimen de tenencia de la vivienda (propia, alquilada, cedida, etc.)",1.4932,1.7945,0.3013,1.4408,2.2802,0.8394,0.8394,0.5703,2,2,0
+26,P1124,Servicios,Tipo de alumbrado del hogar: vela,1.648,1.037,0.6109,2.0967,1.2881,0.8086,0.8086,0.7098,1,1,0
+27,HACINAMIENTO,Vivienda,Índice de hacinamiento (MIEPERHO / dormitorios P104A),1.4131,2.3033,0.8902,2.1623,2.9015,0.7391,0.7391,0.8147,2,2,0
+28,PCT_VEST,Ingresos/Gasto,Proporción del gasto total destinada a vestido y calzado,0.7997,1.5332,0.7335,1.0807,1.7929,0.7122,0.7122,0.7229,1,1,0
+29,P111A,Servicios,"Conexión del baño o servicio higiénico (red pública, letrina, pozo, campo)",3.4782,2.8427,0.6355,4.1335,3.4458,0.6877,0.6877,0.6616,3,4,1
+30,PCT_ESPARC,Ingresos/Gasto,Proporción del gasto total destinada a esparcimiento y cultura,1.5429,1.9879,0.445,1.9566,2.6379,0.6813,0.6813,0.5632,1,2,1
+31,LONGITUD,Geografía,Longitud geográfica del conglomerado,3.0452,1.9037,1.1415,3.1146,2.4654,0.6492,0.6492,0.8954,3,3,0
+32,NBI3,NBI,NBI 3: Hogar en vivienda sin servicios higiénicos,1.1675,1.6472,0.4797,1.3813,1.9827,0.6015,0.6015,0.5406,1,2,1
+33,P104B2,Vivienda,¿Construida con asistencia técnica de ingeniero civil o arquitecto?,1.9019,1.3724,0.5296,2.1813,1.5859,0.5953,0.5953,0.5624,2,2,0
+34,PERCEPHO,Demografía,Total de perceptores de ingresos del hogar,2.3377,2.1933,0.1444,3.1131,2.5444,0.5687,0.5687,0.3565,2,1,1
+35,P104B1,Vivienda,"¿La vivienda cuenta con licencia de construcción? (1=Sí, 2=No, 3=NS)",2.1608,1.6227,0.538,2.0702,1.5643,0.5059,0.5059,0.522,1,2,1
+36,P1132,Servicios,Combustible para cocinar: gas (balón GLP),1.294,1.6318,0.3378,1.2308,1.732,0.5011,0.5011,0.4194,3,1,2
+37,P1144,Equipamiento/TIC,El hogar dispone de conexión a Internet (fijo o móvil),2.7289,3.0312,0.3023,2.6637,3.1381,0.4744,0.4744,0.3884,4,1,3
+38,INGTRAHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes monetarias del país (S/),1.5191,1.9199,0.4008,1.8306,2.2949,0.4643,0.4643,0.4325,1,1,0
+39,PCT_SALUD,Ingresos/Gasto,Proporción del gasto total destinada a salud,0.9485,0.702,0.2465,1.5511,1.0942,0.4568,0.4568,0.3517,1,1,0
+40,P102,Vivienda,"Material predominante en las paredes exteriores (ladrillo, adobe, piedra, etc.)",4.3219,3.3075,1.0144,4.3364,3.8992,0.4372,0.4372,0.7258,3,3,0
+41,P110D,Servicios,"Quién extrajo la muestra de agua (1=Funcionario, 2=Informante)",1.6339,1.509,0.1249,2.1497,1.7672,0.3825,0.3825,0.2537,3,1,2
+42,P110A,Servicios,"Nivel de cloro residual del agua (seguro, inadecuado, sin cloro)",2.35,1.9409,0.4092,2.637,2.2978,0.3392,0.3392,0.3742,1,3,2
+43,P110E,Servicios,"Recipiente/fuente de extracción de muestra de agua (grifo, cilindro, balde)",2.3604,2.5376,0.1772,2.7726,3.0475,0.2749,0.2749,0.226,2,2,0
+44,P106A,Vivienda,"¿La vivienda cuenta con título de propiedad? (1=Sí, 2=No, 3=Trámite)",1.8006,1.413,0.3876,1.6585,1.3957,0.2627,0.2627,0.3251,2,1,1
+45,DOMINIO,Geografía,Dominio geográfico (Sierra Sur / Selva),0.7745,0.7313,0.0433,0.8842,1.1163,0.2321,0.2321,0.1377,2,2,0
+46,PCT_MUEB,Ingresos/Gasto,Proporción del gasto total destinada a muebles y enseres,0.952,0.732,0.22,1.4403,1.2183,0.222,0.222,0.221,3,2,1
+47,P1133,Servicios,Combustible para cocinar: gas natural (tuberías),0.3569,0.3316,0.0252,0.6455,0.4436,0.202,0.202,0.1136,1,1,0
+48,P1131,Servicios,Combustible para cocinar: electricidad,0.5788,0.4326,0.1462,0.9217,0.7508,0.1709,0.1709,0.1585,1,1,0
+49,P1126,Servicios,"Tipo de alumbrado del hogar: otro (solar, batería, etc.)",2.3976,2.3135,0.0841,2.5388,2.6843,0.1454,0.1454,0.1148,1,2,1
+50,PCT_OTROS,Ingresos/Gasto,Proporción del gasto total destinada a otros bienes y servicios,0.6845,0.6475,0.037,1.2621,1.1289,0.1332,0.1332,0.0851,1,1,0
+51,INGAUTHD,Ingresos/Gasto,Ingreso anual por autoconsumo de actividad independiente (S/),1.678,0.8473,0.8307,1.2168,1.0919,0.1249,0.1249,0.4778,2,1,1
+52,PCT_TRANSP,Ingresos/Gasto,Proporción del gasto total destinada a transporte y comunicaciones,0.8336,0.9065,0.0729,1.3592,1.2434,0.1158,0.1158,0.0944,1,1,0
+53,PCT_ALIM,Ingresos/Gasto,Proporción del gasto total destinada a alimentos,0.9218,0.8411,0.0807,1.3055,1.4057,0.1002,0.1002,0.0905,1,1,0
+54,P1137,Servicios,"Combustible para cocinar: otro (residuos agrícolas, etc.)",0.9179,0.5759,0.342,0.9048,0.8212,0.0837,0.0837,0.2128,1,1,0
+55,P110,Servicios,"Procedencia principal del agua del hogar (red pública, pozo, manantial, etc.)",3.1824,2.9157,0.2667,3.7416,3.6591,0.0824,0.0824,0.1746,4,2,2
+56,P1136,Servicios,Combustible para cocinar: leña,0.6117,0.535,0.0767,0.8622,0.9446,0.0824,0.0824,0.0795,2,1,1
+57,P1121,Servicios,Tipo de alumbrado del hogar: electricidad,3.4433,3.4002,0.0431,3.6444,3.5747,0.0696,0.0696,0.0564,5,5,0
+58,P1171$02,Equipamiento/TIC,Registró gasto mensual por consumo de electricidad (sí/no),3.4433,3.4002,0.0431,3.6444,3.5747,0.0696,0.0696,0.0564,1,1,0
+59,ALTITUD,Geografía,Altitud del conglomerado (m s.n.m.),1.6003,1.5659,0.0343,1.7873,1.8543,0.067,0.067,0.0506,1,1,0
+60,ESTRSOCIAL,Geografía,Estrato socioeconómico del hogar,3.9169,3.3102,0.6067,3.9304,3.8962,0.0342,0.0342,0.3204,4,4,0
+61,INGINDHD,Ingresos/Gasto,Ingreso neto anual de actividad principal independiente (S/),1.2564,1.2138,0.0426,1.6851,1.6554,0.0297,0.0297,0.0361,1,1,0
+62,RATIO_DEP,Demografía,Razón de dependencia económica (1 - PERCEPHO/MIEPERHO),1.5908,2.5637,0.9729,2.1871,2.1767,0.0104,0.0104,0.4916,1,1,0

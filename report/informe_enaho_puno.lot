@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Estadísticas del gasto per cápita mensual (S/) por nivel de presión en Puno (ENAHO 2024).}}{8}{table.caption.4}%
+\contentsline {table}{\numberline {2}{\ignorespaces Propiedades globales de los Árboles de Expansión Mínima (MST -- Kruskal) por nivel de presión.}}{11}{table.caption.9}%
+\contentsline {table}{\numberline {3}{\ignorespaces Top 14 del Método del Docente ($|\Sigma _{\mathrm {B4C}} - \Sigma _{\mathrm {W4C}}|$) con significado oficial INEI e interpretación en Puno.}}{14}{table.caption.12}%
+\contentsline {table}{\numberline {4}{\ignorespaces Top 14 del Método del Estudiante (Grado Acumulado $K_{\text {total}}$) y justificación estructural como eje conector.}}{16}{table.caption.14}%
+\contentsline {table}{\numberline {5}{\ignorespaces Matriz $4\times 4$ del Índice de Jaccard sobre los conjuntos de $62$ aristas de cada MST.}}{17}{table.caption.16}%
+\contentsline {table}{\numberline {6}{\ignorespaces Justificación de $10$ variables notables NO seleccionadas ni por Docente ni por Estudiante.}}{19}{table.caption.19}%
+\contentsline {table}{\numberline {7}{\ignorespaces Resultados de validación en regresión ($n_{\text {train}}=898$, $n_{\text {test}}=225$) en escala cruda y $\log (\texttt {gasto\_pc})$.}}{19}{table.caption.20}%
+\contentsline {table}{\numberline {8}{\ignorespaces Sensibilidad de $R^2$ y RMSE (S/) de \textit {MLPRegressor} frente a valores atípicos en prueba ($n_{\text {test}}=225$).}}{21}{table.caption.23}%
+\contentsline {table}{\numberline {9}{\ignorespaces Rendimiento en clasificación binaria derivada \texttt {B2C vs. W2C} ($n_{\text {test}}=225$) y auxiliar \texttt {B4C vs. W4C} ($n_{\text {test}}=112$).}}{22}{table.caption.25}%

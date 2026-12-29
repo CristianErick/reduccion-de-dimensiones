@@ -1,0 +1,9 @@
+Tarea,Conjunto,Modelo,Hiperparametros,n_train,n_test,Accuracy_pct,Precision,Recall,F1,ROC_AUC,TN,FP,FN,TP
+B2C vs W2C (50%),Completas (62 vars),Decision Tree Classifier,"depth=6, leaf=15",897,225,68.44,0.6694,0.7232,0.6953,0.7505,73,40,31,81
+B2C vs W2C (50%),Completas (62 vars),MLPClassifier (ANN),"capas=(64, 32), alpha=1.0",897,225,76.0,0.79,0.7054,0.7453,0.8067,92,21,33,79
+B2C vs W2C (50%),Docente (14 vars),Decision Tree Classifier,"depth=3, leaf=15",897,225,65.78,0.7692,0.4464,0.565,0.6563,98,15,62,50
+B2C vs W2C (50%),Docente (14 vars),MLPClassifier (ANN),"capas=(64, 32), alpha=1.0",897,225,68.44,0.8254,0.4643,0.5943,0.7335,102,11,60,52
+B2C vs W2C (50%),Estudiante (14 vars),Decision Tree Classifier,"depth=4, leaf=5",897,225,64.44,0.6667,0.5714,0.6154,0.7068,81,32,48,64
+B2C vs W2C (50%),Estudiante (14 vars),MLPClassifier (ANN),"capas=(64, 32), alpha=1.0",897,225,70.67,0.75,0.6161,0.6765,0.7826,90,23,43,69
+B2C vs W2C (50%),Unión (26 vars),Decision Tree Classifier,"depth=5, leaf=20",897,225,64.44,0.7051,0.4911,0.5789,0.7127,90,23,57,55
+B2C vs W2C (50%),Unión (26 vars),MLPClassifier (ANN),"capas=(64, 32), alpha=1.0",897,225,66.67,0.7079,0.5625,0.6269,0.7749,87,26,49,63

@@ -1,0 +1,41 @@
+Conjunto,Modelo,Escenario_outliers,n_excluidos,n_eval,R2,RMSE,MAE,MdAE
+Completas (62 vars),Decision Tree,0% (Todos),0,225,0.1398,665.07,331.5,206.78
+Completas (62 vars),MLPRegressor,0% (Todos),0,225,0.4624,525.77,233.31,128.63
+Completas (62 vars),Decision Tree,"0.4% (Sin máx. S/ 6,766)",1,224,0.1954,529.3,305.91,206.24
+Completas (62 vars),MLPRegressor,"0.4% (Sin máx. S/ 6,766)",1,224,0.6505,348.82,207.96,127.91
+Completas (62 vars),Decision Tree,1% extremo,2,223,0.1959,473.52,291.27,205.71
+Completas (62 vars),MLPRegressor,1% extremo,2,223,0.6142,327.99,200.8,127.2
+Completas (62 vars),Decision Tree,2% extremo,4,221,0.138,409.0,271.64,204.38
+Completas (62 vars),MLPRegressor,2% extremo,4,221,0.6139,273.72,185.53,122.66
+Completas (62 vars),Decision Tree,5% extremo,11,214,-0.1328,322.82,235.5,200.55
+Completas (62 vars),MLPRegressor,5% extremo,11,214,0.41,232.98,167.19,116.99
+Docente (14 vars),Decision Tree,0% (Todos),0,225,0.2076,638.32,318.89,208.92
+Docente (14 vars),MLPRegressor,0% (Todos),0,225,0.191,644.96,330.76,203.73
+Docente (14 vars),Decision Tree,"0.4% (Sin máx. S/ 6,766)",1,224,0.2989,494.07,293.16,208.75
+Docente (14 vars),MLPRegressor,"0.4% (Sin máx. S/ 6,766)",1,224,0.2727,503.23,305.13,202.39
+Docente (14 vars),Decision Tree,1% extremo,2,223,0.2917,444.43,279.85,208.58
+Docente (14 vars),MLPRegressor,1% extremo,2,223,0.277,449.02,291.11,201.06
+Docente (14 vars),Decision Tree,2% extremo,4,221,0.2821,373.26,259.82,207.49
+Docente (14 vars),MLPRegressor,2% extremo,4,221,0.228,387.07,272.71,200.91
+Docente (14 vars),Decision Tree,5% extremo,11,214,-0.0602,312.31,235.28,206.37
+Docente (14 vars),MLPRegressor,5% extremo,11,214,-0.1217,321.25,243.56,195.5
+Estudiante (14 vars),Decision Tree,0% (Todos),0,225,0.2217,632.61,323.08,180.59
+Estudiante (14 vars),MLPRegressor,0% (Todos),0,225,0.2298,629.31,318.19,187.6
+Estudiante (14 vars),Decision Tree,"0.4% (Sin máx. S/ 6,766)",1,224,0.2283,518.36,300.13,180.37
+Estudiante (14 vars),MLPRegressor,"0.4% (Sin máx. S/ 6,766)",1,224,0.2769,501.76,294.07,187.12
+Estudiante (14 vars),Decision Tree,1% extremo,2,223,0.2048,470.9,286.78,180.14
+Estudiante (14 vars),MLPRegressor,1% extremo,2,223,0.2102,469.3,283.29,186.64
+Estudiante (14 vars),Decision Tree,2% extremo,4,221,0.1788,399.21,265.82,178.12
+Estudiante (14 vars),MLPRegressor,2% extremo,4,221,0.2213,388.74,260.59,185.15
+Estudiante (14 vars),Decision Tree,5% extremo,11,214,-0.0207,306.43,229.64,174.8
+Estudiante (14 vars),MLPRegressor,5% extremo,11,214,0.0019,303.02,226.68,182.88
+Unión (26 vars),Decision Tree,0% (Todos),0,225,0.1916,644.73,313.48,182.36
+Unión (26 vars),MLPRegressor,0% (Todos),0,225,0.3383,583.3,294.27,179.34
+Unión (26 vars),Decision Tree,"0.4% (Sin máx. S/ 6,766)",1,224,0.3015,493.15,286.99,181.35
+Unión (26 vars),MLPRegressor,"0.4% (Sin máx. S/ 6,766)",1,224,0.4429,440.41,269.9,174.58
+Unión (26 vars),Decision Tree,1% extremo,2,223,0.2349,461.9,276.49,180.35
+Unión (26 vars),MLPRegressor,1% extremo,2,223,0.3704,419.01,261.81,169.82
+Unión (26 vars),Decision Tree,2% extremo,4,221,0.2629,378.21,253.53,179.96
+Unión (26 vars),MLPRegressor,2% extremo,4,221,0.3663,350.69,245.49,164.0
+Unión (26 vars),Decision Tree,5% extremo,11,214,0.0672,292.95,220.52,175.16
+Unión (26 vars),MLPRegressor,5% extremo,11,214,-0.0056,304.16,222.12,158.92

@@ -1,0 +1,9 @@
+Conjunto,Modelo,Hiperparametros_crudo,R2_crudo,RMSE_crudo,MAE_crudo,MdAE_crudo,Tol30_crudo,Tol50_crudo,R2_log,RMSE_log_exp,MAE_log_exp,MdAE_log_exp,Tol30_log_exp,Tol50_log_exp
+Completas (62 vars),Decision Tree Regressor,"depth=3, leaf=5",0.1398,665.07,331.5,206.78,34.22,58.22,0.3217,640.05,298.17,143.01,48.0,67.11
+Completas (62 vars),MLPRegressor (ANN),"capas=(64, 32), alpha=1.0, lr=0.001",0.4624,525.77,233.31,128.63,49.78,74.22,0.5217,605.26,247.67,129.85,51.56,76.0
+Docente (14 vars),Decision Tree Regressor,"depth=3, leaf=15",0.2076,638.32,318.89,208.92,35.56,56.44,0.2773,662.47,309.93,168.29,37.78,65.33
+Docente (14 vars),MLPRegressor (ANN),"capas=(64, 32), alpha=1.0, lr=0.001",0.191,644.96,330.76,203.73,33.78,59.56,0.1704,700.97,325.41,174.68,38.22,62.67
+Estudiante (14 vars),Decision Tree Regressor,"depth=4, leaf=20",0.2217,632.61,323.08,180.59,39.56,58.22,0.2136,676.12,317.92,168.58,35.56,61.78
+Estudiante (14 vars),MLPRegressor (ANN),"capas=(64, 32), alpha=1.0, lr=0.005",0.2298,629.31,318.19,187.6,35.56,60.0,0.3383,642.55,296.46,151.74,44.44,65.78
+Unión (26 vars),Decision Tree Regressor,"depth=4, leaf=5",0.1916,644.73,313.48,182.36,40.0,60.89,0.2702,662.67,311.51,158.39,37.33,64.89
+Unión (26 vars),MLPRegressor (ANN),"capas=(32, 16), alpha=5.0, lr=0.005",0.3383,583.3,294.27,179.34,40.0,63.56,0.3007,617.06,282.87,140.74,45.78,66.22

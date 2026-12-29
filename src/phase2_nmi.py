@@ -113,7 +113,6 @@ def run_phase2(partitions: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
         mat.to_csv(OUTPUTS_DIR / f"imn_{key}.csv")
         nmi_matrices[key] = mat
 
-    plot_nmi_heatmaps(nmi_matrices)
     return nmi_matrices
 
 

@@ -1,0 +1,63 @@
+rank_estudiante,variable,bloque,descripcion,k_B2C,k_W2C,k_B4C,k_W4C,K_total,k_prom,N_no_hoja,IMN_vecinos
+1,MIEPERHO,Demografía,Total de miembros del hogar (excluye trabajadores del hogar),6,6,6,6,24,6.0,4,1.8773
+2,P1121,Servicios,Tipo de alumbrado del hogar: electricidad,4,4,5,5,18,4.5,4,2.1874
+3,P1142,Equipamiento/TIC,El hogar dispone de teléfono celular,2,4,4,5,15,3.75,4,2.4576
+4,ESTRATO,Geografía,Estrato geográfico por tamaño poblacional / área urbano-rural (1–8),4,3,4,4,15,3.75,4,1.0923
+5,ESTRSOCIAL,Geografía,Estrato socioeconómico del hogar,3,4,4,4,15,3.75,4,0.8848
+6,P102,Vivienda,"Material predominante en las paredes exteriores (ladrillo, adobe, piedra, etc.)",4,4,3,3,14,3.5,4,0.8263
+7,TOTMIEHO,Demografía,Total de personas en el hogar (incluye trabajadores y pensionistas),2,5,1,6,14,3.5,3,1.4335
+8,P111A,Servicios,"Conexión del baño o servicio higiénico (red pública, letrina, pozo, campo)",3,3,3,4,13,3.25,4,0.8104
+9,P101,Vivienda,"Tipo de vivienda (casa independiente, choza/cabaña, quinta, etc.)",1,6,1,5,13,3.25,2,0.7257
+10,P110,Servicios,"Procedencia principal del agua del hogar (red pública, pozo, manantial, etc.)",4,2,4,2,12,3.0,4,0.7648
+11,LONGITUD,Geografía,Longitud geográfica del conglomerado,3,3,3,3,12,3.0,4,0.6499
+12,P103A,Vivienda,"Material predominante en los techos (concreto, tejas, calamina, paja, etc.)",5,1,5,1,12,3.0,2,0.6844
+13,P1132,Servicios,Combustible para cocinar: gas (balón GLP),4,3,3,1,11,2.75,3,0.325
+14,HACINAMIENTO,Vivienda,Índice de hacinamiento (MIEPERHO / dormitorios P104A),3,3,2,2,10,2.5,4,0.5214
+15,INGMO2HD,Ingresos/Gasto,Ingreso monetario neto total anual del hogar (S/),3,3,2,2,10,2.5,4,0.5117
+16,P107B1,Vivienda,Crédito o préstamo en últimos 12 meses para compra de vivienda,1,3,2,4,10,2.5,3,1.3225
+17,P103,Vivienda,"Material predominante en los pisos (cemento, tierra, loseta, madera, etc.)",4,2,3,1,10,2.5,3,0.2996
+18,PCT_MUEB,Ingresos/Gasto,Proporción del gasto total destinada a muebles y enseres,2,2,3,2,9,2.25,4,0.1338
+19,P1144,Equipamiento/TIC,El hogar dispone de conexión a Internet (fijo o móvil),2,2,4,1,9,2.25,3,0.5978
+20,P104A,Vivienda,Habitaciones usadas exclusivamente para dormir,3,2,3,1,9,2.25,3,0.4399
+21,P110E,Servicios,"Recipiente/fuente de extracción de muestra de agua (grifo, cilindro, balde)",2,2,2,2,8,2.0,4,0.51
+22,DOMINIO,Geografía,Dominio geográfico (Sierra Sur / Selva),2,2,2,2,8,2.0,4,0.2179
+23,P110D,Servicios,"Quién extrajo la muestra de agua (1=Funcionario, 2=Informante)",2,2,3,1,8,2.0,3,0.5355
+24,NBI1,NBI,NBI 1: Vivienda con características físicas inadecuadas,1,3,2,2,8,2.0,3,0.4626
+25,INGTPUHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes públicas totales (S/),2,1,2,2,7,1.75,3,0.5759
+26,P104B2,Vivienda,¿Construida con asistencia técnica de ingeniero civil o arquitecto?,1,2,2,2,7,1.75,3,0.4965
+27,PERCEPHO,Demografía,Total de perceptores de ingresos del hogar,2,2,2,1,7,1.75,3,0.4323
+28,P105A,Vivienda,"Régimen de tenencia de la vivienda (propia, alquilada, cedida, etc.)",1,2,2,2,7,1.75,3,0.2329
+29,NBI2,NBI,NBI 2: Vivienda con hacinamiento,1,2,1,3,7,1.75,2,0.2648
+30,PCT_ESPARC,Ingresos/Gasto,Proporción del gasto total destinada a esparcimiento y cultura,3,1,1,2,7,1.75,2,0.2606
+31,P1141,Equipamiento/TIC,El hogar dispone de teléfono fijo,2,1,2,1,6,1.5,2,0.6034
+32,P104B1,Vivienda,"¿La vivienda cuenta con licencia de construcción? (1=Sí, 2=No, 3=NS)",2,1,1,2,6,1.5,2,0.4503
+33,LATITUD,Geografía,Latitud geográfica del conglomerado,1,2,1,2,6,1.5,2,0.3814
+34,P104,Vivienda,"Número total de habitaciones de la vivienda (sin baño, cocina ni pasadizos)",1,1,2,2,6,1.5,2,0.315
+35,NBI3,NBI,NBI 3: Hogar en vivienda sin servicios higiénicos,1,2,1,2,6,1.5,2,0.3014
+36,P106A,Vivienda,"¿La vivienda cuenta con título de propiedad? (1=Sí, 2=No, 3=Trámite)",2,1,2,1,6,1.5,2,0.2345
+37,PCT_VIV,Ingresos/Gasto,Proporción del gasto total destinada a vivienda y energía,2,1,1,2,6,1.5,2,0.2196
+38,ALTITUD,Geografía,Altitud del conglomerado (m s.n.m.),2,2,1,1,6,1.5,2,0.146
+39,P1143,Equipamiento/TIC,El hogar dispone de conexión a TV por cable o satelital,2,1,2,1,6,1.5,2,0.132
+40,P1136,Servicios,Combustible para cocinar: leña,2,1,2,1,6,1.5,2,0.1052
+41,P1145,Equipamiento/TIC,"El hogar no tiene ningún servicio TIC (fijo, celular, cable ni Internet)",3,1,1,1,6,1.5,1,1.1168
+42,P110A,Servicios,"Nivel de cloro residual del agua (seguro, inadecuado, sin cloro)",1,1,1,3,6,1.5,1,0.3931
+43,P1126,Servicios,"Tipo de alumbrado del hogar: otro (solar, batería, etc.)",1,1,1,2,5,1.25,1,0.5912
+44,INGTRAHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes monetarias del país (S/),1,2,1,1,5,1.25,1,0.5257
+45,INGNETHD,Ingresos/Gasto,Ingreso neto anual de actividad principal dependiente (S/),1,1,1,2,5,1.25,1,0.2656
+46,P1171$01,Equipamiento/TIC,Registró gasto mensual por consumo de agua (sí/no),2,1,1,1,5,1.25,1,0.2588
+47,INGINDHD,Ingresos/Gasto,Ingreso neto anual de actividad principal independiente (S/),1,2,1,1,5,1.25,1,0.2106
+48,INGAUTHD,Ingresos/Gasto,Ingreso anual por autoconsumo de actividad independiente (S/),1,1,2,1,5,1.25,1,0.1057
+49,PCT_TRANSP,Ingresos/Gasto,Proporción del gasto total destinada a transporte y comunicaciones,1,2,1,1,5,1.25,1,0.0614
+50,P1171$02,Equipamiento/TIC,Registró gasto mensual por consumo de electricidad (sí/no),1,1,1,1,4,1.0,0,1.0
+51,P1171$12,Equipamiento/TIC,Registró gasto mensual por consumo de celular (sí/no),1,1,1,1,4,1.0,0,1.0
+52,INGTPRHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes privadas (S/),1,1,1,1,4,1.0,0,0.5
+53,P1124,Servicios,Tipo de alumbrado del hogar: vela,1,1,1,1,4,1.0,0,0.351
+54,RATIO_DEP,Demografía,Razón de dependencia económica (1 - PERCEPHO/MIEPERHO),1,1,1,1,4,1.0,0,0.2906
+55,P1135,Servicios,Combustible para cocinar: carbón,1,1,1,1,4,1.0,0,0.2841
+56,P1131,Servicios,Combustible para cocinar: electricidad,1,1,1,1,4,1.0,0,0.1429
+57,PCT_VEST,Ingresos/Gasto,Proporción del gasto total destinada a vestido y calzado,1,1,1,1,4,1.0,0,0.1147
+58,P1133,Servicios,Combustible para cocinar: gas natural (tuberías),1,1,1,1,4,1.0,0,0.0682
+59,PCT_OTROS,Ingresos/Gasto,Proporción del gasto total destinada a otros bienes y servicios,1,1,1,1,4,1.0,0,0.0678
+60,PCT_SALUD,Ingresos/Gasto,Proporción del gasto total destinada a salud,1,1,1,1,4,1.0,0,0.0597
+61,P1137,Servicios,"Combustible para cocinar: otro (residuos agrícolas, etc.)",1,1,1,1,4,1.0,0,0.0485
+62,PCT_ALIM,Ingresos/Gasto,Proporción del gasto total destinada a alimentos,1,1,1,1,4,1.0,0,0.0456

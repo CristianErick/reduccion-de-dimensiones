@@ -1,0 +1,63 @@
+variable,bloque,descripcion,deg_B4C,deg_W4C,vecinos_comunes,vecinos_union,jaccard_vecindario,vecinos_B4C,vecinos_W4C,en_docente_14,en_estudiante_14
+INGTRAHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes monetarias del país (S/),1,1,1,1,1.0,INGTPUHD,INGTPUHD,False,False
+P1124,Servicios,Tipo de alumbrado del hogar: vela,1,1,1,1,1.0,P1121,P1121,False,False
+P1145,Equipamiento/TIC,"El hogar no tiene ningún servicio TIC (fijo, celular, cable ni Internet)",1,1,1,1,1.0,P1142,P1142,False,False
+P1171$02,Equipamiento/TIC,Registró gasto mensual por consumo de electricidad (sí/no),1,1,1,1,1.0,P1121,P1121,False,False
+P1171$12,Equipamiento/TIC,Registró gasto mensual por consumo de celular (sí/no),1,1,1,1,1.0,P1142,P1142,False,False
+PCT_OTROS,Ingresos/Gasto,Proporción del gasto total destinada a otros bienes y servicios,1,1,1,1,1.0,PCT_MUEB,PCT_MUEB,False,False
+PCT_SALUD,Ingresos/Gasto,Proporción del gasto total destinada a salud,1,1,1,1,1.0,MIEPERHO,MIEPERHO,False,False
+ESTRATO,Geografía,Estrato geográfico por tamaño poblacional / área urbano-rural (1–8),4,4,3,5,0.6,"ESTRSOCIAL, LONGITUD, P106A, P111A","ESTRSOCIAL, LONGITUD, P111A, gasto_pc",False,True
+P1142,Equipamiento/TIC,El hogar dispone de teléfono celular,4,5,3,6,0.5,"INGTPUHD, P1144, P1145, P1171$12","P1144, P1145, P1171$12, PCT_TRANSP, TOTMIEHO",False,True
+LONGITUD,Geografía,Longitud geográfica del conglomerado,3,3,2,4,0.5,"ALTITUD, ESTRATO, LATITUD","ESTRATO, LATITUD, P1143",False,True
+P102,Vivienda,"Material predominante en las paredes exteriores (ladrillo, adobe, piedra, etc.)",3,3,2,4,0.5,"NBI1, P103A, gasto_pc","NBI1, P103, P103A",False,True
+P110,Servicios,"Procedencia principal del agua del hogar (red pública, pozo, manantial, etc.)",4,2,2,4,0.5,"P101, P110E, P111A, PCT_TRANSP","P101, P110E",False,True
+INGAUTHD,Ingresos/Gasto,Ingreso anual por autoconsumo de actividad independiente (S/),2,1,1,2,0.5,"ESTRSOCIAL, INGINDHD",ESTRSOCIAL,False,False
+INGNETHD,Ingresos/Gasto,Ingreso neto anual de actividad principal dependiente (S/),1,2,1,2,0.5,INGMO2HD,"INGMO2HD, TOTMIEHO",True,False
+LATITUD,Geografía,Latitud geográfica del conglomerado,1,2,1,2,0.5,LONGITUD,"ALTITUD, LONGITUD",False,False
+NBI3,NBI,NBI 3: Hogar en vivienda sin servicios higiénicos,1,2,1,2,0.5,P111A,"DOMINIO, P111A",False,False
+P104B1,Vivienda,"¿La vivienda cuenta con licencia de construcción? (1=Sí, 2=No, 3=NS)",1,2,1,2,0.5,P104B2,"P104B2, P1137",False,False
+P1126,Servicios,"Tipo de alumbrado del hogar: otro (solar, batería, etc.)",1,2,1,2,0.5,P1121,"P1121, P1171$01",False,False
+P1141,Equipamiento/TIC,El hogar dispone de teléfono fijo,2,1,1,2,0.5,"P107B1, P1143",P107B1,True,False
+PCT_ESPARC,Ingresos/Gasto,Proporción del gasto total destinada a esparcimiento y cultura,1,2,1,2,0.5,MIEPERHO,"MIEPERHO, PCT_VEST",False,False
+P1121,Servicios,Tipo de alumbrado del hogar: electricidad,5,5,3,7,0.4286,"P103A, P1124, P1126, P1171$01, P1171$02","P101, P1124, P1126, P1136, P1171$02",False,True
+P111A,Servicios,"Conexión del baño o servicio higiénico (red pública, letrina, pozo, campo)",3,4,2,5,0.4,"ESTRATO, NBI3, P110","ESTRATO, NBI3, P101, PCT_VIV",False,True
+MIEPERHO,Demografía,Total de miembros del hogar (excluye trabajadores del hogar),6,6,3,9,0.3333,"HACINAMIENTO, PCT_ESPARC, PCT_SALUD, PERCEPHO, RATIO_DEP, TOTMIEHO","INGTPUHD, PCT_ALIM, PCT_ESPARC, PCT_MUEB, PCT_SALUD, TOTMIEHO",False,True
+ESTRSOCIAL,Geografía,Estrato socioeconómico del hogar,4,4,2,6,0.3333,"ESTRATO, INGAUTHD, P103A, PCT_MUEB","ESTRATO, INGAUTHD, P105A, P106A",False,True
+INGMO2HD,Ingresos/Gasto,Ingreso monetario neto total anual del hogar (S/),2,2,1,3,0.3333,"INGNETHD, PERCEPHO","INGINDHD, INGNETHD",False,False
+INGTPUHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes públicas totales (S/),2,2,1,3,0.3333,"INGTRAHD, P1142","INGTRAHD, MIEPERHO",True,False
+NBI1,NBI,NBI 1: Vivienda con características físicas inadecuadas,2,2,1,3,0.3333,"DOMINIO, P102","P101, P102",True,False
+P104,Vivienda,"Número total de habitaciones de la vivienda (sin baño, cocina ni pasadizos)",2,2,1,3,0.3333,"P104A, PCT_ALIM","NBI2, P104A",False,False
+P104A,Vivienda,Habitaciones usadas exclusivamente para dormir,3,1,1,3,0.3333,"HACINAMIENTO, P103, P104",P104,True,False
+P104B2,Vivienda,¿Construida con asistencia técnica de ingeniero civil o arquitecto?,2,2,1,3,0.3333,"P103A, P104B1","P104B1, P105A",False,False
+P110A,Servicios,"Nivel de cloro residual del agua (seguro, inadecuado, sin cloro)",1,3,1,3,0.3333,P110D,"P110D, P110E, P1133",False,False
+P110D,Servicios,"Quién extrajo la muestra de agua (1=Funcionario, 2=Informante)",3,1,1,3,0.3333,"P110A, P110E, P1144",P110A,False,False
+P110E,Servicios,"Recipiente/fuente de extracción de muestra de agua (grifo, cilindro, balde)",2,2,1,3,0.3333,"P110, P110D","P110, P110A",False,False
+P1144,Equipamiento/TIC,El hogar dispone de conexión a Internet (fijo o móvil),4,1,1,4,0.25,"P110D, P1132, P1137, P1142",P1142,False,False
+PCT_MUEB,Ingresos/Gasto,Proporción del gasto total destinada a muebles y enseres,3,2,1,4,0.25,"ESTRSOCIAL, PCT_OTROS, PCT_VEST","MIEPERHO, PCT_OTROS",False,False
+P101,Vivienda,"Tipo de vivienda (casa independiente, choza/cabaña, quinta, etc.)",1,5,1,5,0.2,P110,"NBI1, NBI2, P110, P111A, P1121",True,True
+P103A,Vivienda,"Material predominante en los techos (concreto, tejas, calamina, paja, etc.)",5,1,1,5,0.2,"ESTRSOCIAL, P102, P103, P104B2, P1121",P102,True,True
+P107B1,Vivienda,Crédito o préstamo en últimos 12 meses para compra de vivienda,2,4,1,5,0.2,"NBI2, P1141","INGTPRHD, P1135, P1141, gasto_pc",True,False
+TOTMIEHO,Demografía,Total de personas en el hogar (incluye trabajadores y pensionistas),1,6,1,6,0.1667,MIEPERHO,"HACINAMIENTO, INGNETHD, MIEPERHO, P1142, PERCEPHO, RATIO_DEP",False,True
+DOMINIO,Geografía,Dominio geográfico (Sierra Sur / Selva),2,2,0,4,0.0,"NBI1, P1136","NBI3, P1131",False,False
+HACINAMIENTO,Vivienda,Índice de hacinamiento (MIEPERHO / dormitorios P104A),2,2,0,4,0.0,"MIEPERHO, P104A","NBI2, TOTMIEHO",False,True
+NBI2,NBI,NBI 2: Vivienda con hacinamiento,1,3,0,4,0.0,P107B1,"HACINAMIENTO, P101, P104",True,False
+P103,Vivienda,"Material predominante en los pisos (cemento, tierra, loseta, madera, etc.)",3,1,0,4,0.0,"P103A, P104A, P1143",P102,True,False
+P105A,Vivienda,"Régimen de tenencia de la vivienda (propia, alquilada, cedida, etc.)",2,2,0,4,0.0,"P106A, PCT_VIV","ESTRSOCIAL, P104B2",False,False
+P1132,Servicios,Combustible para cocinar: gas (balón GLP),3,1,0,4,0.0,"P1131, P1133, P1144",PCT_VIV,False,True
+P106A,Vivienda,"¿La vivienda cuenta con título de propiedad? (1=Sí, 2=No, 3=Trámite)",2,1,0,3,0.0,"ESTRATO, P105A",ESTRSOCIAL,False,False
+P1136,Servicios,Combustible para cocinar: leña,2,1,0,3,0.0,"DOMINIO, P1135",P1121,False,False
+P1143,Equipamiento/TIC,El hogar dispone de conexión a TV por cable o satelital,2,1,0,3,0.0,"P103, P1141",LONGITUD,True,False
+PCT_VIV,Ingresos/Gasto,Proporción del gasto total destinada a vivienda y energía,1,2,0,3,0.0,P105A,"P111A, P1132",False,False
+PERCEPHO,Demografía,Total de perceptores de ingresos del hogar,2,1,0,3,0.0,"INGMO2HD, MIEPERHO",TOTMIEHO,False,False
+ALTITUD,Geografía,Altitud del conglomerado (m s.n.m.),1,1,0,2,0.0,LONGITUD,LATITUD,False,False
+INGINDHD,Ingresos/Gasto,Ingreso neto anual de actividad principal independiente (S/),1,1,0,2,0.0,INGAUTHD,INGMO2HD,False,False
+INGTPRHD,Ingresos/Gasto,Ingreso anual por transferencias corrientes privadas (S/),1,1,0,2,0.0,gasto_pc,P107B1,True,False
+P1131,Servicios,Combustible para cocinar: electricidad,1,1,0,2,0.0,P1132,DOMINIO,False,False
+P1133,Servicios,Combustible para cocinar: gas natural (tuberías),1,1,0,2,0.0,P1132,P110A,False,False
+P1135,Servicios,Combustible para cocinar: carbón,1,1,0,2,0.0,P1136,P107B1,True,False
+P1137,Servicios,"Combustible para cocinar: otro (residuos agrícolas, etc.)",1,1,0,2,0.0,P1144,P104B1,False,False
+P1171$01,Equipamiento/TIC,Registró gasto mensual por consumo de agua (sí/no),1,1,0,2,0.0,P1121,P1126,True,False
+PCT_ALIM,Ingresos/Gasto,Proporción del gasto total destinada a alimentos,1,1,0,2,0.0,P104,MIEPERHO,False,False
+PCT_TRANSP,Ingresos/Gasto,Proporción del gasto total destinada a transporte y comunicaciones,1,1,0,2,0.0,P110,P1142,False,False
+PCT_VEST,Ingresos/Gasto,Proporción del gasto total destinada a vestido y calzado,1,1,0,2,0.0,PCT_MUEB,PCT_ESPARC,False,False
+RATIO_DEP,Demografía,Razón de dependencia económica (1 - PERCEPHO/MIEPERHO),1,1,0,2,0.0,MIEPERHO,TOTMIEHO,False,False
